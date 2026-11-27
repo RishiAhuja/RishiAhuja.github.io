@@ -21,7 +21,7 @@ export const experiences: ExperienceGroup[] = [
   { organisation: 'Machine and Hybrid Intelligence Lab', href: LINKS.MHI, logo: '/images/logos/mhi.webp', context: 'Northwestern University', roles: [
     { title: 'Undergraduate Researcher', date: 'Oct 2026–Present' },
   ] },
-  { organisation: 'Zenbase Singapore', href: 'https://www.silentninja.tech/', logo: '/images/logos/zenbase.webp', roles: [
+  { organisation: 'Zenbase Singapore', href: 'https://zenbasetech.com/', logo: '/images/logos/zenbase.webp', roles: [
     { title: 'AI Engineering Intern', date: 'Dec 2025–May 2026', meta: 'Part-time · Remote' },
   ] },
   { organisation: 'Annam AI, IIT Ropar', href: 'https://www.annam.ai/', logo: '/images/logos/annam.webp', roles: [
