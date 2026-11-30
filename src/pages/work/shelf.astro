@@ -1,0 +1,134 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import InlineIcon from '../../components/InlineIcon.astro';
+import JsonLd from '../../components/JsonLd.astro';
+import { SHELF } from '../../data/work';
+---
+
+<BaseLayout title="Shelf · Rishi Ahuja" description={SHELF.description} cover={SHELF.cover}>
+  <JsonLd data={{
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareSourceCode',
+    name: SHELF.name,
+    description: SHELF.description,
+    url: new URL(SHELF.path, Astro.site).href,
+    codeRepository: SHELF.repository,
+    author: { '@type': 'Person', name: 'Rishi Ahuja', url: new URL('/', Astro.site).href },
+  }} />
+  <main id="main-content" tabindex="-1">
+    <section class="shelf-hero" aria-labelledby="shelf-title">
+      <div class="wrap shelf-intro">
+        <div class="shelf-copy">
+          <img class="shelf-icon" src={SHELF.artwork} width="320" height="320" alt="" />
+          <h1 id="shelf-title">{SHELF.name}</h1>
+          <p class="shelf-tagline">{SHELF.tagline}</p>
+          <p class="shelf-summary">Search your Downloads from the macOS menu bar by the words in a PDF, the date of a photo, or a detail you wrote down.</p>
+          <div class="shelf-actions">
+            <a class="button shelf-download" href={SHELF.release}>Download preview <InlineIcon name="arrow-up-right" /></a>
+            <a class="button" href={SHELF.repository}>Source code <InlineIcon name="arrow-up-right" /></a>
+          </div>
+          <p class="shelf-requirements">Apple Silicon · macOS 15 or later</p>
+        </div>
+        <img class="shelf-preview" src="/images/work/shelf/search.png" width="920" height="1040" alt="Shelf search for observatory, with results matched by file text, a personal note, a description, and a folder name." />
+      </div>
+    </section>
+    <article class="shelf-story wrap" aria-label="About Shelf">
+      <div class="shelf-prose">
+        <p>Shelf indexes text in PDFs and screenshots alongside filenames, folders, and notes. Photos can be found by capture date and by country when location metadata is available. Results show why a file matched, and Quick Look previews it before opening.</p>
+
+        <h2>Automatic filing with Undo</h2>
+        <p>Shelf can file new downloads after a short delay. Files that need a filing decision appear in the Inbox. Recent shows where files went and offers Undo for eligible moves. Notes added after filing become searchable.</p>
+
+        <h2>Local search, optional AI</h2>
+        <p>Search and text recognition run on the Mac. With an AI provider enabled, Shelf can add descriptions and interpret longer searches. Individual files can be marked to stay on the Mac.</p>
+        <p>With the menu closed, Shelf and its background service used a median of 47.6 MiB and averaged 0.54% of one CPU core in a one-minute local-only test on an Apple M4. <a href={`${SHELF.repository}/blob/main/docs/resource-benchmark.md`}>Benchmark and test conditions <InlineIcon name="arrow-up-right" /></a></p>
+      </div>
+    </article>
+  </main>
+  <SiteFooter />
+</BaseLayout>
+
+<style>
+  .shelf-hero {
+    background: var(--cover-fill);
+    padding-block: clamp(2rem, 5vw, 4.5rem);
+  }
+
+  .shelf-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    align-items: center;
+    gap: clamp(2rem, 6vw, 6rem);
+  }
+
+  .shelf-icon {
+    width: 4.5rem;
+    height: auto;
+    display: block;
+    margin-bottom: 0.85rem;
+  }
+
+  .shelf-copy h1 {
+    margin: 0;
+    font-size: clamp(4.4rem, 7.5vw, 7rem);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.055em;
+  }
+
+  .shelf-tagline {
+    max-width: 17ch;
+    margin: 0.6rem 0 0;
+    font-size: clamp(1.65rem, 2.6vw, 2.75rem);
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+
+  .shelf-summary {
+    max-width: 30em;
+    margin: 1.15rem 0 0;
+    font-size: 1.05rem;
+    line-height: 1.7;
+  }
+
+  .shelf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-top: 1.5rem;
+  }
+
+  .shelf-actions .button { font-size: 0.78rem; }
+  .shelf-download { background: #30343a; color: #fff; }
+  .shelf-download:hover { color: #fff; }
+
+  .shelf-requirements {
+    margin: 0.8rem 0 0;
+    font-size: 0.85rem;
+    color: #51575c;
+  }
+
+  .shelf-preview {
+    display: block;
+    width: 100%;
+    max-width: 28.75rem;
+    height: auto;
+    justify-self: center;
+    border: 1px solid #3a3a3a;
+    border-radius: 14px;
+    box-shadow: 0 18px 42px -22px rgb(25 30 35 / 55%);
+  }
+
+  .shelf-story { padding-block: clamp(2.8rem, 6vw, 4.5rem); }
+  .shelf-prose { max-width: 42em; margin-inline: auto; line-height: 1.8; }
+  .shelf-prose p { margin: 0; }
+  .shelf-prose p + p { margin-top: 1em; }
+  .shelf-prose h2 { margin: 1.6em 0 0.35em; font-size: 1.3rem; line-height: 1.3; }
+  .shelf-prose a { color: var(--page-accent); text-decoration: underline; text-underline-offset: 0.18em; }
+
+  @media (max-width: 760px) {
+    .shelf-intro { grid-template-columns: minmax(0, 1fr); }
+    .shelf-preview { justify-self: start; }
+  }
+</style>

@@ -9,5 +9,17 @@ export const POGO = {
   cover: 'blue',
 } as const;
 
+export const SHELF = {
+  path: '/work/shelf',
+  name: 'Shelf',
+  tagline: 'Find files by what you remember.',
+  description: 'Shelf searches your Downloads by filename, document text, photo metadata, and your own notes. It lives in the macOS menu bar.',
+  metadata: 'macOS · Apple Silicon',
+  repository: 'https://github.com/RishiAhuja/shelf',
+  release: 'https://github.com/RishiAhuja/shelf/releases/tag/v0.1.0-preview.1',
+  artwork: '/images/work/shelf/icon.webp',
+  cover: 'mist',
+} as const;
+
 // Shareable detail pages; there is deliberately no public work directory.
-export const workEntries = [POGO] as const;
+export const workEntries = [POGO, SHELF] as const;
