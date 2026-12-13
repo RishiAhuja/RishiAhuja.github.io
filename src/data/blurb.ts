@@ -89,6 +89,10 @@ const rawBlurbPosts: BlurbPost[] = [
     },
     {
       type: 'paragraph',
+      content: "For my friends who don't speak Hindi, the tweet roughly translates to “Wandering around aimlessly in college is the only real freedom modern humans will ever experience.”"
+    },
+    {
+      type: 'paragraph',
       content: "I've had a few scattered thoughts around this for quite some time now, and I suppose this tweet gave me a good enough excuse to finally sit down, stitch them together and put them out here. I'm currently in my third year of undergraduate studies, which makes me spectacularly underqualified to comment on life after college. Nevertheless, I have a few thoughts."
     },
     {
