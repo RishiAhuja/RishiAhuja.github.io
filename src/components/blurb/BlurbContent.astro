@@ -13,7 +13,9 @@ const escape = (value: string) => value.replaceAll('&', '&amp;').replaceAll('<',
 const inline = (value = '') => value.split(/(`[^`]+`|\[[^\]\n]+\]\(https?:\/\/[^)\s]+\))/g).map((part) => {
   if (part.startsWith('`') && part.endsWith('`')) return `<code>${escape(part.slice(1, -1))}</code>`;
   const link = part.match(/^\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)$/);
-  if (!link) return escape(part);
+  if (!link) return escape(part)
+    .replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*([^*\n]+)\*/g, '<em>$1</em>');
   const url = new URL(link[2]);
   const local = url.hostname === 'rishiahuja.github.io';
   return `<a href="${escape(local ? url.pathname + url.search + url.hash : url.href)}"${local ? '' : ' target="_blank" rel="noopener noreferrer"'}>${escape(link[1])}</a>`;
@@ -23,6 +25,8 @@ const youtubeId = (url: string) => url.match(/(?:youtu\.be\/|youtube\.com\/(?:wa
 ---
 <div class="blurb-content">
   {content.map((item) => {
+    if (item.type === 'divider') return <hr />;
+    if (item.type === 'illustration') return <img class="blurb-illustration" src={item.content} alt={item.alt || ''} style={{ aspectRatio: item.aspectRatio }} decoding="async" />;
     if (item.type === 'heading') {
       const level = Math.max(2, Math.min(4, (item.level || 2) - baseLevel + 2));
       const Tag = `h${level}`;
@@ -34,11 +38,16 @@ const youtubeId = (url: string) => url.match(/(?:youtu\.be\/|youtube\.com\/(?:wa
     if (item.type === 'list') return <ul>{item.items?.map((text) => <li><Fragment set:html={inline(text)} /></li>)}</ul>;
     if (item.type === 'code') return <div class="blurb-code">{item.language && <p class="code-language">{item.language}</p>}<pre tabindex="0" aria-label={`${item.language || ''} code example`}><code>{item.content}</code></pre></div>;
     if (item.type === 'image' || item.type === 'tweetImage') return <figure>
-      <div class:list={['blurb-media-frame', item.type === 'tweetImage' && 'tweet-screenshot']}>
-        <img src={item.content} alt={item.alt || 'Image accompanying this blurb'} loading="lazy" decoding="async" class="blurb-media-image" />
+      <div class:list={['blurb-media-frame', item.type === 'tweetImage' && 'tweet-screenshot']} style={item.aspectRatio ? { aspectRatio: item.aspectRatio } : undefined}>
+        <img src={item.content} alt={item.alt || 'Image accompanying this blurb'} loading="lazy" decoding="async" class="blurb-media-image"
+          style={item.cropPosition ? { objectFit: 'cover', objectPosition: item.cropPosition } : undefined} />
       </div>
-      {item.alt && <figcaption>{item.alt}</figcaption>}
-      {item.type === 'tweetImage' && item.tweetUrl && <p class="tweet-source"><a href={item.tweetUrl} target="_blank" rel="noopener noreferrer">View original post <InlineIcon name="arrow-up-right" /></a></p>}
+      {(item.caption || item.alt) && <figcaption>
+        {item.type === 'tweetImage' && item.tweetUrl && item.caption
+          ? <a href={item.tweetUrl} target="_blank" rel="noopener noreferrer">{item.caption}</a>
+          : item.caption || item.alt}
+      </figcaption>}
+      {item.type === 'tweetImage' && item.tweetUrl && !item.caption && <p class="tweet-source"><a href={item.tweetUrl} target="_blank" rel="noopener noreferrer">View original post <InlineIcon name="arrow-up-right" /></a></p>}
     </figure>;
     if (item.type === 'barChart') return <BarChart title={item.title} subtitle={item.subtitle} unit={item.unit} bars={item.bars || []} range={item.range} caption={item.caption} />;
     if (item.type === 'carousel') return <ImageCarousel images={item.images || []} caption={item.caption} aspectRatio={item.aspectRatio} />;

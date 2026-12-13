@@ -25,7 +25,7 @@ const categoryLabels = { project: 'Building', learning: 'Learning', experience: 
             <div class="blurb-entry-copy">
               <p class="blurb-entry-kind">{categoryLabels[blurb.category]}</p>
               <h2><a class="project-name" href={blurbPath(blurb.slug)}>{blurb.title}</a></h2>
-              <p class="project-desc">{blurb.subtitle || blurb.description}</p>
+              {(blurb.subtitle || blurb.description) && <p class="project-desc">{blurb.subtitle || blurb.description}</p>}
               <p class="project-venue"><time datetime={blurb.publishedDate}>{formatPostDate(new Date(`${blurb.publishedDate}T00:00:00Z`))}</time> · {blurb.readTime} min read</p>
             </div>
           </article>

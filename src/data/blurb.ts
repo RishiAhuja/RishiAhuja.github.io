@@ -2,7 +2,7 @@ import { BLOB_PATTERNS } from '../lib/blobStorage';
 import { calculateReadTime } from '../lib/readTime';
 
 export interface BlurbContent {
-  type: 'paragraph' | 'heading' | 'image' | 'code' | 'quote' | 'list' | 'twitter' | 'tweetImage' | 'linkEmbed' | 'carousel' | 'video' | 'barChart';
+  type: 'paragraph' | 'heading' | 'image' | 'illustration' | 'code' | 'quote' | 'divider' | 'list' | 'twitter' | 'tweetImage' | 'linkEmbed' | 'carousel' | 'video' | 'barChart';
   content?: string;
   level?: number; // for headings (h1, h2, etc.)
   alt?: string; // for images and videos
@@ -16,7 +16,8 @@ export interface BlurbContent {
   domain?: string; // for link embeds
   images?: { src: string; alt: string }[]; // for carousel
   caption?: string; // for carousel
-  aspectRatio?: number; // first-photo ratio, reserved before carousel images load
+  aspectRatio?: number; // width / height of the image or first carousel photo
+  cropPosition?: string; // CSS object-position for a cropped image
   poster?: string;
   captions?: string;
   transcript?: string;
@@ -37,8 +38,9 @@ export interface BlurbPost {
   description: string;
   slug: string;
   publishedDate: string;
+  publishedTime?: string; // Local time with UTC offset for RSS and article metadata
   readTime?: number; // in minutes - auto-calculated if not provided
-  cover?: 'sky' | 'peach' | 'mist' | 'mint' | 'prismer' | 'rose' | 'sand' | 'reco' | 'lilac' | 'clay' | 'sage' | 'blue';
+  cover?: 'sky' | 'peach' | 'apricot' | 'mist' | 'mint' | 'prismer' | 'rose' | 'sand' | 'reco' | 'lilac' | 'clay' | 'sage' | 'blue';
   coverImage?: string;
   socialImage?: string;
   tags: string[];
@@ -60,6 +62,314 @@ export interface BlurbCategory {
 
 // Sample blurb posts (raw data)
 const rawBlurbPosts: BlurbPost[] = [
+{
+  id: 'i-miss-college',
+  title: 'I Miss College. I Have Class Tomorrow.',
+  description: '',
+  slug: 'i-miss-college',
+  cover: 'apricot',
+  publishedDate: '2026-12-14',
+  publishedTime: '04:05:00+05:30',
+  tags: [],
+  category: 'reflection',
+  status: 'published',
+  content: [
+    {
+      type: 'paragraph',
+      content: 'Yesterday, I came across this tweet.'
+    },
+    {
+      type: 'tweetImage',
+      content: '/images/blurbs/i-miss-college/brandbird.jpg',
+      aspectRatio: 2276 / 884,
+      tweetUrl: 'https://x.com/adityx14/status/2132031904471998657',
+      caption: 'Aditya Singh Yadav on X',
+      alt: 'Aditya Singh Yadav on X: “College ke dino me awaragardi krna is the only real freedom modern humans will ever experience.”'
+    },
+    {
+      type: 'paragraph',
+      content: "I've had a few scattered thoughts around this for quite some time now, and I suppose this tweet gave me a good enough excuse to finally sit down, stitch them together and put them out here. I'm currently in my third year of undergraduate studies, which makes me spectacularly underqualified to comment on life after college. Nevertheless, I have a few thoughts."
+    },
+    {
+      type: 'paragraph',
+      content: "I find myself largely agreeing with the sentiment of this tweet, although, rather unfortunately, I don't think I've been particularly good at exercising this freedom myself. I've been trying to figure out what exactly it is about college that makes this particular kind of freedom so difficult to replicate at any other point in one's life."
+    },
+    {
+      type: 'paragraph',
+      content: "For a fairly privileged subset of people, myself included, college is perhaps the first time in our lives when we're afforded a considerable degree of autonomy over our existence, while a significant portion of the responsibility of sustaining that existence still lies with somebody else."
+    },
+    {
+      type: 'paragraph',
+      content: "You're old enough to decide what you want to do with your day, who you want to spend it with, where you want to go, what interests you want to pursue, and young enough for society to be fairly accommodating of the fact that you haven't quite figured out what you're doing with your life."
+    },
+    {
+      type: 'paragraph',
+      content: "Add to this the rather peculiar arrangement of having hundreds of people roughly your age, at roughly the same stage in their lives, living within walking distance of one another."
+    },
+    {
+      type: 'paragraph',
+      content: "I don't think I've sufficiently appreciated how convenient it is to be able to walk into a friend's room unannounced, occupy half of their bed, scroll through Twitter for an hour, occasionally exchange a few words, and leave. Neither of you had anything particularly interesting to tell the other person, nor was there anything you intended to do together. You just happened to be in the vicinity of somebody whose company you enjoyed."
+    },
+    {
+      type: 'paragraph',
+      content: "I wonder how often I'll have the luxury of doing that a decade from now."
+    },
+    {
+      type: 'paragraph',
+      content: "Although, to be fair, there's a fairly compelling argument to be made in favour of the freedom that comes with financial independence. I'd imagine that having a reasonably well-paying job, a place of my own and the ability to spend my money however I deem fit would afford me certain liberties that I don't enjoy today. There's also a considerable amount of uncertainty associated with this period of our lives that I wouldn't particularly mind getting rid of."
+    },
+    {
+      type: 'paragraph',
+      content: "For instance, let's say that a little over a decade from now, things have worked out reasonably well for me. I've finished my PhD, I'm employed as a professor at some university, I get paid a fairly decent sum of money every month to work on things that I find interesting, and I have a reasonable degree of certainty about what the next few years of my life are going to look like. Sounds like a fairly pleasant existence to me."
+    },
+    {
+      type: 'paragraph',
+      content: "What I find slightly amusing, however, is that whenever I picture this hypothetical existence of mine, I conveniently afford myself the financial resources and professional stability of a 35-year-old while retaining more or less the responsibilities of my undergraduate self. I might, by then, have a couple of kids whose education I need to finance, ageing parents to look after, a bunch of graduate students whose academic careers I'm partially responsible for, and an assortment of bills that I'm currently unaware even exist."
+    },
+    {
+      type: 'paragraph',
+      content: "I'd imagine that a considerable portion of the freedom afforded to me by the increased certainty in my life would be offset by the responsibilities I'd have accumulated in the process. And there's something rather beautiful about the fact that, at some point in my life, I might find myself working towards providing my children with the very same degree of carelessness that I currently have the privilege of enjoying."
+    },
+    {
+      type: 'paragraph',
+      content: "All of this, however, leaves me with a slightly more pressing question. When exactly am I going to learn how to play the guitar?"
+    },
+    {
+      type: 'paragraph',
+      content: "All of this, however, leaves me with a slightly more pressing question. When exactly am I going to learn how to juggle three oranges?"
+    },
+    {
+      type: 'illustration',
+      content: '/images/blurbs/i-miss-college/juggling-oranges.webp',
+      aspectRatio: 1,
+      alt: 'Two pencil-sketched hands juggling three bright oranges.'
+    },
+    {
+      type: 'paragraph',
+      content: "Now, I don't have any particularly strong feelings about juggling oranges. In fact, the possibility of learning how to juggle three oranges occurred to me approximately thirty seconds ago while I was trying to come up with an example for this paragraph. But let's assume, for the sake of this argument, that it's something I've been meaning to learn for quite some time."
+    },
+    {
+      type: 'paragraph',
+      content: "I think a lot of us operate under the rather comforting assumption that there will eventually come a point in our lives when we'll have accomplished enough of the things we're supposed to do to finally get around to doing all the other things we've been meaning to do."
+    },
+    {
+      type: 'paragraph',
+      content: "I have a fairly difficult time imagining what that particular day would look like. Am I going to wake up one fine morning, look at everything I've accomplished over the past couple of decades, conclude that I've done a satisfactory amount of work for the foreseeable future, and head downstairs to purchase three oranges?"
+    },
+    {
+      type: 'paragraph',
+      content: "I'd imagine that at practically any point in my life, irrespective of how much I've accomplished up until then, there will be an abundance of perfectly meaningful, intellectually stimulating and potentially consequential work available for me to do. And at practically every one of those points, postponing my rather ridiculous endeavour by another couple of months would be a fairly reasonable decision to make."
+    },
+    {
+      type: 'paragraph',
+      content: "I find it slightly unsettling that one could make a series of individually rational decisions over the course of several decades and, in the process, inadvertently postpone a considerable portion of the life one intended to live."
+    },
+    {
+      type: 'paragraph',
+      content: "Fortunately for me, barring any particularly unfortunate developments in the citrus industry, I should still be able to get my hands on three oranges a couple of decades from now. There are, however, certain things that I'm beginning to suspect have a considerably shorter shelf life."
+    },
+    {
+      type: 'paragraph',
+      content: "I recently came across a wonderful little blog post by Tim Urban titled [The Tail End](https://waitbutwhy.com/2015/12/the-tail-end.html), in which he proposes a slightly unconventional way of thinking about the amount of time we have left on this planet. He measures it in terms of the number of times we're likely to experience certain things again. I decided to do a little arithmetic of my own."
+    },
+    {
+      type: 'paragraph',
+      content: "Let's assume that over the course of my four years of college, I spend an average of three hours a day with a particular group of friends, for approximately 200 days a year. Between attending lectures together, having meals, going to the gym and engaging in various forms of intellectual and decidedly unintellectual discourse, I think this is a fairly conservative estimate. That amounts to roughly 2,400 hours."
+    },
+    {
+      type: 'paragraph',
+      content: "Now, let's be incredibly optimistic about the organisational capabilities of a group of six adults and assume that, upon graduating, we manage to take a four-day vacation together every single year for the next thirty years, spending approximately ten waking hours a day in each other's company. That amounts to 1,200 hours."
+    },
+    {
+      type: 'paragraph',
+      content: "Of the 34 years of friendship under consideration, approximately 67% of the time we'd spend in each other's physical company would be concentrated in the first four. What makes this calculation particularly unsettling is that I've almost certainly underestimated the former and grossly overestimated the latter."
+    },
+    {
+      type: 'paragraph',
+      content: "For some perspective, I parted ways with some of my closest friends from school after the tenth grade. On a particularly good year, I get to see them twice, for approximately three hours on each occasion. Even then, it's quite rare for all of us to be present. That's six hours a year. And these are people with whom I share a hometown, a geographical convenience I'm unlikely to enjoy with most of my friends from college."
+    },
+    {
+      type: 'paragraph',
+      content: "If I were to substitute this figure into my rather crude little calculation, the subsequent thirty years of friendship would amount to approximately 180 hours together, bringing the percentage of time concentrated in those initial four years to a rather uncomfortable 93%."
+    },
+    {
+      type: 'paragraph',
+      content: "**Four years out of thirty-four. Almost 93% of our time together.**"
+    },
+    {
+      type: 'paragraph',
+      content: "What's particularly interesting to me about this calculation is that the initial 2,400 hours require practically no conscious effort on my part to materialise. A considerable portion of them can be attributed to the fact that some of us happen to get hungry around the same time every afternoon."
+    },
+    {
+      type: 'paragraph',
+      content: "The subsequent 1,200 hours in my original, considerably more optimistic estimate would require a rather impressive degree of commitment from all six of us, a considerable amount of money, the cooperation of several employers and, presumably, an exceptionally functional WhatsApp group. And even if we were to somehow pull this off, I'm not entirely convinced that the two sets of hours are interchangeable."
+    },
+    {
+      type: 'paragraph',
+      content: "Suppose, for instance, that the six of us decide to trek up to Chandrashila sometime during our undergraduate years and, twenty years later, in a collective fit of nostalgia, decide to recreate the trip in its entirety. We manage to get everybody on board, stay at the same little accommodation in Chopta, wake up at the same ungodly hour in the morning, take the same route up through Tungnath and, assuming our knees are reasonably cooperative, make it to the summit in time to witness the sunrise."
+    },
+    {
+      type: 'paragraph',
+      content: "How much of the original experience have we actually managed to recreate?"
+    },
+    {
+      type: 'paragraph',
+      content: "There's a rather famous observation attributed to the Greek philosopher Heraclitus, commonly paraphrased as follows."
+    },
+    {
+      type: 'quote',
+      content: "No man ever steps in the same river twice, for it's not the same river and he's not the same man."
+    },
+    {
+      type: 'image',
+      content: '/images/blurbs/i-miss-college/gramphu-river.webp',
+      aspectRatio: 4 / 3,
+      cropPosition: '50% 56%',
+      alt: 'A turquoise river winds past a large boulder between misty, snow-dusted slopes.',
+      caption: 'A river I photographed in Gramphu.'
+    },
+    {
+      type: 'paragraph',
+      content: "You could step into a river, step out of it and almost immediately step back in, and the water that was flowing past your feet a couple of seconds ago would have already made its way a little further downstream."
+    },
+    {
+      type: 'paragraph',
+      content: "What I find considerably more interesting about this analogy, however, is that even if you were to somehow restore every single molecule of water in that river to its original position, you'd still have a fairly difficult time recreating the experience. You now possess the memory of having stepped into that river once."
+    },
+    {
+      type: 'paragraph',
+      content: "Which brings me to a question I've occasionally found myself thinking about in entirely unrelated contexts. Are things generally more enjoyable the first time around or the second?"
+    },
+    {
+      type: 'paragraph',
+      content: "Take music, for instance. I remember listening to J. Cole's *The Fall-Off* for the first time earlier this year and having an absolutely wonderful time doing so. There's a very particular kind of pleasure associated with having absolutely no idea what an artist intends to do with the remaining three minutes of a song and being pleasantly surprised by what eventually follows."
+    },
+    {
+      type: 'paragraph',
+      content: "Having subsequently listened to the album an arguably unreasonable number of times, however, I've come to appreciate a considerable number of little nuances in Cole's writing, delivery and the production of the album that had completely escaped my attention on my first listen."
+    },
+    {
+      type: 'paragraph',
+      content: "A considerable portion of the pleasure I now derive from listening to certain tracks on the album comes from knowing *exactly* what's about to happen. I find myself reaching for the volume button a good fifteen seconds before a particular verse, an instrumental passage or a beat switch that I'm particularly fond of. I obviously couldn't have done that the first time around."
+    },
+    {
+      type: 'paragraph',
+      content: "Rather amusingly, as I write this, I'm yet to listen to the new music Cole put out on the tenth anniversary of *4 Your Eyez Only*, despite having been ridiculously excited about it ever since the announcement."
+    },
+    {
+      type: 'paragraph',
+      content: "I've had several opportunities to listen to it over the past couple of days. I could've quite conveniently put it on while working, walking to the gym or doing any of the dozen other things I ordinarily do while listening to music. I just haven't felt particularly inclined to share my attention with anything else for the duration of my first listen."
+    },
+    {
+      type: 'paragraph',
+      content: "I have, presumably, the rest of my life to listen to these songs as many times as I please. I have precisely one opportunity to listen to them for the first time."
+    },
+    {
+      type: 'paragraph',
+      content: "I'm aware of the rather delightful irony of having spent the better part of this essay arguing against the postponement of experiences, only to find myself deliberately postponing one for essentially the same reason."
+    },
+    {
+      type: 'paragraph',
+      content: "And then there's the rather curious phenomenon of developing an extraordinary amount of affection for an otherwise fairly mediocre piece of music simply because it happened to be playing rather frequently during a particularly pleasant period of your life. I suspect that, given enough time, it becomes increasingly difficult to distinguish how much of your affection for a particular song can be attributed to the music itself and how much of it can be attributed to everything else you've inadvertently attached to it over the years."
+    },
+    {
+      type: 'paragraph',
+      content: "Coming back to our hypothetical trek to Chandrashila, it's entirely conceivable that the six of us have a significantly better time in our forties than we did in our twenties. Although I suspect that a considerable portion of the pleasure we'd derive from standing at the summit, looking out at the Himalayas in our forties, would come from the knowledge that twenty years ago, six considerably younger versions of ourselves had stood at that very spot."
+    },
+    {
+      type: 'paragraph',
+      content: "Which is a rather unfortunate little detail if, in your twenties, you'd decided to postpone the trip until your forties."
+    },
+    { type: 'divider' },
+    {
+      type: 'paragraph',
+      content: "There's another aspect of this whole business of recreating experiences that I find particularly fascinating. I could, for instance, return to my hostel room fifteen years from now. Suppose that, for the sake of this rather elaborate thought experiment, absolutely nothing about the place has changed. The furniture is exactly where I left it, the walls are the same colour, the same people occupy the adjacent rooms, and we're sitting around having pretty much the same conversations we used to have as undergraduates."
+    },
+    {
+      type: 'paragraph',
+      content: "There would still be one fairly fundamental difference between the two evenings. On the first occasion, I was having a fairly ordinary Tuesday evening. On the second, I'd have travelled several hundred kilometres to relive it."
+    },
+    {
+      type: 'image',
+      content: '/images/blurbs/i-miss-college/campus-evening.webp',
+      aspectRatio: 4 / 3,
+      alt: 'Students walk across the NIT Jalandhar campus beneath blue clouds lit gold by the setting sun.',
+      caption: 'A fairly ordinary Tuesday.'
+    },
+    {
+      type: 'paragraph',
+      content: "I wonder how much of the appeal of that particular Tuesday evening can be attributed to the fact that, at the time, I was under the impression that I had an almost inexhaustible supply of similar Tuesday evenings at my disposal."
+    },
+    {
+      type: 'paragraph',
+      content: "In fact, I think one of the things I'll miss most about college is the extraordinary ease with which I can decline an invitation to do something with my friends."
+    },
+    {
+      type: 'paragraph',
+      content: "*“Aaj rehne de yaar, kal chalte hain.”*"
+    },
+    {
+      type: 'paragraph',
+      content: "And there's a reasonably good chance that tomorrow, at approximately the same time, the same set of people will be available and equally enthusiastic about doing whatever it was that we intended to do today. I hadn't quite considered the luxury of being able to take someone else's availability for granted until I started writing this."
+    },
+    {
+      type: 'paragraph',
+      content: "I recently learnt that there's a term for the rather peculiar feeling of missing something while you're still experiencing it. It's called *anticipatory nostalgia*. I'm fairly certain I've been experiencing some degree of it for a while now."
+    },
+    {
+      type: 'paragraph',
+      content: "Every once in a while, I'll find myself in the middle of a particularly ordinary evening and, for whatever reason, become acutely aware of the fact that a decade from now, I'd probably be willing to part with a fairly unreasonable sum of money to be able to spend another evening exactly like this one. And almost immediately, I find myself in a rather strange predicament."
+    },
+    {
+      type: 'paragraph',
+      content: "What exactly am I supposed to do with this information? Am I supposed to pay a little more attention to the conversation? Take a few photographs? Stay out for another hour? Make a conscious effort to commit some of the more mundane details of the evening to memory?"
+    },
+    {
+      type: 'paragraph',
+      content: "At what point does my preoccupation with how fondly I'll remember a particular moment in the future begin to interfere with my ability to enjoy it in the present?"
+    },
+    {
+      type: 'paragraph',
+      content: "There's something particularly ridiculous about the possibility of spending your undergraduate years worrying about whether you're making sufficiently good memories to look back upon for the rest of your life. I've somehow managed to turn *awaaragardi* into yet another thing I'm concerned about underperforming at."
+    },
+    {
+      type: 'paragraph',
+      content: "Having said all of this, I do sincerely hope that the gentleman who wrote that tweet is wrong. Unfortunately for me, the gentleman in question happens to be a senior of mine who's already graduated, which gives him the rather unfair advantage of having actually experienced life after college. I'd be a little disappointed to discover that I'd exhausted my lifetime's supply of freedom by the time I turned twenty-two."
+    },
+    {
+      type: 'paragraph',
+      content: "It also occurs to me that I've been rather unfair to the hypothetical 35-year-old version of myself throughout the course of this blurb. I've gone to considerable lengths to furnish his existence with financial obligations, professional commitments and dependents of various ages, and have somehow neglected to give the poor fellow a single friend."
+    },
+    {
+      type: 'paragraph',
+      content: "For all I know, he occasionally walks into a colleague's office with absolutely no business being there, pulls up a chair and proceeds to waste the next couple of hours of both their lives discussing something of remarkably little consequence. He might even be considerably better at *awaaragardi* than I am. I'd quite like that."
+    },
+    {
+      type: 'paragraph',
+      content: "I'm not entirely sure what to do with most of the observations I've made over the course of this blurb. I remain rather fond of my ambitions, genuinely enjoy a considerable portion of the work that occupies my time, and will, in all likelihood, continue to postpone several things I'd like to do until some imaginary point in the future when I have my life sufficiently figured out."
+    },
+    {
+      type: 'paragraph',
+      content: "Perhaps I'd just like to get a little more comfortable with the idea of occasionally leaving perfectly meaningful work unfinished."
+    },
+    {
+      type: 'paragraph',
+      content: "There's also something mildly amusing about having spent the better part of an evening sitting alone in my room, writing a few thousand words about the importance of occasionally doing absolutely nothing with my friends."
+    },
+    {
+      type: 'paragraph',
+      content: "Anyway, I think I'll go downstairs for some chai."
+    },
+    {
+      type: 'paragraph',
+      content: "I have class tomorrow."
+    },
+    {
+      type: 'paragraph',
+      content: "*P.S. I don't actually have class tomorrow. I just really liked the title.*"
+    }
+  ]
+},
 {
   id: 'fern',
   projectId: 'fern',

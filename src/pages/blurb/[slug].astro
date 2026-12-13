@@ -1,7 +1,7 @@
 ---
 import type { GetStaticPaths } from 'astro';
 import { getCollection } from 'astro:content';
-import { paperBlurbs, publishedBlurbs, blurbPath } from '../../lib/blurbs';
+import { paperBlurbs, publishedBlurbs, blurbPath, blurbPublishedAt } from '../../lib/blurbs';
 import { pubPath } from '../../lib/research';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
@@ -25,7 +25,7 @@ import { authorSchema } from '../../lib/constants';
 
 export const getStaticPaths = (() => {
   return blurbPosts
-    .filter((post) => post.status === 'published')
+    .filter((post) => post.status === 'published' || import.meta.env.DEV)
     .map((post) => ({
       params: { slug: post.slug },
       props: { post },
@@ -43,7 +43,7 @@ const relatedBlurbs = publishedBlurbs().filter((note) => note.slug !== post.slug
 const hasTwitter = post.content.some((item) => item.type === 'twitter' && item.tweetId && item.tweetId.length >= 15);
 ---
 
-<BaseLayout title={`${post.title} · Rishi Ahuja`} description={post.description} cover={cover} publishedTime={`${post.publishedDate}T00:00:00Z`}>
+<BaseLayout title={`${post.title} · Rishi Ahuja`} description={post.description} cover={cover} publishedTime={blurbPublishedAt(post)}>
   <CoverPreload slot="head" cover={artwork} variant="hero" />
   <JsonLd
     data={{
@@ -51,7 +51,7 @@ const hasTwitter = post.content.some((item) => item.type === 'twitter' && item.t
       '@type': 'BlogPosting',
       headline: post.title,
       description: post.description,
-      datePublished: post.publishedDate,
+      datePublished: blurbPublishedAt(post),
       image: new URL(ogImagePath(blurbPath(post.slug)), Astro.site).toString(),
       author: authorSchema(Astro.site!),
       url: new URL(blurbPath(post.slug), Astro.site).toString(),
@@ -71,7 +71,7 @@ const hasTwitter = post.content.some((item) => item.type === 'twitter' && item.t
               <h1>{post.title}</h1>
             </div>
             <p class="project-authors">Rishi Ahuja</p>
-            <p class="project-lede">{post.subtitle || post.description}</p>
+            {(post.subtitle || post.description) && <p class="project-lede">{post.subtitle || post.description}</p>}
           </div>
           <div class="project-hero-meta">
             <p class="project-info">
