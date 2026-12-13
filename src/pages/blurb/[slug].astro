@@ -33,6 +33,7 @@ export const getStaticPaths = (() => {
 }) satisfies GetStaticPaths;
 
 const { post } = Astro.props as { post: BlurbPost };
+const lede = post.subtitle ?? post.description;
 const published = formatPostDate(new Date(`${post.publishedDate}T00:00:00`));
 const headings = blurbHeadings(post.content);
 const showToc = hasWritingToc(headings);
@@ -71,7 +72,7 @@ const hasTwitter = post.content.some((item) => item.type === 'twitter' && item.t
               <h1>{post.title}</h1>
             </div>
             <p class="project-authors">Rishi Ahuja</p>
-            {(post.subtitle || post.description) && <p class="project-lede">{post.subtitle || post.description}</p>}
+            {lede && <p class="project-lede">{lede}</p>}
           </div>
           <div class="project-hero-meta">
             <p class="project-info">

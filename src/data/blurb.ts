@@ -65,7 +65,8 @@ const rawBlurbPosts: BlurbPost[] = [
 {
   id: 'i-miss-college',
   title: 'I Miss College. I Have Class Tomorrow.',
-  description: '',
+  subtitle: '',
+  description: 'When exactly am I going to learn how to juggle three oranges?',
   slug: 'i-miss-college',
   cover: 'apricot',
   publishedDate: '2026-12-14',
