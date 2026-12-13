@@ -137,10 +137,6 @@ const rawBlurbPosts: BlurbPost[] = [
     },
     {
       type: 'paragraph',
-      content: "All of this, however, leaves me with a slightly more pressing question. When exactly am I going to learn how to play the guitar?"
-    },
-    {
-      type: 'paragraph',
       content: "All of this, however, leaves me with a slightly more pressing question. When exactly am I going to learn how to juggle three oranges?"
     },
     {
