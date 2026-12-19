@@ -11,6 +11,7 @@ abstract: "Prompts labeled “emotional” or “metacognitive” often mix self
 venue: "Findings of WSDM 2027"
 proceedings: "Findings of WSDM 2027"
 status: "accepted"
+publication_note: "DoubtBench was accepted to Findings of WSDM 2027. We haven’t been able to secure funding for the required author registration. If the paper doesn’t appear in the WSDM proceedings, we plan to submit it elsewhere."
 sort_date: 2026-11-03
 authors:
   - name: "Rishi Ahuja"

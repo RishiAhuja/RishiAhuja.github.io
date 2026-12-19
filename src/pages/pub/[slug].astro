@@ -189,9 +189,9 @@ const citationMeta = [
     </section>
 
     <article class="project-body wrap">
-      <aside class="project-tldr" aria-label="Summary">
-        <h2>TL;DR</h2>
-        <p>{paper.data.tldr}</p>
+      <aside class:list={['project-tldr', { 'project-publication-status': paper.data.publication_note }]} aria-label={paper.data.publication_note ? 'Publication status' : 'Summary'}>
+        <h2>{paper.data.publication_note ? 'Publication status.' : 'TL;DR'}</h2>
+        <p>{paper.data.publication_note ?? paper.data.tldr}</p>
       </aside>
       {hasBody ? (
         <div class="project-prose">

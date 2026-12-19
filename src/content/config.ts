@@ -14,6 +14,7 @@ const researchCollection = defineCollection({
     abstract: z.string(),
     venue: z.string(),
     proceedings: z.string(),
+    publication_note: z.string().optional(),
     status: z.enum(['accepted', 'published']),
     sort_date: z.date(),
     published_date: z.date().optional(),

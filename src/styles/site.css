@@ -818,6 +818,8 @@ body.cover-blue { --page-accent: #2a5f7a; --cover-fill: var(--cover-blue); }
   color: var(--text-muted);
 }
 
+.project-publication-status h2 { color: var(--page-accent); }
+
 .project-tldr p { margin: 0; }
 
 .project-prose h2 {
