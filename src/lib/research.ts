@@ -42,7 +42,7 @@ type CitationFields = {
   sort_date: Date;
   published_date?: Date;
   bibtex?: string;
-  citation?: { doi?: string; booktitle?: string; publisher?: string; publisher_short?: string; first_page?: number; last_page?: number };
+  citation?: { accepted_only?: boolean; doi?: string; booktitle?: string; publisher?: string; publisher_short?: string; first_page?: number; last_page?: number };
   event?: { label: string };
 };
 
@@ -69,6 +69,12 @@ const citedPublisher = (paper: CitationFields) => paper.citation?.publisher_shor
 const doiUrl = (paper: CitationFields) => (paper.citation?.doi ? `https://doi.org/${paper.citation.doi}` : undefined);
 
 export const acmCitation = (paper: CitationFields) => {
+  if (paper.citation?.accepted_only) {
+    return [
+      sentence(joinNames(paper.authors.map((author) => citationName(author.name)), 'and')),
+      `${paperYear(paper)}.`, sentence(paper.title), sentence(`Accepted, ${containerTitle(paper)}`),
+    ].join(' ');
+  }
   const details = [citedPublisher(paper), pageRange(paper)].filter(Boolean).join(', ');
   return [
     sentence(joinNames(paper.authors.map((author) => citationName(author.name)), 'and')),
@@ -90,6 +96,10 @@ const apaName = (name: string) => {
 export const apaCitation = (paper: CitationFields) => {
   const names = paper.authors.map((author) => apaName(author.name));
   const authors = names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')}, & ${names.at(-1)}`;
+  if (paper.citation?.accepted_only) {
+    return [sentence(authors), `(${paperYear(paper)}).`, sentence(paper.title),
+      sentence(`Accepted, ${containerTitle(paper)}`)].join(' ');
+  }
   const pages = pageRange(paper);
   const container = `${containerTitle(paper)}${pages ? ` (pp. ${pages})` : ''}`;
   return [

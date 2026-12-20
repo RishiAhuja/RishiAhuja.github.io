@@ -44,7 +44,7 @@ const venueTitle = containerTitle(paper.data);
 const citationMeta = [
   ['citation_title', paper.data.title],
   ...paper.data.authors.map((author) => ['citation_author', citationName(author.name)]),
-  ['citation_publication_date', citedDate.replaceAll('-', '/')],
+  ...(citation?.accepted_only ? [] : [['citation_publication_date', citedDate.replaceAll('-', '/')]]),
   ['citation_conference_title', venueTitle],
   ...(citation?.publisher ? [['citation_publisher', citation.publisher]] : []),
   ...(citation?.isbn ? [['citation_isbn', citation.isbn]] : []),
@@ -61,7 +61,7 @@ const citationMeta = [
   title={`${paper.data.short_name} · Rishi Ahuja`}
   description={paper.data.description}
   cover={paper.data.cover}
-  publishedTime={publicationDate.toISOString()}
+  publishedTime={citation?.accepted_only ? undefined : publicationDate.toISOString()}
 >
   <CoverPreload slot="head" cover={paperArtwork(paper.slug)} variant="hero" />
   {citationMeta.map(([name, content]) => <meta slot="head" name={name} content={content} />)}
@@ -74,7 +74,7 @@ const citationMeta = [
       alternateName: paper.data.short_name,
       description: paper.data.description,
       abstract: paper.data.abstract,
-      datePublished: citedDate,
+      ...(citation?.accepted_only ? {} : { datePublished: citedDate }),
       creativeWorkStatus: paper.data.status === 'published' ? 'Published' : 'Accepted',
       inLanguage: 'en',
       image: imageUrl,
@@ -177,7 +177,7 @@ const citationMeta = [
                 ))}
               </div>
             )}
-            <p class="project-info">{paper.data.venue}</p>
+            <p class="project-info">{citation?.accepted_only && 'Accepted · '}{paper.data.venue}</p>
           </div>
         </div>
         <div class={`project-hero-cover ${paper.data.cover}`}>

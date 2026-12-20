@@ -6,7 +6,7 @@ const researchCollection = defineCollection({
     title: z.string(),
     short_name: z.string(),
     is_new: z.boolean().default(false),
-    cover: z.enum(['blue', 'rose', 'sand', 'lavender', 'citron']),
+    cover: z.enum(['blue', 'rose', 'sand', 'lavender', 'citron', 'clay', 'sage']),
     blurb: z.string(),
     lede: z.string(),
     description: z.string(),
@@ -78,6 +78,8 @@ const researchCollection = defineCollection({
     citation: z.object({
       doi: z.string().regex(/^10\.\d{4,}\/\S+$/).optional(),
       booktitle: z.string().optional(),
+      // Acceptance is confirmed; a publication date or proceedings record is not.
+      accepted_only: z.boolean().optional(),
       publisher: z.string().optional(),
       // How the publisher's own citations name it, e.g. "IJCAI".
       publisher_short: z.string().optional(),
