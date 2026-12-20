@@ -26,7 +26,7 @@ const fallback = variant === 'hero' ? cover.heroWebp : cover.cardWebp;
   <source type="image/webp" srcset={webpSrcset} sizes={sizes} />
   <img
     src={fallback}
-    alt=""
+    alt={variant === 'hero' ? (cover.alt ?? '') : ''}
     width={cover.width}
     height={cover.height}
     sizes={sizes}

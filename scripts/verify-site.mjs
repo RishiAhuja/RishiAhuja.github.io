@@ -51,7 +51,7 @@ for (const [path, html] of index) {
   assert.equal(ogUrl, canonical.href, `${path}: og:url must match the canonical URL`);
   if (/^\/writings\/[^/]+/.test(path)) assert.ok(html.includes('rishi2220.hashnode.dev'), `${path}: article must still link to its Hashnode original`);
   if (/^\/pub\/[^/]+/.test(path)) {
-    for (const name of ['citation_title', 'citation_author', 'citation_publication_date', 'citation_conference_title']) assert.ok(html.includes(`name="${name}"`), `${path}: missing ${name}`);
+    for (const name of ['citation_title', 'citation_author', 'citation_conference_title']) assert.ok(html.includes(`name="${name}"`), `${path}: missing ${name}`);
     assert.ok(html.includes('"@type":"ScholarlyArticle"'), `${path}: missing ScholarlyArticle schema`);
   }
   if (/^\/(writings|blurb)\/[^/]+/.test(path)) assert.ok(html.includes('"@type":"BlogPosting"'), `${path}: missing BlogPosting schema`);
@@ -100,6 +100,13 @@ for (const file of paperFiles) {
   const html = index.get(`/pub/${slug}`);
   assert.ok(html.includes('<dt>ACM</dt>') && html.includes('<dt>APA</dt>'), `${slug}: missing plain-text citations`);
   assert.ok(!/<dd>[^<]*\bDr\./.test(html), `${slug}: citations must omit honorifics`);
+  const acceptedOnly = /^  accepted_only: true$/m.test(await readFile(join('src/content/research', file), 'utf8'));
+  assert.equal(html.includes('name="citation_publication_date"'), !acceptedOnly, `${slug}: publication date must match the known record`);
+  if (acceptedOnly) {
+    assert.ok(html.includes('"creativeWorkStatus":"Accepted"'));
+    assert.ok(!html.includes('"datePublished"') && !html.includes('article:published_time'));
+    assert.ok(!html.includes('Paper presented at') && !html.includes('To appear.'));
+  }
   if (html.includes('id="bibtex-code"')) {
     assert.ok(html.includes(`href="/pub/${slug}.bib"`), `${slug}: missing BibTeX download`);
     assert.ok((await readFile(join(dist, 'pub', `${slug}.bib`), 'utf8')).includes('@'), `${slug}: empty BibTeX file`);

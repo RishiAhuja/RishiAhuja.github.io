@@ -3,6 +3,7 @@ export const COVER_HEIGHT = 1448;
 
 export type CoverSet = {
   stem: string;
+  alt?: string;
   cardAvif: string;
   cardWebp: string;
   heroAvif: string;
@@ -11,7 +12,8 @@ export type CoverSet = {
   height: number;
 };
 
-const coverSet = (stem: string): CoverSet => ({
+const coverSet = (stem: string, alt?: string): CoverSet => ({
+  alt,
   stem,
   cardAvif: `/images/covers-opt/${stem}-card.avif`,
   cardWebp: `/images/covers-opt/${stem}-card.webp`,
@@ -22,6 +24,8 @@ const coverSet = (stem: string): CoverSet => ({
 });
 
 const RESEARCH_ARTWORK: Record<string, CoverSet> = {
+  ahuja2027continuationanchoring: coverSet("research-continuation-anchoring", "Three overlapping brick-red ink impressions repeat the same small cutout across a pale diagonal stripe."),
+  dwivedi2027latentslots: coverSet("research-latent-thinking-slots", "Two sage impressions repeat the same shapes while a dark pine band sweeps past them."),
   ahuja2027scambranch: coverSet('research-scambranch'),
   ahuja2027doubtbench: coverSet('research-doubtbench'),
   ahuja2026icfd31k: coverSet('research-icfd31k'),
