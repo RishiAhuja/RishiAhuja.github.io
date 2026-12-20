@@ -1,8 +1,8 @@
 export const FEATURED_SLUGS = [
-  'ahuja2027scambranch',
-  'ahuja2027doubtbench',
+  'ahuja2027continuationanchoring',
+  'dwivedi2027latentslots',
   'ahuja2026icfd31k',
-  'ahuja2026scopebenchpr',
+  'ahuja2027scambranch',
 ] as const;
 
 type AwardEntry = {
