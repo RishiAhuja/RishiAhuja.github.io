@@ -1,7 +1,6 @@
 ---
 title: "It’s Not What the Scammer Says, It’s How You Reply: Small Scam Detectors Judge Code-Mixed Fraud Calls by the Victim"
 short_name: "ScamBranch"
-is_new: true
 cover: "citron"
 blurb: "Testing whether small scam detectors judge the caller’s request or the victim’s reply."
 lede: "When a small model flags a phone call as a scam, is it responding to what the caller asks for, or to how the person on the other end reacts? ScamBranch fixes the caller’s request and varies only the reply to find out."
