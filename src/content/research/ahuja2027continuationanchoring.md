@@ -3,7 +3,7 @@ title: "Continuation Anchoring: Multimodal Assistants Keep Misreadings That Thei
 short_name: "Continuation Anchoring"
 is_new: true
 cover: "clay"
-blurb: "A model can find a chart reading unlikely and still carry it into its answer. The same reading gets checked more often when it comes from the user."
+blurb: "When multimodal assistants retain chart errors they score as unlikely."
 lede: "A chart shows Q2 above Q3, but the assistant’s draft says the opposite. If the chart is still in view, does the assistant trust the picture or its own words?"
 description: "A WSDM 2027 short paper on when multimodal assistants preserve or correct a planted chart misreading."
 tldr: "Across nine models, continuing a flawed chart reading corrected 17–53% of planted errors. When the user quoted the same reading, eight of the nine corrected 68–99%. Spotting a mismatch in a model’s scores is not the same as knowing that it will fix it."

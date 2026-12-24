@@ -3,7 +3,7 @@ title: "Decodable, Redundant, Unused: Auditing Latent Thinking Slots in Vision-L
 short_name: "Decodable, Redundant, Unused"
 is_new: true
 cover: "sage"
-blurb: "A separate reader can extract scene facts from hidden “thinking” slots. Do the models themselves need those slots to answer?"
+blurb: "Testing whether vision-language models use latent thinking slots."
 lede: "If you can read a fact from a model’s hidden state, does that mean the model uses it? The paper tests that distinction by changing the hidden slots while keeping the visual question fixed."
 description: "A WSDM 2027 short paper testing what hidden thinking slots encode and whether two released vision-language models need them to answer."
 tldr: "On 4,001 held-out SAT-v2 questions, scene information could be read from the slots and from nearby prompt positions. Editing the slots changed the two released models’ accuracy by at most 0.1 percentage points; applying a comparable edit to the image tokens cost about 19 points."
