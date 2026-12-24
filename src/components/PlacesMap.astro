@@ -168,7 +168,7 @@ const pinClass = (d: Dot) => ['map-pin', { home: d.place?.home, trip: d.place?.t
         <rect x={nx1} y={ny1} width={nx2 - nx1} height={ny2 - ny1} rx="4" />
         <text x={nx2 + 6} y={ny1 + 12}>North, enlarged →</text>
       </a>
-      {indiaDots.filter((d) => inBox(d.place!, NORTH_INDIA)).map((d) => <circle class:list={['map-dot-tiny', { trip: d.place?.trip }]} cx={d.x} cy={d.y} r="2.2" />)}
+      {indiaDots.filter((d) => inBox(d.place!, NORTH_INDIA)).map((d) => <circle class:list={['map-dot-tiny', { trip: d.place?.trip, layover: d.place?.layover }]} cx={d.x} cy={d.y} r="2.2" />)}
       {indiaLabelled.map((d, i) => (
         <a href={`#${d.id}`} class:list={pinClass(d)} aria-label={d.label}>
           <circle cx={d.x} cy={d.y} r={d.r} />
@@ -199,7 +199,7 @@ const pinClass = (d: Dot) => ['map-pin', { home: d.place?.home, trip: d.place?.t
     <span><i class="key-work"></i>Research, talks, and hackathons</span>
     <span><i class="key-trip"></i>Trips</span>
     <span><i class="key-next"></i>Coming up</span>
-    <span><i class="key-layover"></i>Layovers</span>
+    <span><i class="key-layover"></i>Transit &amp; layovers</span>
   </p>
 </div>
 
@@ -226,6 +226,7 @@ const pinClass = (d: Dot) => ['map-pin', { home: d.place?.home, trip: d.place?.t
   .map-pin .map-count { fill: #fff; stroke: none; font-size: 11px; font-weight: 700; }
   .map-dot-tiny { fill: var(--accent); }
   .map-dot-tiny.trip { fill: #4a7a3f; }
+  .map-dot-tiny.layover { fill: #fff; stroke: #8b8b8b; stroke-width: 1; }
   .map-north-box rect { fill: rgb(23 78 166 / .05); stroke: var(--accent); stroke-width: 1; stroke-dasharray: 4 3; }
   .map-north-box text { fill: var(--accent); font-size: 12px; font-weight: 500; }
   .map-north-box:hover rect { fill: rgb(23 78 166 / .1); }

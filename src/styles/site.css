@@ -1820,6 +1820,7 @@ main:focus, [tabindex='-1']:focus { outline: none; }
 .talk-confirm { margin: 12px 0 0; padding: 8px 12px; border-left: 3px solid #d9a441; background: #fbf4e6; color: #6b4a0e; font-size: 14px; }
 .talk-photo { margin: 0; }
 .talk-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; background: var(--bg-soft); }
+#indoml-2026 .talk-photo img { object-position: center top; }
 
 /* Places: one short entry per city, grouped by why I went. */
 .places-list { display: grid; gap: 36px; }

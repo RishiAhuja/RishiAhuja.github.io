@@ -23,18 +23,6 @@ export interface Talk {
 
 export const talks: Talk[] = [
   {
-    id: 'wsdm-2027',
-    title: 'DoubtBench: Does Self-Doubt Help Language Models—or Just Make Them Check?',
-    event: 'Findings of WSDM 2027',
-    place: 'Hong Kong',
-    date: '2027-02-15',
-    display: '15–19 Feb 2027',
-    formats: ['Presentation'],
-    note: 'The exact day is not announced yet.',
-    paper: '/pub/ahuja2027doubtbench',
-    links: [{ label: 'Code', url: 'https://github.com/RishiAhuja/ahuja2027doubtbench' }],
-  },
-  {
     id: 'indoml-2026',
     title: 'DoubtBench: Does Self-Doubt Help Language Models—or Just Make Them Check?',
     event: 'IndoML 2026 · Undergraduate Forum',
@@ -48,6 +36,7 @@ export const talks: Talk[] = [
       { label: 'Poster', url: 'https://artifacts.rishia.in/talks/2026-indoml-doubtbench-poster.pdf' },
       { label: 'IndoML 2026', url: 'https://indoml.in' },
     ],
+    photo: { src: '/images/talks/indoml-poster.webp', alt: 'Rishi beside his DoubtBench poster at the IndoML Undergraduate Forum', width: 960, height: 819 },
   },
   {
     id: 'confai-2026',

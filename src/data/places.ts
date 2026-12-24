@@ -20,7 +20,7 @@ export interface Place {
   home?: boolean;
   // Trips get their own marker colour.
   trip?: boolean;
-  // Airports passed through: drawn lighter and kept out of the city count.
+  // Transport-only stops: drawn lighter and kept out of the city count.
   layover?: boolean;
   // The side the map tries first for this place's label.
   mapLabel?: 'left' | 'right';
@@ -35,7 +35,7 @@ export const places: Place[] = [
   {
     id: 'bremen', group: 'work', city: 'Bremen', country: 'Germany', lat: 53.08, lon: 8.8,
     visits: [{
-      display: '15–21 Aug 2026',
+      display: '15–23 Aug 2026',
       what: 'IJCAI–ECAI 2026: talks and posters on ICFD-31k and ScopeBench-PR.',
       links: [
         { label: 'Talks', url: '/talks#ijcai-2026-icfd' },
@@ -55,7 +55,7 @@ export const places: Place[] = [
   {
     id: 'rio', group: 'work', city: 'Rio de Janeiro', country: 'Brazil', lat: -22.91, lon: -43.17,
     visits: [{
-      display: 'Apr 2026',
+      display: '22–29 Apr 2026',
       what: 'ICLR 2026: presented temporal retrieval at the TSALM Workshop.',
       links: [
         { label: 'Talks', url: '/talks#iclr-2026-tsalm' },
@@ -68,13 +68,13 @@ export const places: Place[] = [
     id: 'hong-kong', group: 'work', city: 'Hong Kong', country: 'Hong Kong', lat: 22.32, lon: 114.17,
     visits: [{
       display: 'Feb 2027',
-      what: 'WSDM 2027: presenting DoubtBench in Findings.',
+      what: 'A possible trip for WSDM 2027.',
       upcoming: true,
-      links: [{ label: 'Talks', url: '/talks#wsdm-2027' }],
+      links: [{ label: 'DoubtBench', url: '/pub/ahuja2027doubtbench/' }],
     }],
   },
 
-  // Layovers
+  // Transit and layovers
   {
     id: 'rome', group: 'layovers', city: 'Rome', country: 'Italy', lat: 41.8, lon: 12.25, layover: true,
     visits: [{ display: 'Apr 2026', what: 'On the way to Rio.', links: [{ label: 'The story', url: RIO_STORY }] }],
@@ -86,6 +86,11 @@ export const places: Place[] = [
   {
     id: 'istanbul', group: 'layovers', city: 'Istanbul', country: 'Türkiye', lat: 41.26, lon: 28.74, layover: true,
     visits: [{ display: 'Aug 2026', what: 'On the way to and from Bremen.', links: [{ label: 'The story', url: BREMEN_STORY }] }],
+  },
+
+  {
+    id: 'ghaziabad', group: 'layovers', city: 'Ghaziabad (Hindon)', country: 'India', lat: 28.70, lon: 77.36, layover: true, mapLabel: 'left',
+    visits: [{ display: 'Dec 2026', what: 'Departed from Hindon Airport for Kolkata.' }],
   },
 
   // Home, study, and nearby visits
@@ -100,7 +105,7 @@ export const places: Place[] = [
   {
     id: 'mohali', group: 'work', city: 'Mohali', country: 'India', lat: 30.7, lon: 76.72, mapLabel: 'left',
     visits: [{
-      display: '31 Oct – 1 Nov 2026',
+      display: '30 Oct – 1 Nov 2026',
       what: 'ConfAI at Plaksha University: a flash talk and poster on ICFD-31k.',
       links: [{ label: 'Talks', url: '/talks#confai-2026' }, { label: 'Photos', url: gallery('oct-2026') }],
     }],
@@ -176,19 +181,33 @@ export const places: Place[] = [
   {
     id: 'bengaluru', group: 'work', city: 'Bengaluru', country: 'India', lat: 12.97, lon: 77.59,
     visits: [{
-      display: 'Apr · Oct 2026',
-      what: 'YC Startup School India and the Google DeepMind APAC Research Symposium.',
+      display: '28–30 Oct 2026',
+      what: 'Google DeepMind APAC Research Symposium.',
       links: [{ label: 'Photos', url: gallery('oct-2026') }],
+    }, {
+      display: '18–19 Apr 2026',
+      what: 'YC Startup School India.',
     }],
   },
   {
     id: 'kolkata', group: 'work', city: 'Kolkata', country: 'India', lat: 22.58, lon: 88.47,
     visits: [{
-      display: '18–20 Dec 2026',
-      what: 'IndoML 2026: presenting DoubtBench at the Undergraduate Forum.',
-      upcoming: true,
+      display: '17–21 Dec 2026',
+      what: 'IndoML 2026: presented DoubtBench at the Undergraduate Forum on 20 December.',
       links: [{ label: 'Talks', url: '/talks#indoml-2026' }],
     }],
+  },
+  {
+    id: 'varanasi', group: 'trips', city: 'Varanasi', country: 'India', lat: 25.32, lon: 82.99, trip: true,
+    visits: [{ display: '22–24 Dec 2026', what: 'A trip to Banaras: the ghats along the Ganga, Kashi Vishwanath and Sarnath.' }],
+  },
+  {
+    id: 'salasar', group: 'trips', city: 'Salasar', country: 'India', lat: 27.72, lon: 74.72, trip: true, mapLabel: 'left',
+    visits: [{ display: 'Nov 2026', what: 'A Diwali pilgrimage to Salasar Balaji.' }],
+  },
+  {
+    id: 'khatu', group: 'trips', city: 'Khatu', country: 'India', lat: 27.36, lon: 75.40, trip: true,
+    visits: [{ display: 'Nov 2026', what: 'Visited the Khatu Shyam Ji temple during Diwali.' }],
   },
 ];
 
@@ -196,13 +215,15 @@ export const places: Place[] = [
 export const NORTH_INDIA: [number, number, number, number] = [74.4, 28.3, 77.9, 33.3];
 
 // Journeys drawn as arcs on the footer globe, each a chain of place ids.
-// Flights abroad leave from Delhi, through the layovers on the way.
+// Curated journeys, not a ledger of every commute or return flight.
 export const routes: { stops: string[]; upcoming?: boolean }[] = [
   { stops: ['budhlada', 'delhi'] },
   { stops: ['delhi', 'rome', 'sao-paulo', 'rio'] },
   { stops: ['delhi', 'istanbul', 'bremen', 'cologne'] },
   { stops: ['delhi', 'mumbai'] },
-  { stops: ['delhi', 'bengaluru'] },
-  { stops: ['delhi', 'kolkata'], upcoming: true },
+  { stops: ['delhi', 'bengaluru', 'chandigarh', 'mohali'] },
+  { stops: ['jalandhar', 'katra'] },
+  { stops: ['budhlada', 'salasar', 'khatu', 'budhlada'] },
+  { stops: ['delhi', 'ghaziabad', 'kolkata', 'varanasi'] },
   { stops: ['delhi', 'hong-kong'], upcoming: true },
 ];
