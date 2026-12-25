@@ -4,9 +4,11 @@ import type { CoverSet } from '../lib/artwork';
 interface Props {
   cover?: CoverSet;
   variant?: 'card' | 'hero';
+  /** Only preload above this screen width, for covers hidden on phones. */
+  wideOnly?: boolean;
 }
 
-const { cover, variant = 'hero' } = Astro.props;
+const { cover, variant = 'hero', wideOnly = false } = Astro.props;
 const href = cover ? (variant === 'hero' ? cover.heroAvif : cover.cardAvif) : undefined;
 const imagesrcset = cover ? `${cover.cardAvif} 640w, ${cover.heroAvif} 1086w` : undefined;
 const imagesizes =
@@ -23,6 +25,7 @@ const imagesizes =
     href={href}
     imagesrcset={imagesrcset}
     imagesizes={imagesizes}
+    media={wideOnly ? '(min-width: 769px)' : undefined}
     fetchpriority="high"
   />
 )}

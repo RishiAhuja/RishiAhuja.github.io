@@ -1,6 +1,8 @@
 ---
 title: "You Don't Know WebSockets. Yet."
 brief: "The WebSocket protocol, handshake to frames, and how bidirectional sockets actually work."
+search_title: "How WebSockets Work, from Handshake to Frames"
+search_description: "How WebSockets work, from the HTTP upgrade and handshake to frames, opcodes and masking, with a WebSocket server built from scratch in C."
 dateAdded: 2025-08-25T00:00:00.000Z
 hashnodeUrl: "https://rishi2220.hashnode.dev/you-dont-know-websockets-yet"
 readTimeInMinutes: 31

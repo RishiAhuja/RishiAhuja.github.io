@@ -37,7 +37,14 @@ const related = (await getCollection('blogs'))
   .slice(0, 2);
 ---
 
-<BaseLayout title={`${post.data.title} · Rishi Ahuja`} description={post.data.brief} cover={post.data.cover} publishedTime={post.data.dateAdded.toISOString()}>
+<BaseLayout
+  title={`${post.data.search_title ?? post.data.title} · Rishi Ahuja`}
+  socialTitle={`${post.data.title} · Rishi Ahuja`}
+  description={post.data.search_description ?? post.data.brief}
+  cover={post.data.cover}
+  publishedTime={post.data.dateAdded.toISOString()}
+  modifiedTime={post.data.updated?.toISOString()}
+>
   <CoverPreload slot="head" cover={writingArtwork(post.slug)} variant="hero" />
 
   <JsonLd
@@ -45,8 +52,10 @@ const related = (await getCollection('blogs'))
       '@context': 'https://schema.org',
       '@type': 'BlogPosting',
       headline: post.data.title,
-      description: post.data.brief,
+      ...(post.data.search_title ? { alternativeHeadline: post.data.search_title } : {}),
+      description: post.data.search_description ?? post.data.brief,
       datePublished: post.data.dateAdded.toISOString(),
+      ...(post.data.updated ? { dateModified: post.data.updated.toISOString() } : {}),
       image: new URL(ogImagePath(writingPath(post.slug)), Astro.site).toString(),
       author: authorSchema(Astro.site!),
       url: pageUrl,
@@ -84,7 +93,7 @@ const related = (await getCollection('blogs'))
               </a>
             </div>
             <p class="project-info">
-              {formatPostDate(post.data.dateAdded)} · {post.data.readTimeInMinutes} min read
+              {formatPostDate(post.data.dateAdded)} · {post.data.readTimeInMinutes} min read{post.data.updated && ` · Updated ${formatPostDate(post.data.updated)}`}
             </p>
           </div>
         </div>

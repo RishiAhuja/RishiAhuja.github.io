@@ -1,7 +1,10 @@
 ---
 title: "Comprehensive Arch Linux Blog"
 brief: "Installing, configuring, and administering Arch Linux from a blank disk."
+search_title: "Arch Linux Installation Guide, from Blank Disk to Desktop"
+search_description: "A step-by-step Arch Linux installation, covering partitions, pacstrap, fstab, chroot, users, GRUB and a KDE Plasma desktop."
 dateAdded: 2024-08-16T00:00:00.000Z
+updated: 2026-12-25
 hashnodeUrl: "https://rishi2220.hashnode.dev/comprehensive-arch-linux-guide"
 readTimeInMinutes: 28
 cover: "sand"

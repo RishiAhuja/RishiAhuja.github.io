@@ -1,7 +1,10 @@
 ---
 title: "State of the Art - ART (Android Runtime)"
 brief: "How Android Runtime compiles, garbage-collects, and changes what apps can assume."
+search_title: "How the Android Runtime (ART) Works"
+search_description: "How the Android Runtime turns app bytecode into machine code, how it replaced Dalvik, and what that changes for the apps you write."
 dateAdded: 2024-09-03T00:00:00.000Z
+updated: 2026-12-25
 hashnodeUrl: "https://rishi2220.hashnode.dev/art"
 readTimeInMinutes: 6
 cover: "sage"

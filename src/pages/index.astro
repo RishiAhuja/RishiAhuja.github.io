@@ -36,12 +36,12 @@ const monthDate = (label: string) => {
   return `${year}-${String(number).padStart(2, '0')}`;
 };
 
-const schema = {
-  '@context': 'https://schema.org',
+const homeUrl = new URL('/', Astro.site).href;
+const person = {
   '@type': 'Person',
   '@id': personId(Astro.site!),
   name: 'Rishi Ahuja',
-  url: new URL('/', Astro.site).href,
+  url: homeUrl,
   image: new URL(PORTRAIT, Astro.site).toString(),
   jobTitle: 'Undergraduate Researcher',
   affiliation: [
@@ -63,14 +63,25 @@ const schema = {
     LINKS.ORCID,
     LINKS.TWITTER,
     LINKS.MHI,
+    LINKS.HUGGING_FACE,
+    LINKS.HASHNODE,
   ],
   knowsAbout: ['AI evaluation', 'Vision-Language Models', 'Time Series Forecasting', 'Retrieval-Augmented Systems', 'Fraud Detection'],
+};
+// WebSite tells Google the site's name; ProfilePage says this page is about one person.
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', '@id': `${homeUrl}#website`, name: 'Rishi Ahuja', alternateName: ['rishia.in'], url: homeUrl, inLanguage: 'en', publisher: { '@id': personId(Astro.site!) } },
+    { '@type': 'ProfilePage', '@id': `${homeUrl}#profile`, url: homeUrl, name: 'Rishi Ahuja', isPartOf: { '@id': `${homeUrl}#website` }, mainEntity: { '@id': personId(Astro.site!) } },
+    person,
+  ],
 };
 ---
 
 <BaseLayout
-  title="Rishi Ahuja"
-  description="Undergraduate researcher pursuing a B.Tech. with Research in Information Technology at NIT Jalandhar, and an incoming intern at Cisco."
+  title="Rishi Ahuja · Undergraduate AI Researcher"
+  description="Undergraduate researcher at NIT Jalandhar studying when AI systems deserve our trust, with the Machine and Hybrid Intelligence Lab at Northwestern University."
 >
   <link slot="head" rel="preload" as="image" type="image/avif" imagesrcset={portraitSrcset('avif')} imagesizes={PORTRAIT_SIZES} fetchpriority="high" />
   <JsonLd data={schema} />

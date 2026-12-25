@@ -5,9 +5,11 @@ interface Props {
   cover: CoverSet;
   variant?: 'card' | 'tile' | 'hero';
   priority?: boolean;
+  /** Hidden on phones by the page's CSS, so it must not be downloaded there. */
+  wideOnly?: boolean;
 }
 
-const { cover, variant = 'card', priority = false } = Astro.props;
+const { cover, variant = 'card', priority = false, wideOnly = false } = Astro.props;
 
 const sizes =
   variant === 'hero'
@@ -30,7 +32,7 @@ const fallback = variant === 'hero' ? cover.heroWebp : cover.cardWebp;
     width={cover.width}
     height={cover.height}
     sizes={sizes}
-    loading={priority ? 'eager' : 'lazy'}
+    loading={priority && !wideOnly ? 'eager' : 'lazy'}
     fetchpriority={priority ? 'high' : 'auto'}
     decoding="async"
   />

@@ -1,7 +1,9 @@
 ---
 title: "Building Rosenblatt's Perceptron From Scratch in Flutter"
 brief: "Building Rosenblatt’s perceptron in Flutter, with the geometry drawn out."
+search_description: "Building a perceptron from scratch in Flutter, from the geometry and the forward pass to backpropagation, training data and a live view of the weights."
 dateAdded: 2025-02-27T00:00:00.000Z
+updated: 2026-12-25
 hashnodeUrl: "https://rishi2220.hashnode.dev/building-rosenblatts-perceptron-from-scratch-a-comprehensive-technical-deep-dive"
 readTimeInMinutes: 26
 cover: "reco"

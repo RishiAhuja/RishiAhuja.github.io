@@ -60,6 +60,7 @@ proceedings: "IJCAI–ECAI 2026"
 status: "published"
 sort_date: 2026-04-30
 published_date: 2026-08-15
+page_updated: 2026-12-25
 authors:
   - name: "Rishi Ahuja"
     email: "rishia.it.24@nitj.ac.in"

@@ -52,7 +52,8 @@ const venueTitle = containerTitle(paper.data);
 const citationMeta = [
   ['citation_title', paper.data.title],
   ...paper.data.authors.map((author) => ['citation_author', citationName(author.name)]),
-  ...(citation?.accepted_only ? [] : [['citation_publication_date', citedDate.replaceAll('-', '/')]]),
+  // Google Scholar needs a year. Accepted papers give the proceedings year they are cited under, never a day.
+  ['citation_publication_date', citation?.accepted_only ? String(paperYear(paper.data)) : citedDate.replaceAll('-', '/')],
   ['citation_conference_title', venueTitle],
   ...(citation?.publisher ? [['citation_publisher', citation.publisher]] : []),
   ...(citation?.isbn ? [['citation_isbn', citation.isbn]] : []),
@@ -66,12 +67,12 @@ const citationMeta = [
 ---
 
 <BaseLayout
-  title={`${paper.data.short_name} · Rishi Ahuja`}
+  title={`${paper.data.title} · Rishi Ahuja`}
   description={paper.data.description}
   cover={paper.data.cover}
   publishedTime={citation?.accepted_only ? undefined : publicationDate.toISOString()}
 >
-  <CoverPreload slot="head" cover={paperArtwork(paper.slug)} variant="hero" />
+  <CoverPreload slot="head" cover={paperArtwork(paper.slug)} variant="hero" wideOnly />
   {citationMeta.map(([name, content]) => <meta slot="head" name={name} content={content} />)}
   <JsonLd
     data={{
@@ -189,7 +190,7 @@ const citationMeta = [
         </div>
         <div class={`project-hero-cover ${paper.data.cover}`}>
           {paperArtwork(paper.slug) && (
-            <CoverArt cover={paperArtwork(paper.slug)!} variant="hero" priority />
+            <CoverArt cover={paperArtwork(paper.slug)!} variant="hero" priority wideOnly />
           )}
         </div>
       </div>

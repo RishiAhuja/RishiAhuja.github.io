@@ -4,22 +4,32 @@ export function mountCarousels(scope: MotionScope) {
   const warmed = new Set<string>();
   const { signal } = scope;
   document.querySelectorAll<HTMLElement>('.media-carousel').forEach((carousel) => {
-    const images: { src: string; alt: string }[] = JSON.parse(carousel.dataset.images || '[]');
+    const images: { src: string; srcset?: string; width?: number; height?: number; alt: string }[] = JSON.parse(carousel.dataset.images || '[]');
     const photo = carousel.querySelector<HTMLImageElement>('img');
     const frame = carousel.querySelector<HTMLElement>('.blurb-media-frame');
     if (!photo || !frame || images.length < 2) return;
     carousel.dataset.ready = 'true';
     const request = latestRequest(signal);
+    // Same candidates as the page's own image, so a preloaded photo is the one shown.
+    const point = (image: HTMLImageElement, index: number) => {
+      const { src, srcset, width, height } = images[index];
+      image.sizes = photo.sizes;
+      if (srcset) image.srcset = srcset; else image.removeAttribute('srcset');
+      if (width && height) { image.width = width; image.height = height; }
+      else { image.removeAttribute('width'); image.removeAttribute('height'); }
+      image.src = src;
+    };
     let current = 0, requested = 0, nearby = false, startX: number | null = null, startY = 0;
     let outgoing: HTMLImageElement | null = null, fade: Animation | null = null;
     const warmNeighbours = () => {
       const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
       if (!nearby || connection?.saveData || connection?.effectiveType?.includes('2g')) return;
       [current - 1, current + 1].forEach((index) => {
-        const src = images[(index + images.length) % images.length].src;
+        const slide = (index + images.length) % images.length;
+        const src = images[slide].src;
         if (warmed.has(src)) return;
         warmed.add(src);
-        const image = new Image(); image.decoding = 'async'; image.src = src;
+        const image = new Image(); image.decoding = 'async'; point(image, slide);
       });
     };
     const show = (index: number) => {
@@ -28,7 +38,7 @@ export function mountCarousels(scope: MotionScope) {
       nearby = true;
       carousel.setAttribute('aria-busy', 'true');
       request(async () => {
-        const image = new Image(); image.decoding = 'async'; image.src = images[target].src;
+        const image = new Image(); image.decoding = 'async'; point(image, target);
         await image.decode();
         return image;
       }, () => {
@@ -39,7 +49,7 @@ export function mountCarousels(scope: MotionScope) {
           frame.appendChild(outgoing);
         }
         current = target;
-        photo.src = images[current].src; photo.alt = images[current].alt;
+        point(photo, current); photo.alt = images[current].alt;
         carousel.removeAttribute('aria-busy');
         const old = outgoing;
         if (old) fade = scope.play(old, [{ opacity: 1 }, { opacity: 0 }], 140, () => { old.remove(); if (outgoing === old) outgoing = null; });

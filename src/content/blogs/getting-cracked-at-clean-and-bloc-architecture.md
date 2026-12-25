@@ -1,7 +1,10 @@
 ---
 title: "Getting Cracked at Clean and BLoC Architecture"
 brief: "Clean architecture and BLoC in Flutter, past the introductory examples."
+search_title: "Clean Architecture and BLoC in Flutter"
+search_description: "Clean architecture with BLoC in Flutter, covering Hydrated Cubit, entities and models, repositories, use cases, dartz and service locators."
 dateAdded: 2025-01-05T00:00:00.000Z
+updated: 2026-12-25
 hashnodeUrl: "https://rishi2220.hashnode.dev/getting-cracked-at-clean-and-bloc-architecture"
 readTimeInMinutes: 25
 cover: "prismer"

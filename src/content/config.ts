@@ -72,6 +72,8 @@ const researchCollection = defineCollection({
     status: z.enum(['accepted', 'published']),
     sort_date: z.date(),
     published_date: z.date().optional(),
+    // When this page last changed in substance, for the sitemap.
+    page_updated: z.date().optional(),
     authors: z.array(
       z.object({
         name: z.string(),
@@ -151,7 +153,12 @@ const blogsCollection = defineCollection({
   schema: z.object({
     title: z.string(),
     brief: z.string(),
+    // Shown by search engines only; the page keeps its own title and brief.
+    search_title: z.string().max(65).optional(),
+    search_description: z.string().max(165).optional(),
     dateAdded: z.coerce.date(),
+    // Set when the article itself is corrected or extended, not for layout changes.
+    updated: z.coerce.date().optional(),
     hashnodeUrl: z.string().url(),
     readTimeInMinutes: z.number().int().positive(),
     author: z.string().default('Rishi Ahuja'),

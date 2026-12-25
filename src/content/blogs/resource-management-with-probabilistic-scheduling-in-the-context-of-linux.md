@@ -1,7 +1,10 @@
 ---
 title: "Resource Management with Probabilistic Scheduling in Linux"
 brief: "How the Linux scheduler allocates CPU, and why probabilistic methods show up."
+search_title: "CPU Scheduling, from Round Robin to Lottery Scheduling"
+search_description: "CPU scheduling in the context of Linux, from first come first served, shortest job first and round robin to lottery and stride scheduling."
 dateAdded: 2024-11-01T00:00:00.000Z
+updated: 2026-12-25
 hashnodeUrl: "https://rishi2220.hashnode.dev/resource-management-with-probabilistic-scheduling-in-the-context-of-linux"
 readTimeInMinutes: 37
 cover: "mist"

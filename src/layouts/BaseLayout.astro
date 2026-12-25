@@ -8,6 +8,8 @@ import { TWITTER_HANDLE } from '../lib/constants';
 
 interface Props {
   title?: string;
+  /** Title for link previews, when it should differ from the search title. */
+  socialTitle?: string;
   description?: string;
   image?: string;
   imageWidth?: number;
@@ -24,12 +26,13 @@ interface Props {
 
 const {
   title = 'Rishi Ahuja',
+  socialTitle = title,
   description = 'Undergraduate researcher at NIT Jalandhar, building and evaluating reliable AI systems.',
   image = ogImagePath(Astro.url.pathname),
   imageWidth = OG_WIDTH,
   imageHeight = OG_HEIGHT,
   imageType = 'image/png',
-  imageAlt = title,
+  imageAlt = socialTitle,
   ogType = /^\/(?:pub|blurb|writings|work)\/[^/]+/.test(Astro.url.pathname) ? 'article' : 'website',
   cover, canonical, indexable = true, publishedTime, modifiedTime,
 } = Astro.props;
@@ -63,7 +66,7 @@ const isInner = Astro.url.pathname !== '/';
     {publishedTime && <meta property="article:published_time" content={publishedTime} />}
     {modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
     {ogType === 'article' && <meta property="article:author" content="Rishi Ahuja" />}
-    <meta property="og:title" content={title} />
+    <meta property="og:title" content={socialTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={imageURL} />
     <meta property="og:image:width" content={String(imageWidth)} />
@@ -73,7 +76,7 @@ const isInner = Astro.url.pathname !== '/';
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content={TWITTER_HANDLE} />
     <meta name="twitter:creator" content={TWITTER_HANDLE} />
-    <meta name="twitter:title" content={title} />
+    <meta name="twitter:title" content={socialTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={imageURL} />
     <meta name="twitter:image:alt" content={imageAlt} />
