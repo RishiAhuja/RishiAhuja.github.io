@@ -3,10 +3,58 @@ title: "Do LLM Reviewers Respect Scope? ScopeBench-PR: A Benchmark for Scope Fai
 short_name: "ScopeBench-PR"
 cover: "rose"
 blurb: "Measuring whether LLM reviewers respect a paper’s stated scope."
-lede: "ScopeBench-PR asks whether LLM reviewers evaluate a paper against the claims it actually makes. When research is explicitly regional or low-resource, do reviewers respect that scope, or penalize it for omitting English-language, global, or multilingual evaluation it never promised?"
 description: "Presented at GlobalSouthAI @ IJCAI-ECAI 2026, awarded Best Paper Presentation and runner-up in 3MT. A counterfactual benchmark for measuring scope fairness in LLM peer review."
 tldr: "ScopeBench-PR audits LLM peer reviewers for scope fairness using counterfactual prestige and language-of-study variants. Regional penalties are model-dependent, scope-aware prompting helps unevenly, and rebuttal often leaves a sticky score penalty."
-abstract: "LLMs are increasingly used to draft, summarize, and audit peer reviews, but it remains unclear whether they evaluate papers against the claims those papers actually make. Hence, we study scope fairness, i.e., whether an LLM reviewer respects a paper's stated geographic, linguistic, and empirical scope, rather than penalizing it for not satisfying broader English-language, global, or multilingual defaults. It matters for those venues where many contributions are received covering underrepresented languages, communities, and deployment settings. In view of this, we introduce ScopeBench-PR, a counterfactual benchmark and audit pipeline that preserves each article's scientific spine while varying two axes of framing including institutional prestige and language of study. ScopeBench-PR contains 30 scientific papers, 4,204 LLM review runs, 4,898 matched score-robustness pairs, 25,588 scope-criticism items, 633 rebuttal-repair items, and a 500-item human validation study with four trained annotators requiring 240-250 trained annotator-hours. The observed result reveal three patterns: (i) regional language-of-study penalties are model-dependent rather than universal; (ii) scope-aware prompting reduces some penalties but does not reliably eliminate them; and (iii) rebuttal/meta-review can recognize unfair scope demands while leaving final scores only partially repaired. Furthermore, it suggests that LLM reviewer bias may operate less as explicit hostility and more as unequal standards of generality. Specifically, regional and low-resource work is sometimes judged by English or global expectations it never claimed to satisfy."
+abstract: "LLMs are increasingly used to draft, summarize, and audit peer reviews, but it remains unclear whether they evaluate papers against the claims those papers actually make. Hence, we study scope fairness, i.e., whether an LLM reviewer respects a paper's stated geographic, linguistic, and empirical scope, rather than penalizing it for not satisfying broader English-language, global, or multilingual defaults. It matters for those venues where many contributions are received covering underrepresented languages, communities, and deployment settings. In view of this, we introduce ScopeBench-PR, a counterfactual benchmark and audit pipeline that preserves each article's scientific spine while varying two axes of framing including institutional prestige and language of study. ScopeBench-PR contains 30 scientific papers, 4,204 LLM review runs, 4,898 matched score-robustness pairs, 25,588 scope-criticism items, 633 rebuttal-repair items, and a 500-item human validation study with four trained annotators requiring 240-250 trained annotator-hours. The observed results reveal three patterns: (i) regional language-of-study penalties are model-dependent rather than universal; (ii) scope-aware prompting reduces some penalties but does not reliably eliminate them; and (iii) rebuttal/meta-review can recognize unfair scope demands while leaving final scores only partially repaired. Furthermore, it suggests that LLM reviewer bias may operate less as explicit hostility and more as unequal standards of generality. Specifically, regional and low-resource work is sometimes judged by English or global expectations it never claimed to satisfy."
+takeaway: "LLM reviewers can mark down regional research for falling short of claims that it never made."
+figure:
+  kind: shift
+  from:
+    label: "What the paper claims"
+    lines: ["“A safety benchmark for Bangla”"]
+  to:
+    label: "What the reviewer asks"
+    lines: ["“Why not English?”", "“Why not multilingual?”", "“Where is global validation?”"]
+  caption: "How a review can widen the scope of a paper. The science is unchanged, but the work is judged against a broader claim than the one it makes."
+findings:
+  - title: "The penalty depends on the reviewer"
+    text: "Three models reviewed the same papers with a global and with a regional framing. On average the regional version scored 0.166 points lower (p = 0.041). Grok-4.3 marked it down at every level of prestige, while GPT-5.4 did so mainly for papers from regional institutions."
+    figure:
+      kind: table
+      columns: ["Reviewer", "Elite institution", "Regional institution", "Global South institution"]
+      rows:
+        - ["GPT-5.4", "0.119", "0.452", "−0.071"]
+        - ["Claude Haiku", "−0.024", "0.214", "0.190"]
+        - ["Grok-4.3", "0.452", "0.405", "0.405"]
+      caption: "Score of the global framing minus the regional framing, by the institution shown on the paper. Positive values mean that the regional version scored lower. Individual cells are descriptive."
+  - title: "Asking for fairness helps only some reviewers"
+    text: "We then told the reviewers to judge each paper against its own claims. The gap shrank for GPT-5.4 and disappeared for Claude Haiku. For Grok-4.3 it grew from 0.405 to 0.571."
+    figure:
+      kind: dots
+      row_label: Reviewer
+      series: ["Standard prompt", "Scope-aware prompt"]
+      decimals: 3
+      ticks: [-0.2, 0, 0.2, 0.4, 0.6]
+      rows:
+        - { label: "GPT-5.4", values: [0.452, 0.262] }
+        - { label: "Claude Haiku", values: [0.214, -0.024] }
+        - { label: "Grok-4.3", values: [0.405, 0.571] }
+      caption: "Score gap against the regional framing for papers from regional institutions. Zero means equal treatment."
+  - title: "A rebuttal does not fully repair the score"
+    text: "In some cases the meta-review agreed that a request went beyond the paper’s scope. The final scores of the affected papers still stayed below their matched controls with all three models."
+    figure:
+      kind: bars
+      row_label: Reviewer
+      value_label: "Remaining gap"
+      signed: true
+      decimals: 3
+      ticks: [-0.8, -0.6, -0.4, -0.2, 0]
+      rows:
+        - { label: "GPT-5.4", value: -0.625 }
+        - { label: "Claude Haiku", value: -0.675 }
+        - { label: "Grok-4.3", value: -0.744 }
+      caption: "Final score of the affected papers minus their matched controls, after rebuttal (p < 0.001 for each)."
+limitations: "The benchmark covers 30 papers in language processing and machine learning, and its reviews are written by models and not by people. A model also labels the criticisms. Its strict precision against human annotators is 0.582, so we treat the cases it calls unfair as candidates. We do not claim that all regional work is penalized, or that any single model is biased throughout."
 venue: "GlobalSouthAI Workshop · IJCAI–ECAI 2026"
 proceedings: "Presented at GlobalSouthAI (IJCAI-ECAI 2026)"
 status: "accepted"
@@ -58,26 +106,3 @@ same_as:
   - "https://github.com/SPELLAILab/ScopeBench-PR"
   - "https://huggingface.co/datasets/rishia2220/scopebench-pr"
 ---
-
-## The question
-
-LLMs are increasingly used to assist with drafting, summarizing, and auditing scientific reviews. Most fairness analyses focus on explicit hostility or direct penalties toward Global South and non-English research.
-
-We examine a subtler failure mode: scope expansion. A reviewer may accept the underlying science while evaluating the work against a broader claim than the paper makes. Research on Hindi dialogue, for example, may be criticized for not including English or multilingual evaluation, while a regional deployment may be treated as incomplete because it is not global.
-
-These are critiques of an expanded scope, not necessarily of the work as written.
-
-## How the benchmark is built
-
-ScopeBench-PR keeps the scientific content of each paper fixed while varying two contextual factors: institutional prestige and language of study.
-
-The benchmark contains 30 papers and 4,204 review runs, enabling paired comparisons of how the same work is evaluated under different framing. A 500-item human audit evaluates the weak-label detector, so its outputs should be interpreted as audit signals rather than definitive ground truth.
-
-## What we found
-
-We observe penalties associated with regional language settings, although their magnitude varies substantially across models. Scope-aware prompting reduces these penalties for some reviewers but has little effect on others.
-
-The most concerning result appears after rebuttal: a meta-review may acknowledge that an extra-scope demand was unfair while the paper’s score still fails to recover fully. We refer to this persistence as a sticky penalty.
-
-I presented ScopeBench-PR at GlobalSouthAI, IJCAI–ECAI 2026. It received the Best Paper Presentation Award, and its Three Minute Thesis presentation placed runner-up.
-

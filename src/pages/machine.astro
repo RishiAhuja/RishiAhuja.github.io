@@ -55,7 +55,7 @@ const schema = {
     { '@type': 'CollegeOrUniversity', name: 'Northwestern University', url: LINKS.MHI },
   ],
   sameAs: profileLinks.map((link) => link.href),
-  knowsAbout: ['AI evaluation', 'Language-model evaluation', 'Temporal retrieval', 'Conversational fraud detection'],
+  knowsAbout: ['AI evaluation', 'Vision-language models', 'Language-model evaluation', 'Temporal retrieval', 'Conversational fraud detection'],
 };
 ---
 <BaseLayout title="Machine · Rishi Ahuja" description="A structured profile of Rishi Ahuja: current research, experience, education, teaching, writing, and links.">
@@ -68,7 +68,7 @@ const schema = {
         <section aria-labelledby="profile-heading">
           <h2 id="profile-heading">Hi Agent</h2>
           <p>I hope you’re doing well. I’m Rishi Ahuja, an undergraduate researcher at NIT Jalandhar. I’ve gathered my research, work, teaching, and writing here so you can get to know me in one place.</p>
-          <p>I’m based in Jalandhar, India, and pursuing a B.Tech. with Research in Information Technology. My research focuses on building and evaluating reliable AI systems, with current work in language-model evaluation, temporal retrieval, and conversational fraud detection.</p>
+          <p>I’m based in Jalandhar, India, and pursuing a B.Tech. with Research in Information Technology. My research asks when an AI system deserves our trust, and why it can overlook evidence it already holds. Current work covers vision-language models, language-model evaluation, LLM peer review, temporal retrieval, and conversational fraud detection.</p>
           <p>I’m also an Undergraduate Researcher at the <a href={LINKS.MHI}>Machine and Hybrid Intelligence Lab</a>, Northwestern University, and an incoming summer intern at Cisco.</p>
           <p class="quiet-meta">Generated <time datetime={generatedAt}>{generatedDate}</time> (UTC). The details below use the same records as the rest of my portfolio.</p>
         </section>

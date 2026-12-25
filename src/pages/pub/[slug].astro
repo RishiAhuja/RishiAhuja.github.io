@@ -1,5 +1,6 @@
 ---
-import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { marked } from 'marked';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
@@ -11,6 +12,7 @@ import CoverArt from '../../components/CoverArt.astro';
 import { publishedBlurbs, paperBlurbs, blurbPath } from '../../lib/blurbs';
 import CoverPreload from '../../components/CoverPreload.astro';
 import PublicationAuthorContacts from '../../components/PublicationAuthorContacts.astro';
+import PaperFigure from '../../components/PaperFigure.astro';
 import { ogImagePath } from '../../lib/og';
 
 export async function getStaticPaths() {
@@ -22,8 +24,14 @@ export async function getStaticPaths() {
 }
 
 const { paper } = Astro.props as { paper: CollectionEntry<'research'> };
-const { Content } = await render(paper);
-const hasBody = Boolean(paper.body?.trim());
+
+// Figures and tables are numbered separately, in reading order.
+const counts = { Figure: 0, Table: 0 };
+const numbered = [paper.data.figure, ...paper.data.findings.map((finding) => finding.figure)].map((figure) => {
+  const word = figure.kind === 'table' ? 'Table' : 'Figure';
+  return { figure, label: `${word} ${++counts[word]}` };
+});
+const inline = (text: string) => marked.parseInline(text) as string;
 
 const related = (await getCollection('research'))
   .filter((entry) => entry.slug !== paper.slug)
@@ -154,7 +162,6 @@ const citationMeta = [
               </>
             )}
             <PublicationAuthorContacts authors={paper.data.authors} />
-            <p class="project-lede">{paper.data.lede}</p>
             {awardMarks.length > 0 && (
               <ul class="hero-awards">
                 {awardMarks.map((mark) => (
@@ -188,31 +195,45 @@ const citationMeta = [
       </div>
     </section>
 
-    <article class="project-body wrap">
-      <aside class:list={['project-tldr', { 'project-publication-status': paper.data.publication_note }]} aria-label={paper.data.publication_note ? 'Publication status' : 'Summary'}>
-        <h2>{paper.data.publication_note ? 'Publication status.' : 'TL;DR'}</h2>
-        <p>{paper.data.publication_note ?? paper.data.tldr}</p>
-      </aside>
-      {hasBody ? (
-        <div class="project-prose">
-          <Content />
-        </div>
-      ) : (
-        <div class="project-prose">
-          <p>{paper.data.abstract}</p>
-        </div>
+    <article class="paper-body wrap">
+      <p class="paper-takeaway">{paper.data.takeaway}</p>
+      {paper.data.publication_note && (
+        <aside class="paper-note" aria-labelledby="publication-status"><h2 id="publication-status">Publication status</h2><p>{paper.data.publication_note}</p></aside>
       )}
+      <div class="paper-lead-figure"><PaperFigure {...numbered[0]} priority /></div>
 
-      <section class="project-cite" id="cite">
-        <div class="project-cite-head">
-          <h2>Cite</h2>
+      <section class="paper-section" aria-labelledby="abstract">
+        <h2 id="abstract">Abstract</h2>
+        <p class="paper-text">{paper.data.abstract}</p>
+      </section>
+
+      <section class="paper-section" aria-labelledby="findings">
+        <h2 id="findings">Findings</h2>
+        <div class="paper-findings">
+          {paper.data.findings.map((finding, index) => (
+            <section>
+              <h3>{finding.title}</h3>
+              <p class="paper-text" set:html={inline(finding.text)} />
+              <PaperFigure {...numbered[index + 1]} />
+            </section>
+          ))}
+        </div>
+      </section>
+
+      <section class="paper-section" aria-labelledby="limitations">
+        <h2 id="limitations">Limitations</h2>
+        <p class="paper-text" set:html={inline(paper.data.limitations)} />
+      </section>
+
+      <section class="paper-section" id="cite" aria-labelledby="citation">
+        <h2 id="citation">Citation</h2>
+        <div class="project-cite">
           {paper.data.bibtex && (
             <div class="project-cite-actions">
               <a class="button" href={bibPath(paper.slug)} download={`${paper.slug}.bib`}>Download .bib</a>
               <button class="button copy-button" type="button" id="copy-bibtex"><span class="copy-label" aria-live="polite" aria-atomic="true">Copy BibTeX</span></button>
             </div>
           )}
-        </div>
         {citation?.doi && (
           <p class="project-cite-doi">DOI <a href={`https://doi.org/${citation.doi}`} target="_blank" rel="noopener noreferrer">{citation.doi}</a></p>
         )}
@@ -226,6 +247,7 @@ const citationMeta = [
             <pre><code id="bibtex-code" data-bibtex={paper.data.bibtex.trimEnd()}>{paper.data.bibtex.trimEnd().split('\n').map((line) => <span class="bib-line">{line}</span>)}</code></pre>
           </>
         )}
+        </div>
       </section>
     </article>
 

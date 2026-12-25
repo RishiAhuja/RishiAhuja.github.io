@@ -145,13 +145,14 @@ assert.deepEqual(locations.filter((path) => /^\/writings\//.test(path)).sort(), 
 const feed = await readFile(join(dist, 'feed.xml'), 'utf8');
 assert.equal((feed.match(/<item>/g) || []).length, paperFiles.length + blogFiles.length + publishedSlugs.length, 'RSS must match papers, published articles and blurbs');
 assert.ok(index.get('/404').includes('noindex, follow'));
-// Work pages are direct-share destinations, without a promoted directory.
+// Work pages are linked from Side projects on the homepage, and nowhere else.
 for (const [workPath] of index) {
   if (!workPath.startsWith('/work/')) continue;
+  assert.ok(home.includes(`href="${workPath}"`), `${workPath}: must be listed under Side projects`);
   assert.ok(!locations.includes(workPath), `${workPath}: unlisted work must stay out of the sitemap`);
   assert.ok(!feed.includes(workPath), `${workPath}: unlisted work must stay out of RSS`);
   for (const [otherPath, html] of index) {
-    if (otherPath.startsWith('/work/')) continue;
+    if (otherPath === '/' || otherPath.startsWith('/work/')) continue;
     assert.ok(!html.includes(`href="${workPath}"`), `${otherPath}: unexpected promotion of ${workPath}`);
   }
 }
@@ -183,7 +184,7 @@ console.log(`Verified ${pages.length} pages: canonical policy, internal links, h
 // Archived teaching must retain all recorded lectures and their available resources.
 const teachingSource = await readFile('src/data/teaching.ts', 'utf8');
 const teachingJS = ts.transpileModule(teachingSource, {compilerOptions: {module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022}}).outputText;
-const { COURSE, lectures } = await import(`data:text/javascript;base64,${Buffer.from(teachingJS).toString('base64')}`);
+const { COURSE, lectures, lectureSrcset } = await import(`data:text/javascript;base64,${Buffer.from(teachingJS).toString('base64')}`);
 assert.equal(lectures.length, 14);
 assert.deepEqual(lectures.map(lecture => lecture.day), Array.from({length: 14}, (_, i) => i + 1));
 assert.equal(new Set(lectures.map(lecture => lecture.videoUrl)).size, 14);
@@ -196,7 +197,7 @@ assert.ok(curriculumHtml, 'Course curriculum must be available on the portfolio'
 assert.ok(courseHtml.includes(`href="${COURSE.curriculum}"`), 'Course archive must link to its local curriculum');
 for (let day = 1; day <= 14; day++) {
   assert.ok(curriculumHtml.includes(`id="session-${day}"`), `Curriculum session ${day} missing`);
-  assert.ok(curriculumHtml.includes(`href="/flutter-bootcamp/#lecture-${day}"`), `Curriculum session ${day} must link back to its recording`);
+  assert.ok(curriculumHtml.includes(`href="/flutter-bootcamp#lecture-${day}"`), `Curriculum session ${day} must link back to its recording`);
 }
 assert.ok(curriculumHtml.includes('Personal information card UI') && curriculumHtml.includes('Play App Signing infrastructure'), 'Curriculum must retain its original assignments and final deployment topics');
 for (const lecture of lectures) {
@@ -206,7 +207,12 @@ for (const lecture of lectures) {
   for (const file of [lecture.artwork, lecture.avif]) {
     const info = await sharp(join(dist, file)).metadata();
     assert.equal(info.width, 1280); assert.equal(info.height, 720);
+    assert.ok(courseHtml.includes(lectureSrcset(file)), `Lecture ${lecture.day} must offer its smaller images`);
+    for (const candidate of lectureSrcset(file).split(', ')) {
+      const [source, width] = candidate.split(' ');
+      assert.equal((await sharp(join(dist, source)).metadata()).width, parseInt(width, 10), `${source} is not ${width}`);
+    }
   }
 }
 assert.ok(lectures.every((lecture) => machine.includes(lecture.videoUrl.replaceAll('&', '&amp;'))), 'Machine profile must retain every current lecture link');
-console.log('Verified archived course: 14 unique videos, 13 slide links, confirmed dates, and 28 landscape image variants.');
+console.log('Verified archived course: 14 unique videos, 13 slide links, confirmed dates, and 84 landscape image files.');

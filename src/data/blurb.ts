@@ -444,8 +444,8 @@ const rawBlurbPosts: BlurbPost[] = [
     },
     {
       type: 'linkEmbed',
-      title: 'Fern Documentation',
-      content: 'https://fern.rishia.in'
+      title: 'FernKit',
+      content: 'https://fernkit.in'
     },
     {
       type: 'heading',
@@ -1551,7 +1551,7 @@ int main() {
   "content": [
     {
       "type": "paragraph",
-      "content": "IJCAI–ECAI 2026 was very different from my [ICLR 2026 trip to Rio de Janeiro](https://rishiahuja.github.io/blurb/iclr-2026-rio-de-janeiro/) a few months earlier."
+      "content": "IJCAI–ECAI 2026 was very different from my [ICLR 2026 trip to Rio de Janeiro](https://rishia.in/blurb/iclr-2026-rio-de-janeiro) a few months earlier."
     },
     {
       "type": "paragraph",
@@ -1567,7 +1567,7 @@ int main() {
     },
     {
       "type": "paragraph",
-      "content": "I had also received an IJCAI–AIJ travel grant, which made attending significantly easier, and I am really thankful to the Grants Chair for selecting me."
+      "content": "I had also received an IJCAI–AIJ grant, which made attending significantly easier, and I am really thankful to the Grants Chair for selecting me."
     },
     {
       "type": "paragraph",

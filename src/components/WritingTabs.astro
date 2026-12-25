@@ -1,0 +1,21 @@
+---
+// Technical articles and personal blurbs keep their own pages; these links join them.
+interface Props { current: 'technical' | 'personal' }
+const { current } = Astro.props;
+const tabs = [
+  { id: 'technical', label: 'Technical', href: '/writings' },
+  { id: 'personal', label: 'Personal', href: '/blurb' },
+] as const;
+---
+<nav class="writing-tabs" aria-label="Kinds of writing">
+  <ul>
+    {tabs.map((tab) => <li><a href={tab.href} aria-current={tab.id === current ? 'page' : undefined}>{tab.label}</a></li>)}
+  </ul>
+</nav>
+
+<style>
+  ul { display: flex; gap: 1.75rem; margin: 0 0 2rem; padding: 0; list-style: none; border-bottom: 1px solid var(--rule); }
+  a { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: -1px; border-bottom: 2px solid transparent; color: var(--text-muted); }
+  a:hover { color: var(--text); }
+  a[aria-current] { border-bottom-color: var(--text); color: var(--text); font-weight: 600; }
+</style>

@@ -70,7 +70,7 @@ export const places: Place[] = [
       display: 'Feb 2027',
       what: 'A possible trip for WSDM 2027.',
       upcoming: true,
-      links: [{ label: 'DoubtBench', url: '/pub/ahuja2027doubtbench/' }],
+      links: [{ label: 'DoubtBench', url: '/pub/ahuja2027doubtbench' }],
     }],
   },
 

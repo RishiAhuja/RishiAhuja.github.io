@@ -2,7 +2,7 @@ export const FEATURED_SLUGS = [
   'ahuja2027continuationanchoring',
   'dwivedi2027latentslots',
   'ahuja2026icfd31k',
-  'ahuja2027scambranch',
+  'ahuja2026scopebenchpr',
 ] as const;
 
 type AwardEntry = {

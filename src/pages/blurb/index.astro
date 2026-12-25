@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import WritingTabs from '../../components/WritingTabs.astro';
 import CoverArt from '../../components/CoverArt.astro';
 import { blurbArtwork } from '../../lib/artwork';
 import { formatPostDate } from '../../lib/blogs';
@@ -12,10 +13,9 @@ const categoryLabels = { project: 'Building', learning: 'Learning', experience: 
 <BaseLayout title="Blurbs · Rishi Ahuja" description="Conference journeys, building projects, and experiences along the way.">
   <main id="main-content" tabindex="-1">
     <section class="section wrap">
-      <div class="blurbs-intro">
-        <div class="page-path"><Breadcrumbs items={[{ label: 'Home', href: '/' }]} /><h1 class="page-title">Blurbs</h1></div>
-        <p class="page-lede">Conference journeys, things I’m building, and experiences along the way.</p>
-      </div>
+      <div class="page-path"><Breadcrumbs items={[{ label: 'Home', href: '/' }]} /><h1 class="page-title">Writing</h1></div>
+      <WritingTabs current="personal" />
+      <p class="page-lede">Blurbs about conferences, things I’m building, and experiences along the way.</p>
       <div class="blurbs-list">
         {blurbs.map((blurb, index) => (
           <article class="blurb-entry">
