@@ -12,15 +12,15 @@ tags: ["Flutter", "Architecture"]
 
 Think of a busy restaurant where the waiter takes your order and then goes to serve other tables while your food is being prepared. You don’t have to wait for your meal to be ready before the waiter can take other orders. This is exactly asynchronous data. Just like the waiter can serve multiple tables, asynchronous data allows a computer or application to handle several tasks at once.
 
-Now let’s understand the technicalities:
+Now let’s understand the technicalities.
 
-*   In asynchronous transmission, each character or byte of data is framed with a start bit and a stop bit. The start bit signals the beginning of the data transmission, while the stop bit indicates its end. For example, when sending an ASCII character, it might be represented as 10 bits: 1 start bit + 8 data bits + 1 stop bit.
+*   Dart runs your code on a single thread, inside something called an isolate. Only one piece of your code runs at any moment.
     
-*   This is cool, but it increases the memory that needs to be transferred because of the extra start and stop bits. And for the same reason, it also increases the processing overhead.
+*   Some work, like a network request or reading a file, is mostly waiting. Instead of sitting there and blocking the thread, Dart hands that work to the system and moves on to the next piece of code.
     
-*   Data is sent one character at a time, as opposed to blocks or frames used in synchronous transmission. This means that each character is transmitted independently, allowing for irregular intervals between transmissions.
+*   When the result is ready, the code that was waiting for it is placed in a queue. A loop called the event loop picks things from this queue one by one, each time the current piece of code finishes.
     
-*   Unlike synchronous transmission, where data is sent in fixed intervals dictated by a clock signal, asynchronous transmission allows for variable timing between characters. The receiver does not know when the next character will arrive until it detects the start bit.
+*   In Flutter this is what keeps the UI smooth. The same thread also draws the screen, so if it had to wait for a slow request, the whole app would freeze until the reply came back.
     
 
 And a stream is like a hose that delivers water continuously. You can fill up a bucket (process the data) as the water flows out. The data sent by the stream is essentially asynchronous data.
@@ -243,7 +243,7 @@ This was cool!
 
 Cubit emits a stream, but we need to call methods directly to emit new states. But BLoC is different, it is event-driven. It relies on events to trigger state changes. We send events to the BLoC, which processes them and emits new states.
 
-BLoC is essentially a function, which take events as input and omits a state as the output.
+BLoC is essentially a function, which takes events as input and emits states as the output.
 
 ```dart
 import 'package:bloc/bloc.dart';
@@ -501,7 +501,7 @@ BlocConsumer<CounterCubit, CounterState>(
 )
 ```
 
-We are up with basic BLoC concepts. Let’s move on to BLoC artitechture.
+We are up with basic BLoC concepts. Let’s move on to BLoC architecture.
 
 ## BLoC Architecture
 
@@ -555,7 +555,7 @@ Repositories are basically a wrapper around Data providers to encapsulate them. 
 
 ### BLoC & UI layer
 
-Now the bloc can be depended on the repository layer to build and emit a state. The interesting thing is that Blocs can communicate with one another. Let’s say we have two blocs, the first one about weather data, and another one about the internet state. We can subscribe to the stream of internet status in the weather bloc so that we can omit different states if there is no internet while accessing weather data, though we might be required to close the stream manually to prevent stream leaks.
+Now the bloc can be depended on the repository layer to build and emit a state. The interesting thing is that Blocs can communicate with one another. Let’s say we have two blocs, the first one about weather data, and another one about the internet state. We can subscribe to the stream of internet status in the weather bloc so that we can emit different states if there is no internet while accessing weather data, though we might be required to close the stream manually to prevent stream leaks.
 
 Here are some naming conventions according to what we learned:
 
@@ -623,7 +623,7 @@ test("checking for initial state", () {
 });
 ```
 
-`test` function also accepts a description and a function, in the closure, we have a `except` function, The `expect` function is used to assert that a certain condition holds true. It takes two arguments:
+`test` function also accepts a description and a function, in the closure, we have an `expect` function. It is used to assert that a certain condition holds true. It takes two arguments:
 
 *   The first argument is the actual value you want to check—in this case, `counterCubit!.state`.
     
@@ -683,7 +683,7 @@ The `blocTest` function is part of the `bloc_test` package in Dart and Flutter, 
 
 As we know, when we wrap a widget with `BlocProvider`, the Bloc instance is available in the widget tree below it. However when the new screen is pushed, a new `BuildContext` is generated, hence the bloc instance is no longer available. Hence we need to manually pass the instance using `BlocProvider.value`.
 
-We can make a new screen and change the file hierarchy with respect to the previously discussed BLoC artitechture.
+We can make a new screen and change the file hierarchy with respect to the previously discussed BLoC architecture.
 
 ```plaintext
 lib/

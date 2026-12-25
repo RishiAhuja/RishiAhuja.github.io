@@ -84,7 +84,7 @@ Here are some key process states:
     
 *   **Waiting Time (WT):** Waiting time is the total amount of time that a process spends in the ready queue before it gets CPU time. It can be calculated as:
     
-    $$WT=TotalCompletionTime (TAT) − Total Burst Time (TBT)$$
+    $$WT=TurnaroundTime (TAT) − Total Burst Time (TBT)$$
     
     > Note that waiting state and waiting time are different from each other. WT refers to time for waiting in ready queue, while WS refers to state of I/O
     
@@ -129,7 +129,7 @@ $$Throughput = 1 ÷ (Max(CT) - Min(AT)) = 1/18$$
 
 # **1\. Scheduling Algorithms in Linux**
 
-As discussed earlier, Linux employs various scheduling algorithms to manage how processes access CPU time and other resources. Here are lists of some algorithms which will be discussed.
+The algorithms in this chapter are the classic ones that every operating systems course starts with. Linux doesn't run most of them as they are. For normal tasks it used the [Completely Fair Scheduler](https://docs.kernel.org/scheduler/sched-design-CFS.html) (CFS) from version 2.6.23, and from version 6.6 it began moving to [EEVDF](https://docs.kernel.org/scheduler/sched-eevdf.html), which also tries to give every task its fair share of the CPU. The classic ideas are still there for real-time tasks, where the `SCHED_FIFO` policy works like FCFS within a priority level and `SCHED_RR` works like Round Robin. Here are the algorithms which will be discussed.
 
 *   First-Come-First-Served (FCFS)
     
@@ -216,7 +216,7 @@ On the basis of the Gantt chart, we can calculate the ST, CT, TAT, WT, RT:
 
 **1.21 What is SJF?**
 
-Image the same coffee shop we talked about earlier, In the Shortest Job First (SJF) approach, the barista prioritizes making the quickest drinks first. For example, if Customer D orders an espresso that takes 3 minutes, Customer E orders a flat white for 4 minutes, and others order longer drinks, the barista will prepare the espresso first to get one customer served quickly. This method minimizes overall waiting time for all customers, as shorter orders are completed sooner. However, it can lead to longer waits for those with more time-consuming orders if new quick orders come in.
+Imagine the same coffee shop we talked about earlier. In the Shortest Job First (SJF) approach, the barista prioritizes making the quickest drinks first. For example, if Customer D orders an espresso that takes 3 minutes, Customer E orders a flat white for 4 minutes, and others order longer drinks, the barista will prepare the espresso first to get one customer served quickly. This method minimizes overall waiting time for all customers, as shorter orders are completed sooner. However, it can lead to longer waits for those with more time-consuming orders if new quick orders come in.
 
 **1.22 Expanding the working of SJF**
 
@@ -226,7 +226,7 @@ Image the same coffee shop we talked about earlier, In the Shortest Job First (S
     
     *   Non-Preemptive SJF: Once a process starts executing, it runs to completion before any new process can take over, even if a shorter job arrives.
         
-    *   Preemptive SJF (Shortest Remaining Time First - SRTF): \*\*\*\*If a new process arrives with a shorter burst time than the remaining time of the currently running process, the current process is paused, and the new process is executed.
+    *   Preemptive SJF (Shortest Remaining Time First - SRTF): If a new process arrives with a shorter burst time than the remaining time of the currently running process, the current process is paused, and the new process is executed.
         
 *   Execution Order: The scheduler continuously checks for new arrivals and updates its list of processes. For example, if three processes arrive with burst times of 5, 2, and 3 seconds respectively, the scheduler will execute the one with a burst time of 2 seconds first.
     
@@ -243,24 +243,24 @@ Image the same coffee shop we talked about earlier, In the Shortest Job First (S
 
 Here is the Gantt chart of the following processes:
 
-![Non-preemptive Shortest Job First scheduling Gantt chart.](https://cdn.hashnode.com/res/hashnode/image/upload/v1729347365426/7bc631d8-445c-48b3-9fd0-a75a1a8932e9.png align="center")
+![Non-preemptive Shortest Job First scheduling Gantt chart.](/images/writings/scheduling-sjf.png align="center")
 
-Here we can see, the scheduler picked the process with less burst time first at the 9th millisecond.
+At the 9th millisecond both P2 and P3 are waiting. P2 has been waiting longer, but P3 needs only 7 ms of CPU time against 14 ms for P2, so the scheduler picks P3 first.
 
 | Process | AT | I/O BT | CPU BT | I/O BT | ST | CT | TAT | WT | RT |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | P1 | 0 | 2 | 7 | 1 | 2 | 10 | 10 | 0 | 2 |
-| P2 | 0 | 4 | 14 | 2 | 9 | 25 | 25 | 5 | 9 |
-| P3 | 0 | 6 | 7 | 3 | 23 | 33 | 33 | 17 | 23 |
-| Average |  |  |  |  |  |  | 22.67 | 7.33 | 11.34 |
+| P2 | 0 | 4 | 14 | 2 | 16 | 32 | 32 | 12 | 16 |
+| P3 | 0 | 6 | 7 | 3 | 9 | 19 | 19 | 3 | 9 |
+| Average |  |  |  |  |  |  | 20.33 | 5 | 9 |
 
 CPU Utilization percentage:
 
-$$CU = (total - idle) ÷ total = [(33 - (2 + 3)) ÷33] × 100 = 84.85$$
+$$CU = [(total - idle) ÷ total] × 100 = [(32 - (2 + 2)) ÷ 32] × 100 = 87.5$$
 
 Throughput calculation:
 
-$$TP = task ÷ (Max (CT) - Min(AT)) = 3÷(47-0) = 3/47$$
+$$TP = task ÷ (Max (CT) - Min(AT)) = 3÷(32-0) = 3/32$$
 
 **1.24 Gantt Chart and Calculations—SRTF**
 
@@ -304,7 +304,7 @@ $$TP = task ÷ (Max (CT) - Min(AT)) = 5 ÷ (12 -0) = 5/12$$
 *   The need to track and estimate burst times can introduce additional overhead on the CPU, potentially affecting performance and increased overhead.
     
 
-### 1.30 Robin Round (RR)
+### 1.30 Round Robin (RR)
 
 **1.31 What is RR?**
 
@@ -321,7 +321,7 @@ Round Robin (RR) is a preemptive (as discussed earlier, means a process can be i
 
 **1.33 Understanding context switch and its overhead**
 
-Context switch overhead refers to the time and resources consumed when the operating system switches the CPU from one process or thread to another. This process is essential in multitasking environments, allowing multiple processes to share a single CPU. However, it incurs costs as each context switch can take several milliseconds, during which no useful work is done. This time varies based on hardware architecture and operating system efficiency.
+Context switch overhead refers to the time and resources consumed when the operating system switches the CPU from one process or thread to another. This process is essential in multitasking environments, allowing multiple processes to share a single CPU. However, it incurs costs as each context switch usually takes a few microseconds, during which no useful work is done, and the next process often runs a little slower at first because the CPU caches still hold the previous one's data. This time varies based on hardware architecture and operating system efficiency.
 
 **1.34 How is the quanta calculated?**
 
@@ -331,7 +331,7 @@ The time quantum, also known as the time slice, determines how long each process
     
 *   Dynamic Time Quantum: Some advanced algorithms may calculate a dynamic time quantum based on the average burst time of all processes in the ready queue. For example, it can be determined using the formula, where `Pi` indicates the burst time of a process, and `n` represents the total number of processes:
     
-    $$Quanta = (P\_1 +P\_2 +...+P\_n) ÷ n$$
+    $$Quanta = (P_1 +P_2 +...+P_n) ÷ n$$
     
 *   Performance Considerations: The choice of time quantum affects system performance significantly:
     
@@ -347,8 +347,8 @@ The time quantum, also known as the time slice, determines how long each process
 | Process | AT | CPU BT | I/O BT | CPU BT |
 | --- | --- | --- | --- | --- |
 | P1 | 0 | 6 | 10 | 4 |
-| P2 | 2 | 9 | 15 | 2 |
-| P3 | 4 | 3 | 5 | 6 |
+| P2 | 2 | 9 | 15 | 6 |
+| P3 | 4 | 3 | 5 | 2 |
 
 Here the Quantum time taken is 3ms.
 
@@ -359,8 +359,8 @@ Here even if the burst of P1 is 6 seconds, we only gave CPU time of 3 seconds du
 | Process | AT | CPU BT | I/O BT | CPU BT | ST | CT | TAT | WT | RT |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | P1 | 0 | 6 | 10 | 4 | 0 | 24 | 24 | 4 | 0 |
-| P2 | 2 | 9 | 15 | 2 | 3 | 39 | 37 | 7 | 1 |
-| P3 | 4 | 3 | 5 | 6 | 9 | 20 | 16 | 6 | 5 |
+| P2 | 2 | 9 | 15 | 6 | 3 | 39 | 37 | 7 | 1 |
+| P3 | 4 | 3 | 5 | 2 | 9 | 20 | 16 | 6 | 5 |
 | Average |  |  |  |  |  |  | 25.67 | 5.67 | 2 |
 
 CPU Utilization percentage:
@@ -369,7 +369,7 @@ $$CU = [(total - idle) ÷ total] × 100 = [(39-9) ÷ 39] × 100 = 76.92$$
 
 Throughput calculation:
 
-$$TP = task ÷ (Max (CT) - Min(AT)) = 3 ÷ (20 -0) = 3/20$$
+$$TP = task ÷ (Max (CT) - Min(AT)) = 3 ÷ (39 -0) = 1/13$$
 
 **1.36 Efficiency and disadvantages**
 
@@ -392,7 +392,7 @@ To understand PS, with the ongoing example, we can simply make an analogy where 
 
 *   Process Selection: Each task is given a priority level. Generally, Lower numbers mean higher priority. This can vary for different Operating systems.
     
-*   In the context of this paper, Priorities are indicated by a fixed range. The Linux kernel implements a priority system with 39 priority levels \*\*\*\*for real-time tasks, where lower numbers indicate higher priority. This means that a process with priority -20 is the highest priority, while a process with priority 19 is the lowest.
+*   In the context of this paper, Priorities are indicated by a fixed range. For normal tasks, Linux has 40 levels called nice values, where lower numbers indicate higher priority. This means that a process with a nice value of -20 has the highest priority, while a process with 19 has the lowest. Real-time tasks use a separate range from 1 to 99, where higher numbers win.
     
     $$−20≤P≤19$$
     
@@ -409,7 +409,7 @@ To understand PS, with the ongoing example, we can simply make an analogy where 
 
 | Process | Priority | AT | CPU BT | I/O BT | CPU BT |
 | --- | --- | --- | --- | --- | --- |
-| P1 | 2 | 0 | 6 | 10 | 4 |
+| P1 | 2 | 0 | 6 | 10 | 3 |
 | P2 | 1 | 2 | 9 | 15 | 6 |
 | P3 | 3 | 3 | 3 | 5 | 2 |
 
@@ -421,10 +421,10 @@ Here it can be seen that, at the 6th second, the CPU time is given based on the 
 
 | Process | Priority | AT | CPU BT | I/O BT | CPU BT | ST | CT | TAT | WT | RT |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| P1 | 2 | 0 | 6 | 10 | 4 | 0 | 21 | 21 | 1 | 0 |
+| P1 | 2 | 0 | 6 | 10 | 3 | 0 | 21 | 21 | 2 | 0 |
 | P2 | 1 | 2 | 9 | 15 | 6 | 6 | 36 | 34 | 4 | 4 |
 | P3 | 3 | 3 | 3 | 5 | 2 | 15 | 25 | 22 | 12 | 12 |
-| AVG |  |  |  |  |  |  |  | 25.6 | 5.67 | 5.34 |
+| AVG |  |  |  |  |  |  |  | 25.67 | 6 | 5.33 |
 
 CPU Utilization percentage:
 
@@ -457,9 +457,9 @@ As new tasks arrive in the queue, the scheduler performs context switches based 
 | P2 | 5 | 1 | 6 | 1 | 26 | 25 | 19 | 0 |
 | P3 | 1 | 2 | 4 | 2 | 6 | 4 | 0 | 0 |
 | P4 | 3 | 3 | 2 | 9 | 11 | 8 | 6 | 6 |
-| P5 | 4 | 4 | 10 | 11 | 21 | 17 | 13 | 7 |
+| P5 | 4 | 4 | 10 | 11 | 21 | 17 | 7 | 7 |
 | P6 | 2 | 6 | 3 | 6 | 9 | 3 | 0 | 0 |
-| Average |  |  |  |  |  | 15 | 10.5 | 2.167 |
+| Average |  |  |  |  |  | 15 | 9.5 | 2.167 |
 
 CPU Utilization percentage:
 
@@ -526,12 +526,12 @@ It’s one of the probabilistic scheduling algorithms, with tickets as discussed
         
     *   Dynamic Distribution: Here, the ticket count changes based on the system's behavior and resource usage. For example, if a high-priority process is consuming too many resources and starving other processes, its ticket count may be reduced to give other processes a better chance of being selected.
         
-*   Now, When it’s time to select a process for execution, the scheduler conducts a lottery by randomly selecting a ticket from the pool of all available tickets. The process that holds the winning ticket is chosen for execution. After execution, the ticket count for the winning process is decremented (reduced by one), reflecting that it has had its turn at the CPU.
+*   Now, When it’s time to select a process for execution, the scheduler conducts a lottery by randomly selecting a ticket from the pool of all available tickets. The process that holds the winning ticket is chosen for execution. Winning doesn't use up a ticket, so each draw is independent of the ones before it.
     
 *   After a process completes its execution or blocks (e.g., waiting for I/O), the system can adjust the number of tickets each process holds based on various factors such as performance metrics, resource usage, or user feedback.
     
 
-The probability `P` of selecting process `i` can be expressed as, the number of tickets in the process `i` divided by the total number of processes `T`
+The probability `P` of selecting process `i` can be expressed as, the number of tickets held by process `i` divided by the total number of tickets `T`
 
 $$P(i) = \frac{t_i}{T}$$
 
@@ -620,9 +620,9 @@ $$Var(B)=100×0.3333×0.6667≈22.22$$
 
 $$Var(C)=100×0.5×0.5=25$$
 
-Similarly, the coefficient of variance can be calculated using using this formula:
+Similarly, the coefficient of variation can be calculated using this formula:
 
-$$CV=\frac{μ}{σ}$$
+$$CV=\frac{σ}{μ}$$
 
 | Process | Picks | Expected values | Deviation | Variance | Coefficient of Variation |
 | --- | --- | --- | --- | --- | --- |
@@ -645,11 +645,11 @@ A normal distribution can also be generated, not of this process, though for a s
 
 ### 2.30 **Stride Scheduling**
 
-**2.31 What is Lottery Scheduling?**
+**2.31 What is Stride Scheduling?**
 
 Stride scheduling is a deterministic scheduling algorithm designed to provide proportional-share resource allocation, particularly for processor time and other system resources.
 
-**2.32 Expanding Stride Scheduling Works?**
+**2.32 How does Stride Scheduling work?**
 
 *   Each process is assigned a **stride**, which is inversely proportional to the number of tickets it holds. For example, if a large number (e.g., 10,000) is used as a reference, the stride for a process with 100 tickets would be `10,000 / 100 = 100`.
     
@@ -729,7 +729,7 @@ Stride scheduling is a deterministic scheduling algorithm designed to provide pr
     | RR | Consistent | Consistent | Medium | Medium | High |
     | PS | High (for high-priority tasks) | High (for high-priority tasks) | High (for low-priority tasks) | High (for low-priority tasks) | Low |
     
-    *   From the table above, it is clear that probabilistic algorithms like lottery and stride scheduling offer unique advantages in terms of fairness and adaptability. Lottery scheduling is particularly suited for multi-user environments where dynamic resource allocation is necessary, while stride scheduling is ideal for real-time systems requiring strict determinism.
+    *   From the table above, it is clear that proportional-share algorithms like lottery and stride scheduling offer unique advantages in terms of fairness and adaptability. Lottery scheduling is particularly suited for multi-user environments where dynamic resource allocation is necessary, while stride scheduling is ideal for real-time systems requiring strict determinism.
         
     *   Traditional algorithms like FCFS and SJF are more suitable for systems with fixed or predictable workloads, while RR is better for interactive systems requiring good response times. Priority scheduling is essential in real-time systems where high-priority tasks must meet strict deadlines.
         
@@ -777,11 +777,7 @@ In conclusion, the future of probabilistic scheduling in Linux is promising, wit
 
 ### Ending Note
 
-This blog post serves as the first installment of a planned series on scheduling algorithms. We have focused on essential prerequisites and non-probabilistic scheduling methods such as FCFS, SJF, and RR, and PS. These algorithms are vital for managing CPU resources effectively and ensuring that processes are executed in an orderly manner.
-
-Looking forward, subsequent posts will delve into probabilistic scheduling algorithms, which introduce a different approach to managing process execution based on statistical methods. Following this discussion, we will also provide insights into the implementation of these algorithms within Unix/Linux environments, showcasing practical applications and real-world examples.
-
-Stay tuned for these upcoming discussions as we continue to unravel the intricacies of scheduling algorithms and their impact on system performance.
+We started with the classic scheduling methods, FCFS, SJF, RR and PS, and then looked at how lottery scheduling uses chance and stride scheduling uses simple bookkeeping to share the CPU in proportion to tickets. If you want to keep going, the kernel's own pages on [CFS](https://docs.kernel.org/scheduler/sched-design-CFS.html) and [EEVDF](https://docs.kernel.org/scheduler/sched-eevdf.html) are a good next read. The virtual runtime they keep for each task does a job very similar to the pass value in stride scheduling.
 
 You can download the PDF format for the above blog at [Gumroad](https://rishiahuja.gumroad.com/l/rmwps).
 

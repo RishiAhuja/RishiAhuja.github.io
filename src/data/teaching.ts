@@ -10,6 +10,12 @@ export const COURSE = {
 
 export interface Lecture { day: number; title: string; description: string; videoUrl: string; slidesUrl?: string; resources: {label: string; url: string}[]; artwork: string; avif: string; }
 
+export const LECTURE_IMAGE_WIDTHS = [480, 960, 1280] as const;
+
+/** Every generated size of a lecture image, for the browser to choose from. */
+export const lectureSrcset = (file: string) =>
+  LECTURE_IMAGE_WIDTHS.map((width) => `${width === 1280 ? file : file.replace(/(\.\w+)$/, `-${width}$1`)} ${width}w`).join(', ');
+
 export const lectures: Lecture[] = [
   {
     "day": 1,

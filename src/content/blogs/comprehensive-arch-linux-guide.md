@@ -125,7 +125,7 @@ When your friend receives the envelope, they read the message and write back a r
 
 The ping command measures how long it takes for the message to go from your computer to [google.com](http://google.com) and back. This time is called the round-trip time and is measured in milliseconds (ms). It's like how long it takes for your friend to receive your message, write a reply, and send it back to you.
 
-The requests and replies can be interrupted by pressing `ctrl+c`, this is called `SIGNIT` (Signal Interrupt) command.
+The requests and replies can be interrupted by pressing `ctrl+c`, which sends the `SIGINT` (Signal Interrupt) signal.
 
 *NOTE: Unix-based systems like Arch provide a facility called* `iwctl` *to allows users to manage wireless network connections, including scanning for networks, connecting to them, and viewing network information, if you want to use Wi-fi for the process.* [*Linked here*](https://man.archlinux.org/man/extra/iwd/iwctl.1.en) *for more information.*
 
@@ -157,7 +157,7 @@ After setting up the system and configuring the fonts and network, it's importan
 
 If you try to install a package without first synchronizing the database, Pacman will use the outdated local database, which may result in installing an older version of the package or even failing to find the package at all.
 
-We currently have no packages installed, though a command `pacman -Syu` can be used later/after the installation, where `u` stands for upgrading all the installed packages to the latest version.
+This is fine in the live environment, which disappears after a reboot. On your installed system, use `pacman -Syu` instead, where `u` stands for upgrading all the installed packages to the latest version. Refreshing the database with `-Sy` and then installing just one package can leave you with a [partial upgrade](https://wiki.archlinux.org/title/System_maintenance#Partial_upgrades_are_unsupported), which Arch doesn't support.
 
 ![Terminal output from synchronizing Arch package databases with Pacman.](https://cdn.hashnode.com/res/hashnode/image/upload/v1723662160984/1f2d557d-71c1-4c11-b97f-e316680830a8.png align="center")
 
@@ -188,11 +188,11 @@ Let's understand block devices in brief:
 *   HDDs, SSDs, USB drives, and memory cards are block devices.
     
 
-hence `lbslk` provides a concise overview of the storage hierarchy, making it easy to visualize the relationships between different block devices.
+Hence `lsblk` provides a concise overview of the storage hierarchy, making it easy to visualize the relationships between different block devices.
 
 ![lsblk output listing disks and their partitions in the installation environment.](https://cdn.hashnode.com/res/hashnode/image/upload/v1723667454499/8263106e-3f55-4eba-aa6d-39cddd6d5183.png align="center")
 
-The output omits three block devices:
+The output shows three block devices:
 
 1.  `loop0`
     
@@ -223,7 +223,7 @@ Let's explain each one:
 
 `sr0`:
 
-*   The `sr0` device likely is the actual USB device and not a virtual block like `loop0`, notice how the size of this block is 1.1GB which is also the size of the Arch iso.
+*   The `sr` prefix is used for optical drives. I was using a virtual machine here, which presents the Arch ISO as a CD, and that's why this block is 1.1GB, the same size as the ISO. If you booted from a real USB stick, you would see it as another `sd` device instead.
     
 *   The `bootmnt` subdirectory within `/run/archiso` is specifically used to mount the contents of the live ISO image
     
@@ -247,7 +247,7 @@ Understanding `MAJ:MIN` column in `lsblk` output:
     
 *   So, when you want to find a specific book in the library, you first look for the type of book (the major number), and then you look for the individual book within that type (the minor number). Similarly, in your computer, the major number tells the system what type of device it is (like a hard drive, USB drive, or CD/DVD drive), and the minor number tells it which specific device it is (like the first hard drive, second hard drive, or first CD drive).
     
-*   In this context, 7 is assigned for virtual devices, 8 is assigned for commonly used for SCSI and SATA disks. 11 is used for USB or CD/DVD drives.
+*   In this context, 7 is assigned for virtual devices, 8 is assigned for commonly used for SCSI and SATA disks. 11 is used for CD/DVD drives.
     
 
 ### Knowing about partitions
@@ -332,13 +332,13 @@ We only want to use very limited functionalities of the tool.
 
 **Understanding primary, extended, and logical partitions in brief:**
 
-*   A primary partition is a type of partition that can contain a file system and can be used to boot an operating system. In MBR (legacy) systems you can only create 4 primary partitions, but GPT (UEFI) systems allow 128 primary partitions.
+*   A primary partition is a type of partition that can contain a file system and can be used to boot an operating system. MBR (legacy) disks can only have 4 of them.
     
-*   After exhausting primary partitions, you can create a single extended partition. and then further create multiple logical partitions in an extended partition.
+*   To get past that limit on an MBR disk, one of the 4 can be an extended partition, which holds any number of logical partitions inside it. These are mostly used for data, because many bootloaders expect to start from a primary partition.
     
-*   Extended partitions can overcome the limitations of creating 4 or 128 partitions like in primary partition, though these can only be used to store data, and can be used to boot an operating system
+*   GPT disks, which UEFI systems use, don't have these types at all. Every partition is the same kind, and by default there is room for 128 of them.
     
-*   after knowing about all the partitions, we can easily conclude that all the 3 partitions we are trying to create are primary in nature.
+*   We are installing on a UEFI system, so all 3 partitions we are about to create are ordinary GPT partitions.
     
 *   Here is an infographic I made for better understanding:
     
@@ -357,9 +357,9 @@ Now that we have established these terms, we can start creating partitions.
 
 **Creating partitions with** `fdisk` **(ESP, swap, Linux file system):**
 
-*   Create a new partition by pressing `n`
+*   If the disk is empty, press `g` first to create a new GPT partition table. This wipes the list of partitions on that disk, so skip it if you want to keep something like a Windows installation.
     
-*   Now press `p` to create a primary partition.
+*   Create a new partition by pressing `n`, then press Enter to accept the partition number.
     
 *   For the first sector, press Enter to use the default value.
     
@@ -367,11 +367,11 @@ Now that we have established these terms, we can start creating partitions.
     
 *   Now press `t` to change the partition type, because by default the partition is of a Linux file system, However, we want an EFI system partition.
     
-*   Enter the partition number you just created or just press enter to choose the last partition created, then type `EF` code for the EFI system partition and press Enter.
+*   Enter the partition number you just created or just press enter to choose the last partition created, then type `uefi` for the EFI system partition and press Enter. You can press `L` here to see every type.
     
 *   Write the changes to the disk by pressing `w`
     
-*   Now repeat the whole process and change the sizes for Swap and Linux file system partitions with code `82` and `83` respectively.
+*   Now repeat the whole process and change the sizes for Swap and Linux file system partitions with the types `swap` and `linux` respectively. If your disk uses MBR instead of GPT, the matching codes are `ef`, `82` and `83`.
     
 *   Now run `lsblk` to review the changes.
     
@@ -473,7 +473,7 @@ packages:
     
 
 ```powershell
-git sudo intel-ucode htop neofetch nano vim bluez bluez-utils networkmanager
+git sudo intel-ucode htop fastfetch nano vim bluez bluez-utils networkmanager
 ```
 
 ### Generating `fstab` (filesystem table) file
@@ -517,7 +517,7 @@ Think of your computer's filesystem like a big house with many rooms (directorie
 
 The command `arch-chroot /mnt` is like saying, "I want to go inside the new room (the Arch Linux installation) and start working there." When you run this command, you are telling your computer to treat the `/mnt` directory as the main room (the root) for everything you do next.
 
-Now you can use `neofetch` if installed and verify the correct installation of Linux kernel and firmware
+Now you can use `fastfetch` if installed (the screenshot shows `neofetch`, which is no longer maintained) and verify the correct installation of Linux kernel and firmware
 
 ![Neofetch output after entering the installed Arch system with arch-chroot.](https://cdn.hashnode.com/res/hashnode/image/upload/v1723727235026/1598a940-6795-4a3c-bda1-3601f9152939.png align="center")
 
@@ -552,7 +552,7 @@ Breaking down the command:
 
 `-s /bin/bash`: This option sets the **default shell** for the new user. In this case, it specifies that the user will use `/bin/bash` as their shell, which is a common command-line interface in Linux.
 
-*   We have three types of shells, Bash, Zsh, and Fish. Bash is the most popular one and stands for "Bourne Again SHell."
+*   There are many shells to choose from, and Bash, Zsh, and Fish are the common ones. Bash is the most popular one and stands for "Bourne Again SHell."
     
 
 Now we need to set the password for the newly created User by using `passwd` followed by the name of the created User.
@@ -708,7 +708,7 @@ After downloading the tools, We will install `GRUB` in EFI partition as discusse
 grub-install --target=x86_64-efi --efi-directory=/boot --bootloader-id=GRUB
 ```
 
-`--target=x86_64`: specifies the target platform for the GRUB installation. In this case, `x86_64-efi` indicates that GRUB will be installed for modern 64-bit UEFI systems.
+`--target=x86_64-efi`: specifies the target platform for the GRUB installation. In this case, `x86_64-efi` indicates that GRUB will be installed for modern 64-bit UEFI systems.
 
 `--efi-directory=/boot`: This option sets the directory where the UEFI System Partition (ESP) is mounted. Previously we mounted the ESP under `/boot`
 
