@@ -20,12 +20,28 @@ const sanitizeImportedHtml = (html: string) =>
     return `<a href="${href}"${extra}>`;
   });
 
-marked.use(
-  markedKatex({
-    throwOnError: false,
-    output: 'htmlAndMathml',
-  }),
-);
+const katexExtension = markedKatex({
+  throwOnError: false,
+  output: 'htmlAndMathml',
+});
+
+// A browser may wrap right after an inline formula, which can leave a comma or full
+// stop alone on the next line. A word joiner keeps the punctuation with its formula.
+const inlineKatex = katexExtension.extensions?.find(
+  (extension) => 'name' in extension && extension.name === 'inlineKatex',
+) as any;
+const { tokenizer: tokenizeMath, renderer: renderMath } = inlineKatex;
+inlineKatex.tokenizer = function (src: string, tokens: unknown) {
+  const token = tokenizeMath.call(this, src, tokens);
+  const punctuation = token && !token.displayMode && /^[.,?!]/.exec(src.slice(token.raw.length))?.[0];
+  return punctuation ? { ...token, raw: token.raw + punctuation, punctuation } : token;
+};
+inlineKatex.renderer = function (token: any) {
+  const html = renderMath.call(this, token);
+  return token.punctuation ? `${html}&#8288;${token.punctuation}` : html;
+};
+
+marked.use(katexExtension);
 
 const renderer = new marked.Renderer();
 

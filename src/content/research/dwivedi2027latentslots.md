@@ -4,10 +4,65 @@ short_name: "Decodable, Redundant, Unused"
 is_new: true
 cover: "sage"
 blurb: "Testing whether vision-language models use latent thinking slots."
-lede: "If you can read a fact from a model’s hidden state, does that mean the model uses it? The paper tests that distinction by changing the hidden slots while keeping the visual question fixed."
 description: "A WSDM 2027 short paper testing what hidden thinking slots encode and whether two released vision-language models need them to answer."
 tldr: "On 4,001 held-out SAT-v2 questions, scene information could be read from the slots and from nearby prompt positions. Editing the slots changed the two released models’ accuracy by at most 0.1 percentage points; applying a comparable edit to the image tokens cost about 19 points."
 abstract: "We distinguish information that can be decoded from a model’s latent thinking slots from information the model relies on for its answer. On held-out SAT-v2 visual questions, equal-sized probes recover scene facts from the slots and from the preceding prompt positions. Across two released Mull-Tokens checkpoints, disrupting the slots barely changes accuracy, while altering the image-token representations causes a marked drop. Supplying the slots to a model deprived of the image does not recover its accuracy. Additional training can make slots look more distinct without making their contents necessary on this benchmark."
+takeaway: "Facts about an image can be read from a model’s hidden thinking slots, yet two released models answer just as well when those slots are erased."
+figure:
+  kind: bars
+  row_label: "Edit"
+  value_label: "Change (points)"
+  signed: true
+  decimals: 1
+  ticks: [-20, -15, -10, -5, 0]
+  rows:
+    - { label: "Average the slots", value: -0.1 }
+    - { label: "Shuffle the slots", value: 0 }
+    - { label: "Use another image’s slots", value: 0 }
+    - { label: "Use an untrained token", value: 0 }
+    - { label: "Remove the slots", value: 0 }
+    - { label: "Average the image tokens", value: -19.4, comparison: true }
+  caption: "Change in accuracy, in percentage points, after each edit to the Stage 2 Mull-Tokens checkpoint on held-out SAT-v2 questions. The edit in the last row is a control that shows the method works. It uses every fourth question."
+findings:
+  - title: "What the slots hold is already in the prompt"
+    text: "A small reader trained on the slots answers other questions about the same image with 89.4% accuracy. The same reader reaches 86.8% from the ordinary prompt tokens just before the slots. Being able to read a fact from the slots therefore does not show that the model worked it out there."
+    figure:
+      kind: dots
+      row_label: "What the reader sees"
+      series: ["Accuracy (%)"]
+      decimals: 1
+      ticks: [60, 70, 80, 90, 100]
+      rows:
+        - { label: "Thinking slots", values: [89.4] }
+        - { label: "Prompt tokens just before them", values: [86.8] }
+        - { label: "One hidden state before them", values: [80.4] }
+        - { label: "Image tokens", values: [71.3] }
+        - { label: "Question and options only", values: [70.5] }
+      caption: "Accuracy of a trained reader on held-out images, using the last layer of the Stage 2 checkpoint. The scale starts at 60%."
+  - title: "The slots do not stand in for the image"
+    text: "Without the image, accuracy falls from 94.2% to 71.5%. Handing over the slots that the model computed while it could see the image leaves accuracy at 71.3%, so whatever they hold, the rest of the model does not use it to recover the scene."
+    figure:
+      kind: bars
+      row_label: "What the model receives"
+      value_label: "Accuracy (%)"
+      decimals: 1
+      ticks: [0, 25, 50, 75, 100]
+      rows:
+        - { label: "Question and image", value: 94.2 }
+        - { label: "Question only", value: 71.5, comparison: true }
+        - { label: "Question and saved slots", value: 71.3, comparison: true }
+      caption: "Accuracy of the Stage 2 checkpoint with and without the image."
+  - title: "Training the slots changes their shape and not their use"
+    text: "We also trained slots to answer the other questions asked about each image. They became far more varied, but the model was no more accurate, and editing their contents still moved accuracy by at most 0.1 points. Removing the whole block did cost 7.2 points, so this model depends on the format and not on what the slots contain."
+    figure:
+      kind: table
+      columns: ["Training", "Similarity between slots", "Accuracy (%)", "Change when averaged", "Change when removed"]
+      rows:
+        - ["Answers only", "0.71", "83.0", "−0.7", "−0.8"]
+        - ["Written reasoning", "0.74", "87.4", "−0.2", "−0.2"]
+        - ["Supervised slots", "0.12", "82.4", "+0.1", "−7.2"]
+      caption: "Three models trained from the same base and data. Changes are in percentage points."
+limitations: "The results cover two released checkpoints and our own matched models on visual question answering, under a fixed set of edits. They do not rule out useful hidden reasoning in other models or tasks. On the separate BLINK benchmark, individual answers changed more often even when overall accuracy barely moved."
 venue: "WSDM 2027 · Short Paper"
 proceedings: "WSDM 2027 Short Papers"
 status: "accepted"
@@ -52,19 +107,3 @@ bibtex: |
     note   = {Accepted, WSDM 2027 Short Papers}
   }
 ---
-
-## Three questions that sound like one
-
-Some vision-language models insert a block of hidden positions, or *slots*, between the question and the answer. We can train a small reader on those positions and ask what it can recover. That tests whether a fact is **decodable**. Two other questions remain: could we recover the same fact from positions already in the prompt, and would the model give a different answer if we changed the slots?
-
-## A reader can find the answer without finding the reason
-
-On the Stage 2 checkpoint, a reader looking at the slots predicts answers to other questions about the same scene with 89.4% accuracy. A reader of the 20 prompt positions just before them reaches 86.8%. The comparison matters: a fact that is present in the slots need not have been worked out there.
-
-## Change what the model can use
-
-The authors test two released Mull-Tokens checkpoints on 4,001 held-out SAT-v2 questions. They reorder slots, replace their states, swap them between images or remove the entire block. Under these slot edits, accuracy shifts by at most **0.1 percentage points**, and at most **0.4% of individual answers** change. By contrast, replacing the Stage 2 model’s image-token states with their mean costs **19.4 percentage points**. Transferring slots from a run with the image into a run without it does not recover the accuracy either.
-
-## What “unused” means here
-
-The result concerns these checkpoints, these edits and these questions, not every form of latent reasoning. On the separate BLINK benchmark, the model can switch individual answers even while overall accuracy barely moves. And in a separately trained variant, removing the whole slot block hurts even when replacing its contents has little effect. Needing the block’s format and relying on the information inside it are different claims.

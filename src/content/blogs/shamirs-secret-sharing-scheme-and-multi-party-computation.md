@@ -8,7 +8,7 @@ cover: "lilac"
 author: "Rishi Ahuja"
 tags: ["Cryptography", "Security"]
 ---
-Imagine losing $600 million because a single database was compromised. That's exactly what happened to Poly Network in 2021, and it highlights a fundamental flaw in how we handle sensitive data. Whether it's your crypto wallet, API keys, or confidential business data, storing critical secrets in one place creates a catastrophic single point of failure.
+Imagine losing around $600 million because one set of trusted keys could be swapped out. In 2021 an attacker used [a flaw in Poly Network's cross-chain contracts](https://blocksec.com/blog/the-further-analysis-of-the-poly-network-attack) to replace the public keys that approve withdrawals with their own. No private key was stolen, but it shows what can happen when control over that much money rests in one place. Whether it's your crypto wallet, API keys, or confidential business data, storing critical secrets in one place creates a catastrophic single point of failure.
 
 Recently, while exploring Web3 tools like BonkBot, I discovered an elegant mathematical solution to this problem: Shamir's Secret Sharing. But here's what makes it fascinating, the same technique that protects billion-dollar crypto protocols can secure any sensitive information you need to manage.
 
@@ -157,7 +157,7 @@ In theoretical examples, we use ordinary numbers. However, for cryptographic app
     
 *   **Ensuring Unique Division:** In a finite field, every nonzero element has a unique multiplicative inverse, so division is always possible and well-defined. Standard division can produce fractions or remainders, which are not suitable for cryptography.
     
-*   **Information-Theoretic Security:** The guarantee that fewer than TT shares reveal no information about the secret depends on all calculations being performed in a finite field. Without this, partial shares could leak information.
+*   **Information-Theoretic Security:** The guarantee that fewer than `T` shares reveal no information about the secret depends on all calculations being performed in a finite field. Without this, partial shares could leak information.
     
 
 A **finite field** (often denoted `GF(p)`) is a set of numbers (usually 0 to `p−1` with `p` prime) with addition, subtraction, multiplication, and division (except by zero), all performed modulo `p`.
@@ -196,7 +196,7 @@ $$2 \times 3 = 6 \equiv 1 \pmod{5}$$
 
 *   **Division**:
     
-    **Example**: What is the inverse of 2 in {Z}\_5?
+    **Example**: What is the inverse of 2 in `Z_5`?
     
 
 Try:
@@ -213,13 +213,13 @@ $$4 \div 2 \pmod{5} = 4 \times 3 \pmod{5} = 12 \pmod{5} = 2$$
 
 **Choosing the Field Size:**
 
-For implementation, pick a prime `p` large enough to encode your secret. For example, `p=257` fits in an 8-bit unsigned integer, but for real cryptography, use a much larger prime.
+For implementation, pick a prime `p` large enough to encode your secret. For example, `p=251` is the largest prime that fits in an 8-bit unsigned integer, which keeps the code below simple. The catch is that a byte from 251 to 255 can't be used as a secret in that field, so real implementations use a much larger prime or work in `GF(2^8)`, where every byte value is valid.
 
 Beyond the basic modular arithmetic, two important mathematical tools are commonly employed in SSS implementations to ensure correctness and efficiency:
 
 ### 1\. Fermat's Little Theorem (for Modular Inverse)
 
-As we saw with division in finite fields, finding the modular multiplicative inverse (B−1B−1) is crucial. For prime fields ZPZP, **Fermat's Little Theorem** provides an elegant way to do this without complex algorithms like the Extended Euclidean Algorithm.
+As we saw with division in finite fields, finding the modular multiplicative inverse is crucial. For prime fields, **Fermat's Little Theorem** provides an elegant way to do this without complex algorithms like the Extended Euclidean Algorithm.
 
 The theorem states that if `P` is a prime number, then for any integer `a` not divisible by `P`:
 
@@ -229,11 +229,11 @@ From this, we can derive the inverse:
 
 $$a \cdot a^{P-2} \equiv 1 \pmod{P}$$
 
-Therefore, the **modular inverse** of aa is:
+Therefore, the **modular inverse** of `a` is:
 
 $$a^{-1} \equiv a^{P-2} \pmod{P}$$
 
-This theorem allows us to calculate a−1a−1 by performing **modular exponentiation**, which involves repeated modular multiplication.
+This theorem allows us to calculate the inverse of `a` by performing **modular exponentiation**, which involves repeated modular multiplication.
 
 ### 2\. Horner's Method (for Polynomial Evaluation)
 
@@ -264,7 +264,7 @@ I've written this example code in **Zig**, a language I've been exploring recent
 Some helper methods for Galois arithmetic and polynomial evaluation.
 
 ```c
-const FieldSize: u16 = 257;
+const FieldSize: u8 = 251;
 
 // --- Finite Field Arithmetic Operations ---
 // All operations are performed modulo FieldSize.
@@ -311,7 +311,7 @@ fn div(a: u8, b: u8) !u8 {
 }
 ```
 
-Polynomial evaluation using Hornet’s scheme.
+Polynomial evaluation using Horner’s method.
 
 ```c
 fn poly_eval(coeffs: []const u8, x: u8) u8 {
@@ -351,8 +351,8 @@ pub const Shamir = struct {
         defer coeffs.deinit();
         try coeffs.append(secret);
 
-        // Initialize a cryptographically secure random number generator (CSPRNG).
-        // This is crucial for generating unpredictable polynomial coefficients (a_1 to a_threshold-1).
+        // Seed a pseudo-random generator from the operating system's secure random source.
+        // Fine for a demo. See the note below before using this with real keys.
         var seed_buffer: [8]u8 = undefined;
         std.crypto.random.bytes(&seed_buffer);
         const seed = std.mem.readInt(u64, &seed_buffer, .little);
@@ -377,6 +377,8 @@ pub const Shamir = struct {
 };
 ```
 
+One caution about the random numbers here. The seed comes from a secure source, but `DefaultPrng` itself isn't a cryptographic generator, and a 64-bit seed is small enough to be a weak point. For real keys, draw every coefficient straight from `std.crypto.random`.
+
 ## Reconstruction of the secret
 
 Let’s see how we can reconstruct the secret, and to this, we might need to use **Lagrange Interpolation.**
@@ -389,7 +391,7 @@ $$\displaylines{ f(5) = 3 \cr f(7) = 2 \cr f(12) = 6 \cr f(30) = 15 }$$
 
 Our goal is to reconstruct the unique polynomial `f(x)` that visits all these four points. The key insight is that once we have this unique polynomial, its value at `x=0`, i.e., `f(0)`, must be the original secret. We don't care how this function behaves for any other points `(like f(3),f(10))`, only for our specific share points and, critically, for `f(0)`.
 
-The first idea to construct such a function is to create a "helper" function for each point we want to visit. Let's call these **Delta functions**, `δi(x)` A simple initial thought might be to define δi(x)δi(x) such that it behaves specifically at the points in our set `C={5,7,12,30}`:
+The first idea to construct such a function is to create a "helper" function for each point we want to visit. Let's call these **Delta functions**, `δi(x)` A simple initial thought might be to define `δi(x)` such that it behaves specifically at the points in our set `C={5,7,12,30}`:
 
 $$\delta_i(x) = \begin{cases} 1 & \text{if } x \in C \text{ and } x = i \\ 0 & \text{if } x \in C \text{ and } x \neq i \\ \text{"don't care"} & \text{else} \end{cases}$$
 
@@ -405,7 +407,7 @@ However, the simple "if/else" definition for `δi(x)` does not yield a polynomia
 
 ## Constructing the Polynomial Delta Functions
 
-The goal for each δi(x)δi(x) (which are formally called **Lagrange Basis Polynomials**, `Li(x)`) remains the same:
+The goal for each `δi(x)` (which are formally called **Lagrange Basis Polynomials**, `Li(x)`) remains the same:
 
 *   It must evaluate to 0 at all other x-coordinates in our set C (where `x` not equal to `i`).
     
@@ -538,11 +540,11 @@ This is precisely the problem **Secure Multi-Party Computation (MPC)** aims to e
 
 Let’s take simple examples.
 
-Suppose three organizations, Org A, Org B, and Org C, jointly manage an Ethereum wallet. The private key is never stored in full; instead, each organization holds a share generated via **SSS Scheme**. When they wish to sign a transaction, the key must not be reconstructed on any single device. Secure multi-party computation (MPC) allows them to compute over their shares and authorize a transaction, without revealing the private key to any single party.
+Suppose three organizations, Org A, Org B, and Org C, jointly manage an Ethereum wallet. The private key is never stored in full; instead, each organization holds one piece of it, and the three pieces add up to the key. When they wish to sign a transaction, the key must not be reconstructed on any single device. Secure multi-party computation (MPC) allows them to compute over their shares and authorize a transaction, without revealing the private key to any single party.
 
 **Step 1 is to represent each Private Share as a Polynomial.**
 
-Each organization encodes its share of the private key as a polynomial. Assume:
+Each organization encodes its piece of the private key as a polynomial. Assume:
 
 *   The threshold is 3 (all three must participate)
     
@@ -559,7 +561,7 @@ $$f_B(x) = k_2 + b_1 x + b_2 x^2$$
 
 $$f_C(x) = k_3 + c_1 x + c_2 x^2$$
 
-Each party keeps the share for their own xx-coordinate and exchanges the others.
+Each party keeps the share for its own x-coordinate and sends the others out.
 
 Example polynomials.
 
@@ -579,7 +581,7 @@ Because polynomial addition is coefficient-wise, `F(x)` remains degree 2, so any
 
 **Step 3 is secure evaluation at distinct points.**
 
-Each organization locally adds up the shares they received for their own xx-coordinate:
+Each organization locally adds up the shares it received for its own x-coordinate:
 
 Org A computes:
 
@@ -595,13 +597,17 @@ $$F(3) = f_A(3) + f_B(3) + f_C(3)$$
 
 Now, the points `(1,F(1))`, `(2,F(2))`, `(3,F(3))` are available on the global polynomial `F(x)`.
 
-**Step 4 is reconstructing only the result, not the secret.**
+**Step 4 is using the new shares without rebuilding the key.**
 
-With three points on `F(x)`, Lagrange interpolation can recover the full polynomial and specifically evaluate `F(0)`, the result of the joint computation.
+After step 3, each organization holds one point on `F(x)`, which is an ordinary Shamir share of the private key. No one has seen the key, and no one has seen another organization's piece of it. Three points are still enough to recover `F(0)` with Lagrange interpolation.
 
 $$F(0) = \sum_{j=1}^{3} F(j) \cdot \prod_{\substack{k=1 \\ k \neq j}}^{3} \frac{0 - k}{j - k}$$
 
-The Ethereum private key itself is never revealed to any party.
+In our toy example that gives `F(0) = 3 + 1 + 2 = 6`. But `F(0)` is the private key, so if any one machine actually ran this sum, we would be back at the single point of exposure we started with.
+
+Threshold signing avoids that step. Each organization uses its own point inside the signing computation and produces only a partial signature, and the partial signatures are what get combined into one valid signature. For the ECDSA signatures Ethereum uses, this takes a few extra rounds of MPC, because the signature also depends on a secret random number that no one is allowed to learn. The three steps above show how the shares are set up, not a complete signing protocol.
+
+The Ethereum private key itself is never put together on any machine.
 
 ## Conclusion
 
@@ -611,7 +617,7 @@ You know what, the math was very very simple, but it created different schemes t
 
 If you’ve made it this far, Thanks.
 
-If you want to explore more, here is the github repo, it’s in zig though, but you can always reconstruct the code the language you prefer.
+If you want to explore more, here is the github repo, it’s in zig though, but you can always rewrite it in the language you prefer.
 
 Github - [here](https://github.com/rishiahuja/shamir-bindings).
 

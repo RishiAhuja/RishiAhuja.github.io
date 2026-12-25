@@ -31,7 +31,7 @@ Here's how it works in everyday terms:
 4.  **Learning**: This is the magic part! If the perceptron guesses wrong, it adjusts those connection weights. Features that led to the wrong answer become less important, and features that would have led to the right answer become more important.
     
 
-In my project, I built a perceptron with three layers:
+Strictly speaking, Rosenblatt's original perceptron had one layer of adjustable weights and an on/off output. What I built goes a step further. It has a hidden layer, smooth sigmoid outputs, and learns by passing the error backwards, so today it would be called a small multi-layer perceptron. It has three layers:
 
 *   An input layer that "sees" a 5×5 grid drawing
     
@@ -40,7 +40,7 @@ In my project, I built a perceptron with three layers:
 *   An output layer with three "neurons" - one each for square, triangle, and rectangle
     
 
-After showing it hundreds of examples, the perceptron gradually improves, eventually reaching about 80% accuracy. The fascinating part is watching the learning happen in real-time - the connections visually change as the perceptron figures out which features matter for identifying different shapes.
+After showing it hundreds of examples, the perceptron gradually improves, eventually getting about 80% of its training examples right. The fascinating part is watching the learning happen in real-time - the connections visually change as the perceptron figures out which features matter for identifying different shapes.
 
 All modern AI and neural networks, despite their complexity, build upon this same fundamental principle: learn from examples by adjusting connection strengths based on mistakes.
 
@@ -113,7 +113,7 @@ This partial connectivity in the first layer introduces a form of regularization
 
 ## Meet “NumD“
 
-The perceptron implementation uses my custom-built numerical computing library for Dart called "numd" (available at [pub.dev/packages/numd](http://pub.dev/packages/numd)[)](https://pub.dev/packages/numd). I created numd because Dart lacked a robust matrix operation library comparable to Python's numpy, which is essential for neural network computations. The library provides N-dimensional array operations, matrix multiplication, and other mathematical functions needed for implementing neural networks. With numd providing the mathematical foundation, I was able to build this perceptron from scratch, focusing on making every aspect of the neural network's operation visible and interactive rather than treating it as a black box.
+The perceptron implementation uses my custom-built numerical computing library for Dart called "numd" (available at [pub.dev/packages/numd](https://pub.dev/packages/numd)). I created numd because Dart lacked a robust matrix operation library comparable to Python's numpy, which is essential for neural network computations. The library provides N-dimensional array operations, matrix multiplication, and other mathematical functions needed for implementing neural networks. With numd providing the mathematical foundation, I was able to build this perceptron from scratch, focusing on making every aspect of the neural network's operation visible and interactive rather than treating it as a black box.
 
 ## Designing the Neural Network Implementation
 
@@ -645,7 +645,7 @@ As training progresses, you can observe several fascinating patterns:
     
 2.  **Plateaus**: The network often gets stuck at certain accuracy levels before suddenly improving.
     
-3.  **Pattern Recognition**: Eventually the network reaches about 80% accuracy, meaning it can correctly identify most shape examples.
+3.  **Pattern Recognition**: Eventually the network reaches about 80% accuracy on the patterns it is being trained on. I didn't keep separate test drawings, so this number shows that it learned those patterns, not how well it would do on new ones.
     
 4.  **Visual Learning**: The connections visibly change - with some becoming strongly positive (green), others strongly negative (red), and many weak connections fading away.
     
@@ -988,7 +988,7 @@ Now train it!
 
 Building this perceptron from scratch has been an incredible journey of discovery. What started as curiosity about neural networks led to developing both a visual neural network simulator and a numerical computing library for Dart.
 
-The most rewarding aspect wasn't just seeing the network achieve 80% accuracy in shape recognition, but watching the learning process unfold visually - seeing connections strengthen and weaken, neurons activate in patterns, and the gradual emergence of intelligence from randomness.
+The most rewarding aspect wasn't just seeing the network get 80% of its training shapes right, but watching the learning process unfold visually - seeing connections strengthen and weaken, neurons activate in patterns, and the gradual emergence of intelligence from randomness.
 
 This project demonstrates that neural networks don't have to be mysterious black boxes. By visualizing every component and process, we can gain intuitive understanding of how these systems learn.
 

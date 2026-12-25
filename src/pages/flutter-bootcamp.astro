@@ -4,8 +4,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import JsonLd from '../components/JsonLd.astro';
-import { COURSE, lectures } from '../data/teaching';
+import { COURSE, lectures, lectureSrcset } from '../data/teaching';
 import { bootcampAttendees } from '../data/bootcamp-attendees';
+// How wide a lecture card is drawn, so the browser can pick the lightest image that fits.
+const LECTURE_SIZES = '(max-width: 650px) 90vw, (max-width: 1100px) 46vw, 30vw';
 const schema = { '@context': 'https://schema.org', '@type': 'Course', name: COURSE.title, description: 'A completed 14-lecture Flutter development bootcamp taught by Rishi Ahuja at GDGC NIT Jalandhar.', provider: { '@type': 'Person', name: 'Rishi Ahuja', url: new URL('/', Astro.site).href }, url: new URL('/flutter-bootcamp', Astro.site).href, inLanguage: 'en', hasCourseInstance: { '@type': 'CourseInstance', startDate: COURSE.startDate, endDate: COURSE.endDate, courseMode: 'online', instructor: { '@type': 'Person', name: 'Rishi Ahuja' } } };
 ---
 <BaseLayout title="Flutter Bootcamp · Rishi Ahuja" description="Fourteen recorded Flutter lectures, slides, and resources from Applied Mobile Engineering, taught from 18 December 2025 to 14 January 2026.">
@@ -28,7 +30,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'Course', name: COUR
         {lectures.map((lecture) => (
           <article class="lecture-card" id={`lecture-${lecture.day}`}>
             <a class="lecture-cover" href={lecture.videoUrl} target="_blank" rel="noopener noreferrer" aria-label={`Watch lecture ${lecture.day}: ${lecture.title}`}>
-              <picture><source srcset={lecture.avif} type="image/avif" /><img src={lecture.artwork} alt="" width="1280" height="720" loading="lazy" decoding="async" /></picture>
+              <picture><source srcset={lectureSrcset(lecture.avif)} sizes={LECTURE_SIZES} type="image/avif" /><img src={lecture.artwork} srcset={lectureSrcset(lecture.artwork)} sizes={LECTURE_SIZES} alt="" width="1280" height="720" loading="lazy" decoding="async" /></picture>
               <span class="lecture-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 6 9 6-9 6Z" /></svg></span>
             </a>
             <p class="lecture-number">Lecture {String(lecture.day).padStart(2, '0')}</p>

@@ -49,6 +49,11 @@
       "permanent": true
     },
     {
+      "source": "/cv",
+      "destination": "/resume",
+      "permanent": false
+    },
+    {
       "source": "/blog",
       "destination": "/writings",
       "permanent": true

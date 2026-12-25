@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import WritingTabs from '../../components/WritingTabs.astro';
 import OutlineIcon from '../../components/OutlineIcon.astro';
 import { getWritings, writingPath } from '../../lib/blogs';
 import { writingArtwork } from '../../lib/artwork';
@@ -20,6 +21,7 @@ const posts = await getWritings();
         <Breadcrumbs items={[{ label: 'Home', href: '/' }]} />
         <h1 class="page-title">Writing</h1>
       </div>
+      <WritingTabs current="technical" />
       <p class="page-lede">
         Explorations of systems, protocols, and models, with explanations built from first principles.
       </p>

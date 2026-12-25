@@ -167,7 +167,7 @@ The first part of any TrueType Font file is the **Offset Table,** also called th
     
     *   `0x00010000`: This is the most common `scalerType` for TrueType fonts. It literally means version 1.0 of the TrueType specification.
         
-    *   `0x74727565` (which spells `trueno` when interpreted as ASCII characters): This value is also used for TrueType fonts. It's often found in older TrueType fonts or fonts converted from other formats.
+    *   `0x74727565` (which spells `true` when interpreted as ASCII characters): This value is also used for TrueType fonts. It's often found in older TrueType fonts or fonts converted from other formats.
         
     *   Other values might indicate different font technologies, like `0x4F54544F` (`OTTO`) for OpenType fonts with CFF (Compact Font Format) outlines.
         
@@ -507,7 +507,7 @@ After 10 bytes, the next bytes represent `endPtsOfContours` (`uint16` array)
 
 **End Point of Contours:**
 
-This is a list of indices. Each index points to the *last point* in a particular contour. For example, if `endPtsOfContours` contains `[4, 6]`, it means the first contour uses points 0 through 4, and the second contour uses points 5 through 7. This allows the renderer to draw each closed shape correctly.
+This is a list of indices. Each index points to the *last point* in a particular contour. For example, if `endPtsOfContours` contains `[4, 6]`, it means the first contour uses points 0 through 4, and the second contour uses points 5 and 6. This allows the renderer to draw each closed shape correctly.
 
 ![TrueType glyph data showing the end-point indices for each contour.](https://cdn.hashnode.com/res/hashnode/image/upload/v1749644286756/abf4d3e3-0b1b-4676-bff9-8f89bfdabb67.png align="center")
 
@@ -606,13 +606,13 @@ Each bit can be checked by [simple bit masking](https://codeforces.com/blog/entr
         
 *   **Bit 1:** `X_SHORT_VECTOR`
     
-    *   `1`: The X-coordinate offset for this point is stored as a signed 1-byte value (`int8_t`).
+    *   `1`: The X-coordinate offset for this point is stored as an unsigned 1-byte value (`uint8_t`). Its sign comes from bit 4.
         
     *   `0`: The X-coordinate offset is either a signed 2-byte value (`int16_t`) or implicitly zero.
         
 *   **Bit 2:** `Y_SHORT_VECTOR`
     
-    *   `1`: The Y-coordinate offset for this point is stored as a signed 1-byte value (`int8_t`).
+    *   `1`: The Y-coordinate offset for this point is stored as an unsigned 1-byte value (`uint8_t`). Its sign comes from bit 5.
         
     *   `0`: The Y-coordinate offset is either a signed 2-byte value (`int16_t`) or implicitly zero.
         
@@ -651,24 +651,24 @@ Each bit can be checked by [simple bit masking](https://codeforces.com/blog/entr
         *   `0`: The Y-coordinate offset is a signed 2-byte value (`int16_t`).
             
 
-Bits 6 and 7 are reserved and typically set to `0`.
+Bit 6 can be set on the first flag to say that the glyph's contours overlap, and bit 7 is reserved and must be `0`.
 
 Consider a flag byte with the hexadecimal value `0x33` (binary `00110011`) as in our hex dump. Applying the bitwise logic:
 
 *   **Bit 0 (**`ON_CURVE_POINT`): Is `1`. The point is **on-curve**.
     
-*   **Bit 3 (**`REPEAT_FLAG`): Is `1`. This flag **repeats** for a subsequent number of points (determined by the next byte in the stream).
-    
 *   **Bit 1 (**`X_SHORT_VECTOR`): Is `1`. The X-coordinate is a **1-byte offset**.
     
-*   **Bit 4 (**`X_IS_SAME_OR_POSITIVE_X_SHORT_VECTOR`): Is `0`. Since Bit 1 is `1`, this means the 1-byte X-offset is **negative**.
+*   **Bit 2 (**`Y_SHORT_VECTOR`): Is `0`. The Y-coordinate is not stored as a 1-byte offset.
     
-*   **Bit 2 (**`Y_SHORT_VECTOR`): Is `1`. The Y-coordinate is a **1-byte offset**.
+*   **Bit 3 (**`REPEAT_FLAG`): Is `0`. This flag applies to **one point only**.
     
-*   **Bit 5 (**`Y_IS_SAME_OR_POSITIVE_Y_SHORT_VECTOR`): Is `0`. Since Bit 2 is `1`, this means the 1-byte Y-offset is **negative**.
+*   **Bit 4 (**`X_IS_SAME_OR_POSITIVE_X_SHORT_VECTOR`): Is `1`. Since Bit 1 is `1`, this means the 1-byte X-offset is **positive**.
+    
+*   **Bit 5 (**`Y_IS_SAME_OR_POSITIVE_Y_SHORT_VECTOR`): Is `1`. Since Bit 2 is `0`, this means Y is **the same as the previous point**, and no byte is stored for it.
     
 
-Therefore, a `0x33` flag signifies an on-curve point whose X and Y coordinates are stored as 1-byte negative differences relative to the previous point, and this flag pattern is to be repeated for a specified count of subsequent points.
+Therefore, a `0x33` flag signifies one on-curve point that sits to the right of the previous point at the same height. Its X offset takes a single byte and its Y offset takes none.
 
 ## Glyph Summary
 

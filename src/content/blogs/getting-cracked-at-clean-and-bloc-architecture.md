@@ -190,9 +190,9 @@ class ThemeButton extends StatelessWidget {
 
 Now we can use two extensions on our Build context, one is `context.read` and the second is `context.watch`. The extensions are more or less intuitively named.
 
-*   [context.read](http://context.read)() is used for one-time access, perfect for event triggers like button presses.
+*   `context.read()` is used for one-time access, perfect for event triggers like button presses.
     
-*   [context.watch](http://context.watch)() would be used when we need to continuously observe state changes.
+*   `context.watch()` would be used when we need to continuously observe state changes.
     
 
 Now on `onTap` method we can do something like this with the read method:
@@ -207,7 +207,7 @@ This line does several things:
 
 1.  Check the current theme state.
     
-2.  Uses [`context.read`](http://context.read) to get the ThemeCubit instance.
+2.  Uses `context.read` to get the ThemeCubit instance.
     
 3.  Calls `updateTheme()` with the opposite theme mode.
     
@@ -372,7 +372,7 @@ Before implementing the implementation to firebase service, let’s understand s
 
 `dartz` is a flutter package, that brings functional programming concepts to Dart. We can use things like `Either`, `Option` or `Maybe`. In most cases, we will only use Either.
 
-Either can have two values. The Success and a Failure value. Success is denoted by Right, and Failure is denoted by Left. This means, that if the API we are calling, omits an error, we can return a Left, with the error object, and if everything goes right, and we get back the expected responses, we will return a Right with the returned entity being sent with it. Further, we can check if it is right or left to examine what to show in the lower layers.
+Either can have two values. The Success and a Failure value. Success is denoted by Right, and Failure is denoted by Left. This means, that if the API we are calling returns an error, we can return a Left, with the error object, and if everything goes right, and we get back the expected responses, we will return a Right with the returned entity being sent with it. Further, we can check if it is right or left to examine what to show in the lower layers.
 
 ![Diagram of Either with Left for failure and Right for success.](https://cdn.hashnode.com/res/hashnode/image/upload/v1735990613138/c5d0ddc7-382a-4b31-8e4b-3a5073517c01.png align="center")
 
@@ -539,7 +539,7 @@ class NetworkFailure extends AuthFailure {}
 class ServerFailure extends AuthFailure {}
 ```
 
-And based on the error codes omitted by Firebase we can even return these classes in Left, instead of the string we are returning right now.
+And based on the error codes returned by Firebase we can even return these classes in Left, instead of the string we are returning right now.
 
 ```dart
 switch (e.code) {

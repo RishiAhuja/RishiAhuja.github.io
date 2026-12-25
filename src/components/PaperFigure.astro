@@ -1,0 +1,238 @@
+---
+import type { PaperFigureData } from '../content/config';
+
+// Charts are real tables with a drawn column, so every value can be read as text.
+interface Props { figure: PaperFigureData; label: string; priority?: boolean }
+const { figure, label, priority = false } = Astro.props;
+
+const format = (value: number, decimals: number, signed: boolean) => {
+  const text = Math.abs(value).toFixed(decimals);
+  if (Number(text) === 0) return text;
+  return value < 0 ? `−${text}` : signed ? `+${text}` : text;
+};
+const ticks = 'ticks' in figure ? figure.ticks : [0, 1];
+const [min, max] = [Math.min(...ticks), Math.max(...ticks)];
+const at = (value: number) => ((value - min) / (max - min)) * 100;
+const tickText = (value: number) => (value < 0 ? `−${Math.abs(value)}` : String(value));
+const isNumeric = (text: string) => /^[\d.,%+−–≥≤<>\s]+( to [\d.,%+−]+)?$/.test(text);
+const numericColumns = figure.kind === 'table'
+  ? figure.columns.map((_, column) => column > 0 && figure.rows.every((row) => isNumeric(row[column])))
+  : [];
+---
+
+<figure class:list={['paper-figure', `is-${figure.kind}`]}>
+  {figure.kind === 'table' && <figcaption><b>{label}.</b> {figure.caption}</figcaption>}
+
+  {figure.kind === 'image' && (
+    <picture>
+      {figure.narrow && <source media="(max-width: 650px)" srcset={figure.narrow.src} width={figure.narrow.width} height={figure.narrow.height} />}
+      <img src={figure.src} width={figure.width} height={figure.height} alt={figure.alt} loading={priority ? 'eager' : 'lazy'} decoding="async" />
+    </picture>
+  )}
+
+  {(figure.kind === 'dots' || figure.kind === 'bars') && (
+    <table class="plot-table">
+      <thead>
+        <tr>
+          <th scope="col">{figure.row_label}</th>
+          <td class="plot-column"></td>
+          {figure.kind === 'dots'
+            ? figure.series.map((name, index) => (
+              <th scope="col" class="value"><span class:list={['key', { comparison: figure.series.length === 2 && index === 0 }]} aria-hidden="true" />{name}</th>
+            ))
+            : <th scope="col" class="value">{figure.value_label}</th>}
+        </tr>
+      </thead>
+      <tbody>
+        {figure.kind === 'dots' && figure.rows.map((row) => {
+          const known = row.values.filter((value): value is number => value !== null).map(at);
+          return (
+            <tr>
+              <th scope="row">{row.label}</th>
+              <td class="plot-column" aria-hidden="true">
+                <div class="plot">
+                  {ticks.map((tick) => <i class:list={['grid', { zero: tick === 0 && min < 0 }]} style={`left:${at(tick)}%`} />)}
+                  {known.length > 1 && <i class="span" style={`left:${Math.min(...known)}%;width:${Math.max(...known) - Math.min(...known)}%`} />}
+                  {row.values.map((value, index) => value !== null && (
+                    <i class:list={['dot', { comparison: figure.series.length === 2 && index === 0 }]} style={`left:${at(value)}%`} />
+                  ))}
+                </div>
+              </td>
+              {row.values.map((value) => <td class="value">{value === null ? '–' : format(value, figure.decimals, figure.signed)}</td>)}
+            </tr>
+          );
+        })}
+        {figure.kind === 'bars' && figure.rows.map((row) => (
+          <tr>
+            <th scope="row">{row.label}</th>
+            <td class="plot-column" aria-hidden="true">
+              <div class="plot">
+                {ticks.map((tick) => <i class:list={['grid', { zero: tick === 0 }]} style={`left:${at(tick)}%`} />)}
+                {row.value !== 0 && <i class:list={['bar', { comparison: row.comparison, negative: row.value < 0 }]} style={`left:${at(Math.min(0, row.value))}%;width:${Math.abs(at(row.value) - at(0))}%`} />}
+              </div>
+            </td>
+            <td class="value">{format(row.value, figure.decimals, figure.signed)}</td>
+          </tr>
+        ))}
+      </tbody>
+      <tfoot aria-hidden="true">
+        <tr>
+          <td></td>
+          <td class="plot-column"><div class="plot tick-row">{ticks.map((tick) => <span style={`left:${at(tick)}%`}>{tickText(tick)}</span>)}</div></td>
+          <td colspan={figure.kind === 'dots' ? figure.series.length : 1}></td>
+        </tr>
+      </tfoot>
+    </table>
+  )}
+
+  {figure.kind === 'table' && (
+    <div class="table-scroll" tabindex="0" role="region" aria-label={`${label}, scrollable`}>
+      <table class="data-table">
+        <thead><tr>{figure.columns.map((column, index) => <th scope="col" class:list={{ value: numericColumns[index] }}>{column}</th>)}</tr></thead>
+        <tbody>
+          {figure.rows.map((row) => (
+            <tr>{row.map((cell, index) => index === 0 ? <th scope="row">{cell}</th> : <td class:list={{ value: numericColumns[index] }}>{cell}</td>)}</tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )}
+
+  {figure.kind === 'branches' && (
+    <div class="branches">
+      <div class="panel branch-opening">
+        <p class="panel-label">{figure.opening_label}</p>
+        <dl>{figure.opening.map((turn) => <div><dt>{turn.speaker}</dt><dd>{turn.text}</dd></div>)}</dl>
+      </div>
+      <ol class="branch-list">
+        {figure.branches.map((branch) => (
+          <li>
+            <div class="panel">
+              <p class="panel-label">{branch.label}</p>
+              <p class="branch-reply">“{branch.reply}”</p>
+              <p class:list={['branch-verdict', { wrong: branch.wrong }]}>
+                <span class="meter" aria-hidden="true"><i style={`width:${branch.probability * 100}%`} /></span>
+                <span><b>{branch.probability.toFixed(2)}</b> {branch.verdict}</span>
+              </p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  )}
+
+  {figure.kind === 'shift' && (
+    <div class="shift">
+      {[figure.from, figure.to].map((side, index) => (
+        <div class:list={['panel', { tinted: index === 1 }]}>
+          <p class="panel-label">{side.label}</p>
+          {side.lines.map((line) => <p class="shift-line">{line}</p>)}
+        </div>
+      ))}
+    </div>
+  )}
+
+  {figure.kind === 'steps' && (
+    <ol class="steps">
+      {figure.steps.map((step) => <li class="panel"><p class="panel-label">{step.title}</p><p>{step.text}</p></li>)}
+    </ol>
+  )}
+
+  {figure.kind !== 'table' && <figcaption><b>{label}.</b> {figure.caption}</figcaption>}
+</figure>
+
+<style>
+  .paper-figure { --comparison: #8f8f8f; margin: 1.5rem 0 0; }
+  .paper-figure p { margin: 0; }
+  figcaption { max-width: 46em; margin-top: .9rem; color: var(--text-muted); font-size: .875rem; line-height: 1.55; }
+  figcaption b { color: var(--text); font-weight: 600; }
+  .is-table figcaption { margin: 0 0 .75rem; }
+
+  table { width: 100%; border-collapse: collapse; border-block: 1.5px solid var(--text); font-size: .9375rem; line-height: 1.35; }
+  thead { border-bottom: 1px solid var(--text); }
+  th, td { padding: .5rem .6rem; text-align: left; vertical-align: middle; font-weight: 300; }
+  th:first-child, td:first-child { padding-left: 0; }
+  th:last-child, td:last-child { padding-right: 0; }
+  thead th { font-weight: 600; font-size: .8125rem; vertical-align: bottom; }
+  .value { text-align: right; font-variant-numeric: tabular-nums; }
+  .table-scroll { overflow-x: auto; }
+  .data-table th { min-width: 7rem; }
+  .data-table tbody th { white-space: nowrap; }
+  .data-table th.value { min-width: 5.5rem; }
+
+  /* Charts: gridlines run unbroken through the rows. */
+  .plot-table tbody th { width: 30%; }
+  .plot-table .value { width: 5.75rem; }
+  .plot-table .plot-column { position: relative; height: 2.2rem; padding: 0; }
+  .plot { position: absolute; inset: 0 .5rem; }
+  .plot > i { position: absolute; }
+  .grid { inset-block: 0; width: 1px; background: var(--rule); }
+  .grid.zero { background: #8a8a8a; }
+  .span { top: 50%; height: 2px; margin-top: -1px; background: #cfcfcf; }
+  .dot, .key { border-radius: 50%; background: var(--page-accent); }
+  .dot { top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border: 2px solid var(--bg); }
+  .key { display: inline-block; width: 9px; height: 9px; margin-right: .4em; }
+  .key.comparison { background: var(--comparison); }
+  .dot.comparison { background: var(--comparison); }
+  .bar { top: 50%; height: 14px; min-width: 2px; margin-top: -7px; border-radius: 0 4px 4px 0; background: var(--page-accent); }
+  .bar.negative { border-radius: 4px 0 0 4px; }
+  .bar.comparison { background: var(--comparison); }
+  tfoot td { padding-block: 0; border-top: 1px solid var(--rule); }
+  .plot-table tfoot .plot-column { height: 1.7rem; }
+  .tick-row span { position: absolute; top: .35rem; transform: translateX(-50%); color: var(--text-muted); font-size: .75rem; font-variant-numeric: tabular-nums; }
+
+  /* Diagrams share one quiet panel. */
+  .panel { padding: 1rem 1.1rem; border: 1px solid #d4d4d4; border-radius: 8px; background: var(--bg); }
+  .panel-label { color: #1f1f1f; font-weight: 600; }
+  .panel.tinted { border-color: var(--page-accent); background: color-mix(in srgb, var(--cover-fill) 35%, white); }
+
+  .branch-opening dl { margin: .6rem 0 0; }
+  .branch-opening dl > div { display: grid; grid-template-columns: 5.5rem 1fr; gap: .75rem; padding: .3rem 0; }
+  dt { color: var(--text-muted); }
+  dd { margin: 0; }
+  .branch-list { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; margin: 0; padding: 2.5rem 0 0; list-style: none; }
+  .branch-list::before { content: ''; position: absolute; top: 0; left: 50%; width: 1px; height: 1.25rem; background: #9a9a9a; }
+  .branch-list li { position: relative; display: grid; }
+  .branch-list li::before { content: ''; position: absolute; top: -1.25rem; left: 50%; width: 1px; height: 1.25rem; background: #9a9a9a; }
+  .branch-list li:not(:last-child)::after { content: ''; position: absolute; top: -1.25rem; left: 50%; width: calc(100% + .75rem); height: 1px; background: #9a9a9a; }
+  .branch-list .panel { display: flex; flex-direction: column; gap: .5rem; }
+  .branch-reply { font-size: .9375rem; line-height: 1.5; }
+  .paper-figure .branch-verdict { margin-top: auto; padding-top: .5rem; font-size: .875rem; }
+  .branch-verdict b { color: #1f1f1f; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .meter { display: block; height: 6px; margin-bottom: .45rem; border-radius: 3px; background: #e4e4e4; overflow: hidden; }
+  .meter i { display: block; height: 100%; min-width: 3px; background: var(--comparison); }
+  .wrong .meter i { background: var(--page-accent); }
+
+  .shift { display: grid; grid-template-columns: 1fr 1fr; gap: 4.5rem; position: relative; }
+  .shift::after { content: '→'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: var(--page-accent); font-size: 1.75rem; line-height: 1; }
+  .paper-figure .shift-line { margin-top: .5rem; font-size: 1.125rem; }
+
+  .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.75rem; margin: 0; padding: 0; list-style: none; }
+  .steps li { position: relative; font-size: .9375rem; line-height: 1.5; }
+  .steps li:not(:last-child)::after { content: '→'; position: absolute; top: 50%; left: 100%; width: 1.75rem; transform: translateY(-50%); color: var(--text-muted); text-align: center; }
+  .paper-figure .steps .panel-label { margin-bottom: .35rem; font-size: 1rem; }
+
+  @media (max-width: 900px) {
+    .branch-list, .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .branch-list { padding-top: 1rem; }
+    .branch-list::before, .branch-list li::before, .branch-list li:not(:last-child)::after, .steps li:not(:last-child)::after { content: none; }
+    .steps { gap: .75rem; }
+  }
+  @media (max-width: 650px) {
+    table { font-size: .875rem; }
+    th, td { padding-inline: .3rem; }
+    .plot-table .value { width: 3.75rem; }
+    .plot-table thead th { font-size: .75rem; }
+    .key { display: block; margin: 0 0 .3rem auto; }
+    .shift, .steps { grid-template-columns: 1fr; }
+    .shift { gap: 2.75rem; }
+    .shift::after { content: '↓'; }
+    .panel { padding: .85rem .9rem; }
+    .branch-opening dl > div { grid-template-columns: 1fr; gap: 0; }
+  }
+  @media (max-width: 430px) { .branch-list { grid-template-columns: 1fr; } }
+  @media (forced-colors: active) {
+    .dot, .key, .bar, .meter i { background: CanvasText; forced-color-adjust: none; }
+    .dot.comparison, .key.comparison, .bar.comparison { background: GrayText; }
+  }
+</style>

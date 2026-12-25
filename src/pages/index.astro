@@ -8,11 +8,13 @@ import OutlineIcon from '../components/OutlineIcon.astro';
 import { LINKS, PORTRAIT, PORTRAIT_SIZES, personId, portraitSrcset } from '../lib/constants';
 import { FEATURED_SLUGS, paperCardAward, pubPath } from '../lib/research';
 import { getWritings, writingPath } from '../lib/blogs';
+import { blurbPath, publishedBlurbs } from '../lib/blurbs';
 import { paperArtwork, writingArtwork } from '../lib/artwork';
 import CoverArt from '../components/CoverArt.astro';
 import PublicationNewBadge from '../components/PublicationNewBadge.astro';
 import ExperienceList from '../components/ExperienceList.astro';
 import { updates } from '../data/updates';
+import { sideProjects } from '../data/work';
 import { BIRTH_DATE, ageOn } from '../lib/age';
 
 const age = ageOn(BIRTH_DATE, new Date());
@@ -26,8 +28,7 @@ const featured = FEATURED_SLUGS.map((slug) => papers.find((entry) => entry.slug 
 );
 
 const latestWritings = (await getWritings()).slice(0, 3);
-
-
+const latestBlurbs = publishedBlurbs().slice(0, 2);
 
 const monthDate = (label: string) => {
   const [month, year] = label.split(' ');
@@ -63,7 +64,7 @@ const schema = {
     LINKS.TWITTER,
     LINKS.MHI,
   ],
-  knowsAbout: ['AI evaluation', 'Time Series Forecasting', 'Retrieval-Augmented Systems', 'Fraud Detection'],
+  knowsAbout: ['AI evaluation', 'Vision-Language Models', 'Time Series Forecasting', 'Retrieval-Augmented Systems', 'Fraud Detection'],
 };
 ---
 
@@ -81,20 +82,15 @@ const schema = {
         <div>
           <h1>Hello 👋</h1>
           <p>
-            I am <a class="intro-link" href="#about">Rishi Ahuja</a>, a <span data-age-from={BIRTH_DATE}>{age}</span>-year-old undergraduate researcher pursuing a B.Tech. with
-            Research in Information Technology at <a class="intro-link" href="https://www.nitj.ac.in/" target="_blank" rel="noopener noreferrer">NIT Jalandhar</a>, and an incoming
-            intern at <a class="intro-link" href="/blurb/cisco-interview">Cisco</a>.
-            {/*
-            I also work at <span class="highlight">Northwestern University</span>.
-            I also work with the{' '}
-            <a class="highlight" href={LINKS.MHI}>Machine and Hybrid Intelligence Lab</a>
-            {' '}at Northwestern University.
-            */}
+            I am <a class="intro-link" href="#about">Rishi Ahuja</a>, an undergraduate researcher at
+            <a class="intro-link" href="https://www.nitj.ac.in/" target="_blank" rel="noopener noreferrer">NIT Jalandhar</a>
+            and an incoming intern at <a class="intro-link" href="/blurb/cisco-interview">Cisco</a>. I also work with the
+            <a class="intro-link" href={LINKS.MHI} target="_blank" rel="noopener noreferrer">Machine and Hybrid
+            Intelligence Lab</a> at Northwestern University.
           </p>
           <p class="hero-note">
-            My research focuses on building and evaluating reliable AI systems, with
-            current work in language-model evaluation, temporal retrieval, and
-            conversational fraud detection.
+            My research asks when an AI system deserves our trust, and why it can overlook
+            evidence it already holds.
           </p>
         </div>
         <div class="hero-actions">
@@ -217,12 +213,42 @@ const schema = {
           </article>
         ))}
       </div>
+      <div class="latest-blurbs">
+        <h3 id="latest-blurbs-title">Latest blurbs</h3>
+        <ul aria-labelledby="latest-blurbs-title">
+          {latestBlurbs.map((blurb) => (
+            <li><a href={blurbPath(blurb.slug)}><b>{blurb.title}</b><span>{blurb.subtitle || blurb.description}</span></a></li>
+          ))}
+        </ul>
+      </div>
       <p class="writing-more">
         <a class="button" href="/writings">
           All writing
           <OutlineIcon name="arrow-up-right" />
         </a>
       </p>
+    </section>
+
+    <section class="section wrap" id="side-projects" aria-labelledby="side-projects-title">
+      <h2 class="section-title" id="side-projects-title">Side projects</h2>
+      <ul class="side-projects">
+        {sideProjects.map((project) => {
+          const newTab = (url: string) => url.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+          return (
+          <li>
+            <h3><a href={project.url} {...newTab(project.url)}><img src={project.logo} width="28" height="28" alt="" loading="lazy" decoding="async" /><span>{project.name}</span></a></h3>
+            <div>
+              <p>{project.description}</p>
+              {project.links.length > 0 && (
+                <p class="side-project-links">
+                  {project.links.map((link) => <a href={link.url} {...newTab(link.url)}>{link.label}</a>)}
+                </p>
+              )}
+            </div>
+          </li>
+          );
+        })}
+      </ul>
     </section>
 
     <section class="section wrap" id="academics" aria-labelledby="academics-title">
@@ -238,57 +264,31 @@ const schema = {
     <section class="section section-soft" id="about">
       <div class="wrap">
         <h2 class="section-title">About</h2>
-        <div class="info-list">
-          <article class="info-row">
-            <p class="info-label">01 / Background</p>
-            <div>
-              <p>
-                I am a <span data-age-from={BIRTH_DATE}>{age}</span>-year-old undergraduate researcher pursuing a B.Tech. with Research
-                in Information Technology at NIT Jalandhar. I study how AI systems
-                can be evaluated reliably against the claims made about them.
-                {/*
-                I also work at <span class="highlight">Northwestern University</span>.
-                I also work with the{' '}
-                <a class="highlight" href={LINKS.MHI}>Machine and Hybrid Intelligence Lab</a>
-                {' '}at Northwestern University.
-                */}
-              </p>
-            </div>
-          </article>
-          <article class="info-row">
-            <p class="info-label">02 / Research</p>
-            <div>
-              <p>
-                My current work spans four projects:
-                <a class="inline-tag lavender" href={pubPath('ahuja2027doubtbench')}>DoubtBench</a> in language-model
-                evaluation,
-                <a class="inline-tag blue" href={pubPath('ahuja2026icfd31k')}>ICFD-31k</a> in conversational fraud
-                detection,
-                <a class="inline-tag rose" href={pubPath('ahuja2026scopebenchpr')}>ScopeBench-PR</a> in scope fairness
-                for LLM-assisted peer review, and
-                <a class="inline-tag" href={pubPath('ahuja2026retrieval')}>selective retrieval</a> for time-series
-                forecasting. Across them, I care about reliable evaluation under
-                realistic conditions.
-              </p>
-            </div>
-          </article>
-          <article class="info-row">
-            <p class="info-label">03 / Beyond Research</p>
-            <div>
-              <p>
-                I write about machine learning, systems, and building software from
-                first principles. The full archive is in
-                <a href="/writings">Writing</a>.
-              </p>
-              <div class="gym-note">
-                <div class="gym-art"><DecorativeArt kind="dumbbell" /></div>
-                <p>
-                  Outside work, I train hard in the gym and have lost a significant
-                  amount of weight over the past year.
-                </p>
-              </div>
-            </div>
-          </article>
+        <div class="about-copy">
+          <p>
+            I am <span data-age-from={BIRTH_DATE}>{age}</span> and pursuing a B.Tech. with Research in Information
+            Technology at NIT Jalandhar. I also work with the
+            <a href={LINKS.MHI} target="_blank" rel="noopener noreferrer">Machine and Hybrid Intelligence Lab</a> at
+            Northwestern University, and I collaborate with the
+            <a href="https://visdomlab.github.io/" target="_blank" rel="noopener noreferrer">Visual Data Computing Group</a>
+            at IISER Bhopal.
+          </p>
+          <p>
+            My research is about trust in AI systems. Many of my studies hold a problem fixed and change one thing
+            about it, such as who said a sentence, how a person replied, or which language a paper studies. When the
+            answer moves, it shows what the model was really relying on. I have used this idea on
+            <a href={pubPath('ahuja2027continuationanchoring')}>charts</a>,
+            <a href={pubPath('ahuja2027scambranch')}>phone scams</a>, and
+            <a href={pubPath('ahuja2026scopebenchpr')}>peer review</a>.
+          </p>
+          <div class="about-art"><DecorativeArt kind="dumbbell" /></div>
+          <p>
+            I also <a href="/writings">write</a> about how things work from first principles, and I build small
+            tools for fun. Away from the desk, I train hard in the gym.
+          </p>
+          <p>
+            If your work touches any of this, I would be glad to <a href={LINKS.EMAIL}>hear from you</a>.
+          </p>
         </div>
       </div>
     </section>
@@ -296,10 +296,3 @@ const schema = {
 
   <SiteFooter />
 </BaseLayout>
-
-<style>
-  .gym-note { display: flow-root; margin-top: 12px; }
-  .gym-art { float: right; width: 96px; margin: 0 0 6px 20px; }
-  .gym-note p { margin: 0; }
-  @media (max-width: 650px) { .gym-art { width: 80px; margin-left: 14px; } }
-</style>

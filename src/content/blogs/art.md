@@ -42,15 +42,15 @@ Let us first understand the difference between C++ and Java when it comes to com
 
 Google adopted the Java flow as they found it more relevant. Here is the process of how Android applications are compiled and executed.
 
-Here is an email, Tim Lindholm sent to Andy Robin:
+Here is an email Tim Lindholm sent to Andy Rubin.
 
 ![Screenshot of Tim Lindholm’s email to Andy Rubin discussing alternatives to Java for Android.](https://cdn.hashnode.com/res/hashnode/image/upload/v1725372434640/485b67b9-743a-4d40-9d5e-35624d406c4d.webp align="center")
 
 After the source code is written,
 
-*   The D8 (legacy DX) tool is used to convert these `.class` files into Dalvik Executable (DEX) files, which are optimized for the Android runtime environment.
+*   `javac` (or `kotlinc` for Kotlin) compiles it to `.class` files, the same bytecode as in the normal Java flow.
     
-*   Here D8 is essentially equivalent to `javac`.
+*   The D8 (legacy DX) tool then converts these `.class` files into Dalvik Executable (DEX) files, which are optimized for the Android runtime environment. This step doesn't exist in the normal Java flow.
     
 *   DEX files have a more compact format that is suitable for mobile devices, allowing for efficient execution and reduced memory usage.
     
@@ -60,13 +60,15 @@ After the source code is written,
     
 *   The APK is the file format used for distributing and installing applications on Android devices.
     
-*   When a user installs an APK, the DEX files are extracted from the APK and stored in the device’s internal storage.
+*   When a user installs an APK, it is stored on the device, and Android can compile some of the DEX code right away.
     
 *   When the application is launched, the Android Runtime (ART) takes over control.
     
-*   ART (analogous to JVM) converts the DEX files into native machine code using Ahead-of-Time (AOT) compilation analogous to JIT in Java flow however AOT ensures to load of the entire program ahead of time, resulting in faster startup times since there is no compilation delay when the application is launched.
+*   ART plays the role that the JVM plays in the Java flow. In Android 5 and 6 it compiled the whole app to native machine code when the app was installed, which is called Ahead-of-Time (AOT) compilation. Apps started faster, but installs and updates became slow and took more storage.
     
-*   Once the DEX files are converted to machine code, the application can be executed directly by the device’s CPU, providing improved performance and responsiveness.
+*   Since Android 7, ART mixes three approaches. It interprets code that rarely runs, compiles busy code while the app is running with a [JIT compiler](https://source.android.com/docs/core/runtime/jit-compiler), and saves a profile of which methods were busy. Later, while the phone is idle and charging, it compiles those methods ahead of time.
+    
+*   Code that has been compiled to machine code is executed directly by the device’s CPU, providing improved performance and responsiveness.
     
 
 ![Diagram of Android’s ahead-of-time compilation from DEX bytecode to native machine code.](https://cdn.hashnode.com/res/hashnode/image/upload/v1725380982625/a3dc1278-da02-4141-96c8-5c10dbdf3a97.png align="center")
@@ -78,8 +80,7 @@ Here is a table examining how DEX files are optimized for Android compared to by
 | Single `.dex` file can contain multiple classes, reducing overhead. | Separate `.class` files for each class, increasing file count. |
 | Supports string deduplication, storing identical strings only once, minimizing size. | No inherent deduplication; each class can have duplicate strings. |
 | Compiled using D8, which includes optimizations for Android. | Compiled using `javac`, without mobile-specific optimizations. |
-| Faster startup and execution due to AOT compilation and optimized bytecode. | May experience slower startup due to JIT compilation overhead. |
-| Errors can be caught during installation due to AOT compilation. | Errors are often detected at runtime, which can lead to issues in production. |
+| Faster startup for methods that ART has already compiled ahead of time. | May experience slower startup due to JIT compilation overhead. |
 
 The 64K (65,536) method size limit in DEX files is a restriction imposed by the Dalvik bytecode format used in older versions of Android. It refers to the maximum number of methods that can be referenced within a single DEX file.
 
@@ -89,7 +90,7 @@ The limit was manageable in early Android versions but became problematic as app
 
 To work around the 64K limit, Android introduced MultiDex support. This allows apps to be split into multiple DEX files. MultiDex is supported natively in Android 5.0 (API level 21) and higher. Using MultiDex has some limitations, like potential performance overhead and startup delays, especially on older Android versions.
 
-To mitigate these issues, Developers use code shrinking tools (like ProGuard) which can perform various optimizations on the bytecode, such as inlining, removal of dead code branches, and simplification of instructions. These optimizations can help reduce the number of methods required to implement certain functionalities.
+To mitigate these issues, Developers use code shrinking tools (like R8, or ProGuard in older projects) which can perform various optimizations on the bytecode, such as inlining, removal of dead code branches, and simplification of instructions. These optimizations can help reduce the number of methods required to implement certain functionalities.
 
 Let's implement `multiDex` in a flutter project to integrate Firebase:
 
@@ -104,7 +105,7 @@ android {
 }
 ```
 
-Add the following to `android/app/build.grade` file:
+Add the following to `android/app/build.gradle` file:
 
 ```powershell
 android {
@@ -119,6 +120,8 @@ dependencies {
     // Add this line
 }
 ```
+
+The library in the last block is only needed if your `minSdkVersion` is 20 or lower. From 21 onwards, Android loads multiple DEX files on its own and [multidex is enabled by default](https://developer.android.com/build/multidex).
 
 And that's it.
 

@@ -12,6 +12,15 @@ const VARIANTS = [
   { suffix: 'hero', width: 1086, webpQuality: 82, avifQuality: 52 },
 ];
 
+// Lecture cards are drawn far smaller than the 1280px originals, so each one also
+// gets two lighter copies and the browser picks the smallest that looks sharp.
+// The 960px copy is mostly seen at double pixel density, which hides stronger compression.
+const TEACHING_SIZES = [
+  { suffix: '', width: 1280, height: 720, avifQuality: 52 },
+  { suffix: '-960', width: 960, height: 540, avifQuality: 44 },
+  { suffix: '-480', width: 480, height: 270, avifQuality: 52 },
+];
+
 const isPng = (name) => name.toLowerCase().endsWith('.png');
 
 const listPngs = async (dir) => {
@@ -39,12 +48,14 @@ const encode = async (src) => {
   if (path.relative(SRC_DIR, src).startsWith(`teaching${path.sep}`)) {
     const teachingDir = path.join(root, 'public/images/teaching');
     await mkdir(teachingDir, { recursive: true });
-    const pipeline = () => sharp(src).rotate().resize(1280, 720, { fit: 'cover' });
-    for (const format of ['webp', 'avif']) {
-      const out = path.join(teachingDir, `${stem}.${format}`);
-      if (await isStale(src, out)) {
-        await pipeline()[format]({ quality: format === 'webp' ? 80 : 52, effort: 4 }).toFile(out);
-        console.log(`  wrote ${path.relative(root, out)}`);
+    for (const { suffix, width, height, avifQuality } of TEACHING_SIZES) {
+      const pipeline = () => sharp(src).rotate().resize(width, height, { fit: 'cover' });
+      for (const format of ['webp', 'avif']) {
+        const out = path.join(teachingDir, `${stem}${suffix}.${format}`);
+        if (await isStale(src, out)) {
+          await pipeline()[format]({ quality: format === 'webp' ? 80 : avifQuality, effort: 4 }).toFile(out);
+          console.log(`  wrote ${path.relative(root, out)}`);
+        }
       }
     }
     return;

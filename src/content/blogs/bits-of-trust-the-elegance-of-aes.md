@@ -91,7 +91,7 @@ $$\text{State} = \begin{bmatrix} a_{0,0} & a_{0,1} & a_{0,2} & a_{0,3} \\ a_{1,0
 
 The 128-bit input block is copied into the state array. If the input block is represented as `in0`, `in1`, `in2`, ..., `in15`, then the state array is populated as follows:
 
-$$\text{State} = \begin{bmatrix} \text{in}{0} & \text{in}{4} & \text{in}{8} & \text{in}{12} \\ \text{in}{1} & \text{in}{5} & \text{in}{9} & \text{in}{13} \\ \text{in}{2} & \text{in}{6} & \text{in}{10} & \text{in}{14} \\ \text{in}{3} & \text{in}{7} & \text{in}{11} & \text{in}{15} \end{bmatrix}$$
+$$\text{State} = \begin{bmatrix} \text{in}_{0} & \text{in}_{4} & \text{in}_{8} & \text{in}_{12} \\ \text{in}_{1} & \text{in}_{5} & \text{in}_{9} & \text{in}_{13} \\ \text{in}_{2} & \text{in}_{6} & \text{in}_{10} & \text{in}_{14} \\ \text{in}_{3} & \text{in}_{7} & \text{in}_{11} & \text{in}_{15} \end{bmatrix}$$
 
 Then the four transformations (SubBytes, ShiftRows, MixColumns, and AddRoundKey) operate on this state array, modifying its contents in each round. (Which will be discussed in the paper later)
 
@@ -142,7 +142,7 @@ If a user provides a password (which is likely to be of variable length), we mus
     
     *   **Example:**
         
-        *   User password: `rishi@2220` (9 characters)
+        *   User password: `rishi@2220` (10 characters)
             
         *   Required length: 16 characters (128 bits)
             
@@ -157,14 +157,16 @@ If a user provides a password (which is likely to be of variable length), we mus
     
 *   Required Length: 16 Characters (128 bits)
     
-*   We take the first 16 characters: `ThisIsAVeryLong`
+*   We take the first 16 characters: `ThisIsAVeryLongP`
     
 *   XOR them with the last 7 (padded to 16)
     
 
-$$\begin{array}{c} \texttt{ThisIsAVeryLong} \\ \texttt{Password000000} \\ \hline \textbf{XOR} \\ \hline \texttt{Result} \end{array}$$
+$$\begin{array}{c} \texttt{ThisIsAVeryLongP} \\ \texttt{assword000000000} \\ \hline \textbf{XOR} \\ \hline \texttt{Result} \end{array}$$
 
 ![Diagram of plaintext combined with a key using XOR in a simple encryption scheme.](https://cdn.hashnode.com/res/hashnode/image/upload/v1743464093609/13311a6f-9a01-4d5c-b9e8-8ea47a3748c8.png align="center")
+
+This is only meant to show how a password can be made to fit the key size, so please don't protect anything real this way. Repeating or folding a password adds no strength, and an attacker can still guess common passwords very quickly. Real software runs the password through a slow, salted key derivation function such as Argon2, scrypt or PBKDF2, and uses the output as the AES key.
 
 ## **Key Expansion in AES**
 
@@ -211,12 +213,12 @@ $$[a,b,c,d] → [b,c,d,a]$$
 
 1.  **Substitute**: Replace each byte with its corresponding value from the S-box (the same S-box used in the `SubBytes` transformation).
     
-    $$[b,c,d] → [S(b),S(c),S(d)]$$
+    $$[b,c,d,a] → [S(b),S(c),S(d),S(a)]$$
     
 
 **XOR with round constant**: XOR the first byte with a predefined round constant.
 
-$$[S(b),S(c),S(d)] → [S(b) \oplus {rcon}[round],S(c),S(d)]$$
+$$[S(b),S(c),S(d),S(a)] → [S(b) \oplus {rcon}[round],S(c),S(d),S(a)]$$
 
 1.  **The S-box and Round Constants**
     
@@ -355,12 +357,6 @@ In `GF(2)`, the field with just two elements (0 and 1), a polynomial is irreduci
 
 The polynomial `x^8 + x^4 + x^3 + x + 1` is irreducible over `GF(2)`, which makes it suitable for constructing `GF(2^8)`.
 
-An irreducible polynomial cannot be factored into smaller non-constant polynomials over the same field. It's conceptually similar to prime numbers in integer arithmetic.
-
-In `GF(2)`, the field with just two elements (0 and 1), a polynomial is irreducible if it cannot be written as a product of two or more non-constant polynomials with coefficients in `GF(2)`.
-
-The polynomial `x^8 + x^4 + x^3 + x + 1` is irreducible over `GF(2)`, which makes it suitable for constructing `GF(2^8)`.
-
 This is analogous to how we might compute 17 mod 5:
 
 1.  Divide 17 by 5: 17 = 3×5 + 2
@@ -388,7 +384,7 @@ $$x(x^7 + x^5 + x^3 + x^2) = x^8 + x^6 + x^4 + x^3$$
 *   Since we have an x^8 term, we need to reduce:
     
 
-$$x^8 |p(x)| = x^4 + x^3 + x + 1$$
+$$x^8 \equiv x^4 + x^3 + x + 1 \pmod{p(x)}$$
 
 *   So our result becomes:
     
@@ -397,7 +393,7 @@ $$(x^6 + x^4 + x^3) + (x^4 + x^3 + x + 1) = x^6 + x + 1$$
 
 In binary: `01000011 = 0x43`
 
-In `MixColums` we multiply with a specific matrix. The matrix multiplication is represented as:
+In `MixColumns` we multiply with a specific matrix. The matrix multiplication is represented as:
 
 $$\begin{bmatrix} b'_0 \\ b'_1 \\ b'_2 \\ b'_3 \end{bmatrix} = \begin{bmatrix} 02 & 03 & 01 & 01 \\ 01 & 02 & 03 & 01 \\ 01 & 01 & 02 & 03 \\ 03 & 01 & 01 & 02 \end{bmatrix} \begin{bmatrix} b_0 \\ b_1 \\ b_2 \\ b_3 \end{bmatrix}$$
 
@@ -407,9 +403,11 @@ The MixColumns transformation is designed to be a Maximum Distance Separable (MD
 
 In simpler terms, an MDS code maximizes the number of changed output bytes for a given number of changed input bytes. This means that even a small change in the input will result in a large change in the output, which is exactly what we want for strong diffusion.
 
-For decryption, we need to be able to reverse the MixColumns transformation. This means the matrix must be invertible. The chosen matrix has an inverse that can be efficiently implemented using Galois Field arithmetic. This is crucial for ensuring that decryption is possible and efficient. The inverse matrix is:
+For decryption, we need to be able to reverse the MixColumns transformation. This means the matrix must be invertible. The chosen matrix has an inverse that can be efficiently implemented using Galois Field arithmetic. This is crucial for ensuring that decryption is possible and efficient. Decryption multiplies each column by this inverse matrix.
 
-Expanding this matrix multiplication, we get:
+$$\begin{bmatrix} 0E & 0B & 0D & 09 \\ 09 & 0E & 0B & 0D \\ 0D & 09 & 0E & 0B \\ 0B & 0D & 09 & 0E \end{bmatrix}$$
+
+Going back to encryption, here is the forward matrix multiplication written out.
 
 $$\begin{align*} b'_0 & = (2 \times b_0) \oplus (3 \times b_1) \oplus (1 \times b_2) \oplus (1 \times b_3) \\ b'_1 & = (1 \times b_0) \oplus (2 \times b_1) \oplus (3 \times b_2) \oplus (1 \times b_3) \\ b'_2 & = (1 \times b_0) \oplus (1 \times b_1) \oplus (2 \times b_2) \oplus (3 \times b_3) \\ b'_3 & = (3 \times b_0) \oplus (1 \times b_1) \oplus (1 \times b_2) \oplus (2 \times b_3) \end{align*}$$
 
@@ -469,7 +467,7 @@ Now that we've examined each of the individual transformations, let's see how th
             
 4.  **Final Round:**
     
-    *   The final round is similar to the main rounds, but it omits the MixColumns transformation. This is done for mathematical reasons related to the invertibility of the algorithm.
+    *   The final round is similar to the main rounds, but it omits the MixColumns transformation. A last MixColumns would add no security, because anyone could undo it without the key, and leaving it out lets decryption follow the same structure as encryption.
         
         *   **SubBytes:** Byte substitution using the S-box.
             
@@ -554,11 +552,11 @@ To help you further explore and experiment with the concepts discussed in this p
 
 **Downloading and Installing Axon:**
 
-Axon is available on GitHub at [github.com/RishiAhuja/axon](https://www.perplexity.ai/search/github.com/RishiAhuja/axon).
+Axon is available on GitHub at [github.com/RishiAhuja/axon](https://github.com/RishiAhuja/axon).
 
 ## Conclusion: Further Exploration
 
-In this blog post, we've journeyed through the intricacies of the Advanced Encryption Standard (AES), a cornerstone of modern cryptography. We started with a naive approach to key scheduling, then explored its five key operations: SubBytes, ShiftRows, MixColumns, and AddRoundKey. Finally, we saw how AES is deployed through Cipher Block Chaining (CBC), to be resistant to the shortcomings of ECB mode. With Axon, you are able to try all those modes in real time and witness the results.
+In this blog post, we've journeyed through the intricacies of the Advanced Encryption Standard (AES), a cornerstone of modern cryptography. We started with a naive approach to key scheduling, then explored its five key operations, which are key expansion, SubBytes, ShiftRows, MixColumns, and AddRoundKey. Finally, we saw how AES is deployed through Cipher Block Chaining (CBC), to be resistant to the shortcomings of ECB mode. With Axon, you are able to try all those modes in real time and witness the results.
 
 By understanding these fundamental principles, you're equipped to appreciate the complexities and strengths of AES and its role in securing digital information.
 
@@ -566,7 +564,7 @@ By understanding these fundamental principles, you're equipped to appreciate the
 
 *   **Experiment with Axon:** Download and use the Axon command-line tool to gain hands-on experience with AES encryption and decryption.
     
-*   **Explore Other Modes of Operation:** CBC is just one of many modes of operation. Research other modes like CTR, GCM, and CFB to understand their strengths and weaknesses.
+*   **Explore Other Modes of Operation:** CBC is just one of many modes of operation, and on its own it can't tell you whether someone changed the ciphertext. Research other modes like CTR, GCM, and CFB to understand their strengths and weaknesses.
     
 *   **Dive Deeper into Galois Field Arithmetic:** Understanding the mathematics behind GF(2^8) will provide a deeper appreciation for the inner workings of AES.
     
@@ -577,9 +575,9 @@ And that's it! Thank you for taking the time to read through this exploration of
 
 If you found this guide helpful, I'd love to connect:
 
-*   [X (formerly Twitter)](https://twitter.com/RishiAhuj)
+*   [X (formerly Twitter)](https://x.com/rishi2220)
     
-*   [LinkedIn](https://linkedin.com/in/RishiAhuj)
+*   [LinkedIn](https://www.linkedin.com/in/rishi-ahuja-b1a224310/)
     
 *   [Portfolio: rishia.in](https://rishia.in/)
     
