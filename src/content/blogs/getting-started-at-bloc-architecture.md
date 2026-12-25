@@ -1,7 +1,10 @@
 ---
 title: "Getting Started at BLoC Architecture"
 brief: "The BLoC pattern in Flutter, with small examples you can run."
+search_title: "Getting Started with BLoC in Flutter"
+search_description: "An introduction to BLoC in Flutter, covering streams, Cubit, BlocProvider, BlocBuilder, BlocListener, the data layer, testing and navigation."
 dateAdded: 2024-12-13T00:00:00.000Z
+updated: 2026-12-25
 hashnodeUrl: "https://rishi2220.hashnode.dev/getting-started-at-bloc-architecture"
 readTimeInMinutes: 25
 cover: "rose"
@@ -426,7 +429,7 @@ buildWhen: (previousState, currentState) {
   }
 ```
 
-Cool! But in `BlocBuilder`, the build function is not called once on a single state change, though it flutter engine may call this multiple times to rebuild the state on a function call. Hence you can’t push to another another screen or show a snackbar on a state change inside `BlocBuilder`. So solve this, we might need to move on to another BLoC concept called `BlocListener`.
+Cool! But in `BlocBuilder`, the build function is not called once on a single state change, though it flutter engine may call this multiple times to rebuild the state on a function call. Hence you can’t push to another screen or show a snackbar on a state change inside `BlocBuilder`. So solve this, we might need to move on to another BLoC concept called `BlocListener`.
 
 ### BLoC Listener and Consumer
 
@@ -465,7 +468,7 @@ class CounterCubit extends Cubit<CounterState> {
 }
 ```
 
-We will show a snackbar based on if the the counter was incremented or decremented using a `BlocListener`.
+We will show a snackbar based on if the counter was incremented or decremented using a `BlocListener`.
 
 ```dart
 body: BlocListener<CounterCubit, CounterState>(

@@ -1,10 +1,13 @@
 ---
+import { BLURB_PHOTO_SIZES, blurbPhoto } from '../../lib/blurbPhotos';
+
 interface Props {
   images: { src: string; alt: string }[];
   caption?: string;
   aspectRatio?: number;
 }
-const { images, caption, aspectRatio = 16 / 10 } = Astro.props;
+const { caption, aspectRatio = 16 / 10 } = Astro.props;
+const images = Astro.props.images.map((image) => ({ ...blurbPhoto(image.src), alt: image.alt }));
 const first = images[0];
 const frameRatio = Number.isFinite(aspectRatio) ? Math.min(16 / 9, Math.max(3 / 4, aspectRatio)) : 16 / 10;
 ---
@@ -19,7 +22,7 @@ const frameRatio = Number.isFinite(aspectRatio) ? Math.min(16 / 9, Math.max(3 / 
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M15 19l-7-7 7-7" /></svg>
       </button>}
       <div class="blurb-media-frame">
-        <img src={first.src} alt={first.alt} loading="lazy" decoding="async" class="blurb-media-image" />
+        <img {...first} sizes={BLURB_PHOTO_SIZES} loading="lazy" decoding="async" class="blurb-media-image" />
         {images.length > 1 && <span class="carousel-counter" aria-hidden="true">1 / {images.length}</span>}
       </div>
       {images.length > 1 && <button class="carousel-arrow" type="button" data-direction="1" aria-label="Next image">

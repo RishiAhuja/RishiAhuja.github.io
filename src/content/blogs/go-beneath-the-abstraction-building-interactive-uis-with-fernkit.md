@@ -1,6 +1,8 @@
 ---
 title: "Go Beneath the Abstraction: Building Interactive UIs with FernKit"
 brief: "Building interactive UIs from scratch in C++ with FernKit’s renderer and widgets."
+search_title: "Building Interactive UIs in C++ with FernKit"
+search_description: "Building interactive interfaces in C++ with FernKit, a UI framework that draws every pixel itself, covering widgets, layouts and the scene manager."
 dateAdded: 2025-08-03T00:00:00.000Z
 hashnodeUrl: "https://rishi2220.hashnode.dev/fernkit"
 readTimeInMinutes: 10

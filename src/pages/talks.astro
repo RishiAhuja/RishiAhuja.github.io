@@ -11,7 +11,7 @@ const isUpcoming = (date: string) => (date.length === 7 ? `${date}-31` : date) >
 const sorted = [...talks].sort((a, b) => b.date.localeCompare(a.date));
 const external = (url: string) => /^https?:/.test(url);
 ---
-<BaseLayout title="Talks · Rishi Ahuja" description="Talks, posters, and lectures: where I have presented my research and taught.">
+<BaseLayout title="Talks · Rishi Ahuja" description="Talks, posters and lectures by Rishi Ahuja, including ICLR 2026 in Rio de Janeiro, IJCAI–ECAI 2026 in Bremen and IndoML 2026 in Kolkata.">
   <main id="main-content" tabindex="-1">
     <section class="section wrap supporting-page">
       <SupportingIntro title="Talks" description="Talks, posters, and lectures: where I have presented my research and taught." />

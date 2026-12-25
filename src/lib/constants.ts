@@ -27,6 +27,7 @@ export const LINKS = {
   ENGINEERING_RESUME: `${SITE_ORIGIN}/engineering/resume`,
   CAL_COM: 'https://cal.com/rishi2220',
   HASHNODE: 'https://rishi2220.hashnode.dev/',
+  HUGGING_FACE: 'https://huggingface.co/rishia2220',
   YOUTUBE: 'https://www.youtube.com/@rishi2220',
   INSTAGRAM: 'https://www.instagram.com/rishia2220/',
   TWITTER: 'https://twitter.com/Rishi2220',

@@ -377,7 +377,7 @@ const rawBlurbPosts: BlurbPost[] = [
   eventId: 'timeline-30 May 2025',
   title: 'Building Fern',
   subtitle: 'The complete journey of developing a modern web graphics library',
-  description: 'A deep dive into the development of Fern — a zero-dependency, Wasm-powered graphics and UI library built in C and C++. From early pixel buffers to a Flutter-like layout engine, this post documents the entire story.',
+  description: 'How Fern, a zero-dependency graphics and UI library in C and C++, grew from early pixel buffers into a Flutter-like layout engine that runs on WebAssembly.',
   slug: 'fern',
   cover: 'mint',
   publishedDate: '2025-07-23',

@@ -55,7 +55,12 @@ Video records support `captions` (an English WebVTT URL) and `transcript` (plain
 text). Supply verified captions for meaningful speech and sound; do not infer a
 transcript from a filename or surrounding prose. The controls never autoplay,
 video data waits for interaction, and carousel neighbours warm only near the
-viewport. Mobile covers stay visible at their full aspect ratio.
+viewport. Article and blurb covers stay visible on phones at their full aspect
+ratio. Paper pages hide theirs there, so the takeaway and main figure come first.
+
+After adding photos to a blurb, run `npm run optimize:blurb-photos` and commit the result. It writes
+lighter copies without camera or location metadata. The original upload stays public at its own
+address, so remove its location data before uploading.
 
 After building, run `npm run verify:site` to check canonical policy, internal
 links, figure descriptions and dimensions, heading structure, discovery outputs,

@@ -763,6 +763,11 @@ body.cover-blue { --page-accent: #2a5f7a; --cover-fill: var(--cover-blue); }
 
 /* Paper pages. A wide opening, then sections with their names in the margin. */
 .paper-body { padding-block: 3rem 2rem; }
+/* On phones the paper's own takeaway and figure come first, not its cover art. */
+@media (max-width: 768px) {
+  .project-hero .project-hero-cover { display: none; }
+  .project-hero ~ .paper-body { padding-top: 2rem; }
+}
 .paper-takeaway { max-width: 34em; margin: 0; color: #1f1f1f; font-size: clamp(1.25rem, 2.1vw, 1.6rem); line-height: 1.45; text-wrap: pretty; }
 .paper-note { max-width: 46em; margin-top: 1.75rem; padding-left: 1.1rem; border-left: 2px solid var(--page-accent); font-size: .9375rem; }
 .paper-note h2 { margin: 0; font-size: 1em; font-weight: 600; }

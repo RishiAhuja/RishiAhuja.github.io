@@ -1,0 +1,1577 @@
+{
+ "/images/blurbs/health-update/body-2024-2026.webp": {
+  "width": 1662,
+  "height": 1100
+ },
+ "/images/blurbs/health-update/google-oct-2026.webp": {
+  "width": 1050,
+  "height": 1400
+ },
+ "/images/blurbs/health-update/gym-nov-2026.webp": {
+  "width": 1050,
+  "height": 1400
+ },
+ "/images/blurbs/health-update/sleep-jan-2025.webp": {
+  "width": 1050,
+  "height": 1400
+ },
+ "/images/blurbs/health-update/talks-2024-2026.webp": {
+  "width": 1662,
+  "height": 1100
+ },
+ "/images/blurbs/i-miss-college/brandbird.jpg": {
+  "width": 2276,
+  "height": 884
+ },
+ "/images/blurbs/i-miss-college/campus-evening.webp": {
+  "width": 1440,
+  "height": 1080
+ },
+ "/images/blurbs/i-miss-college/gramphu-river.webp": {
+  "width": 1440,
+  "height": 1920
+ },
+ "/images/blurbs/i-miss-college/juggling-oranges.webp": {
+  "width": 480,
+  "height": 480
+ },
+ "https://a5nvwd1dlbbduhtr.public.blob.vercel-storage.com/fern/cyberpunk.png": {
+  "base": "/images/blurbs/photos/fern/cyberpunk",
+  "widths": [
+   720,
+   900
+  ],
+  "width": 900,
+  "height": 682
+ },
+ "https://a5nvwd1dlbbduhtr.public.blob.vercel-storage.com/fern/fern-initial.png": {
+  "base": "/images/blurbs/photos/fern/fern-initial",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 1640,
+  "height": 818
+ },
+ "https://a5nvwd1dlbbduhtr.public.blob.vercel-storage.com/fern/hello.png": {
+  "base": "/images/blurbs/photos/fern/hello",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 1920,
+  "height": 895
+ },
+ "https://a5nvwd1dlbbduhtr.public.blob.vercel-storage.com/fern/layout.png": {
+  "base": "/images/blurbs/photos/fern/layout",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 1920,
+  "height": 896
+ },
+ "https://a5nvwd1dlbbduhtr.public.blob.vercel-storage.com/fern/tweets/t1.png": {
+  "base": "/images/blurbs/photos/fern/tweets/t1",
+  "widths": [
+   647,
+   1100
+  ],
+  "width": 1100,
+  "height": 1224
+ },
+ "https://a5nvwd1dlbbduhtr.public.blob.vercel-storage.com/fern/tweets/t2.png": {
+  "base": "/images/blurbs/photos/fern/tweets/t2",
+  "widths": [
+   720,
+   1100
+  ],
+  "width": 1100,
+  "height": 824
+ },
+ "https://artifacts.rishia.in/blurbs/cisco-interview/cisco-attrition.png": {
+  "base": "/images/blurbs/photos/cisco-interview/cisco-attrition",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 1600,
+  "height": 1120
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/audi.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/audi",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 4160,
+  "height": 3120
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/bike_after.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/bike-after",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 4160,
+  "height": 3120
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/bot1.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/bot1",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 4160,
+  "height": 3120
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/bot2.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/bot2",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 4160,
+  "height": 3120
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/bot3.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/bot3",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 4160,
+  "height": 3120
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/bot4.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/bot4",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 3120,
+  "height": 4160
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/bus_standing.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/bus-standing",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 3120,
+  "height": 4160
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/bus_stop1.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/bus-stop1",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 4032,
+  "height": 3024
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/bus_stop2.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/bus-stop2",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 4160,
+  "height": 3120
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/bus.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/bus",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 3120,
+  "height": 4160
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/cat.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/cat",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 3120,
+  "height": 4160
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/christ1.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/christ1",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 3120,
+  "height": 4160
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/christ2.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/christ2",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 4160,
+  "height": 3120
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/christ3.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/christ3",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 3120,
+  "height": 4160
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/christ4.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/christ4",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 3120,
+  "height": 4160
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/final1.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/final1",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 4160,
+  "height": 3120
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/final2.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/final2",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 4160,
+  "height": 3120
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/final3.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/final3",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 3120,
+  "height": 4160
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/IMG_3704.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/img-3704",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 1350,
+  "height": 1800
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/IMG_3709.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/img-3709",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 1350,
+  "height": 1800
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/IMG_3751.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/img-3751",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 1350,
+  "height": 1800
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/IMG_3759.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/img-3759",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 1800,
+  "height": 1584
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/IMG_3809.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/img-3809",
+  "widths": [
+   649,
+   1153
+  ],
+  "width": 1622,
+  "height": 1800
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/IMG_3826.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/img-3826",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 1350,
+  "height": 1800
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/IMG_3831.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/img-3831",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 1800,
+  "height": 1350
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/IMG_3839.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/img-3839",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 1800,
+  "height": 1350
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/IMG_3843.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/img-3843",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 1800,
+  "height": 1350
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/IMG_3848.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/img-3848",
+  "widths": [
+   405,
+   720
+  ],
+  "width": 1013,
+  "height": 1800
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/IMG_3850.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/img-3850",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 1800,
+  "height": 1350
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/IMG_3853.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/img-3853",
+  "widths": [
+   675,
+   1200
+  ],
+  "width": 1688,
+  "height": 1800
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/IMG_3859.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/img-3859",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 1800,
+  "height": 1555
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/IMG_3860.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/img-3860",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 1800,
+  "height": 1350
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/IMG_3977.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/img-3977",
+  "widths": [
+   701,
+   1246
+  ],
+  "width": 1752,
+  "height": 1800
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/img_after_conf1.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/img-after-conf1",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 4160,
+  "height": 3120
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/img_after_conf2.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/img-after-conf2",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 4160,
+  "height": 3120
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/img_after_conf3.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/img-after-conf3",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 4160,
+  "height": 3120
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/img_after_conf4.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/img-after-conf4",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 3120,
+  "height": 4160
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/katie.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/katie",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 3120,
+  "height": 4160
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/map.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/map",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 4160,
+  "height": 3120
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/mcd.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/mcd",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 3120,
+  "height": 4160
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/me_in_bus.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/me-in-bus",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 4160,
+  "height": 3120
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/meal.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/meal",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 3120,
+  "height": 4160
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/nitj.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/nitj",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 3120,
+  "height": 4160
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/poster1.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/poster1",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 3120,
+  "height": 4160
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/poster2.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/poster2",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 3120,
+  "height": 4160
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/poster3.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/poster3",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 4160,
+  "height": 3120
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/prep.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/prep",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 3120,
+  "height": 4160
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/stat.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/stat",
+  "widths": [
+   720,
+   1104
+  ],
+  "width": 1104,
+  "height": 925
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/sugarloaf1.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/sugarloaf1",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 3024,
+  "height": 4032
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/sugarloaf10.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/sugarloaf10",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 4160,
+  "height": 2340
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/sugarloaf11.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/sugarloaf11",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 4032,
+  "height": 3024
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/sugarloaf2.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/sugarloaf2",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 3520,
+  "height": 1980
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/sugarloaf3.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/sugarloaf3",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 3024,
+  "height": 4032
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/sugarloaf4.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/sugarloaf4",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 4160,
+  "height": 3120
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/sugarloaf5.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/sugarloaf5",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 3024,
+  "height": 4032
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/sugarloaf6.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/sugarloaf6",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 3120,
+  "height": 4160
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/sugarloaf7.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/sugarloaf7",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 3120,
+  "height": 4160
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/sugarloaf8.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/sugarloaf8",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 3120,
+  "height": 4160
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/sugarloaf9.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/sugarloaf9",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 4160,
+  "height": 3120
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/translation.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/translation",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 3024,
+  "height": 4032
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/uber_stop1.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/uber-stop1",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 3024,
+  "height": 4032
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/uber_stop2.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/uber-stop2",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 3120,
+  "height": 4160
+ },
+ "https://artifacts.rishia.in/blurbs/iclr-2026-rio-de-janeiro/uber_stop3.jpeg": {
+  "base": "/images/blurbs/photos/iclr-2026-rio-de-janeiro/uber-stop3",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 3024,
+  "height": 4032
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790896181897_WhatsApp_Image_2026-10-02_at_04.38.34.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790896181897-whatsapp-image-2026-10-02-at-04-38-34",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 3120,
+  "height": 4160
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790896820973_WhatsApp_Image_2026-10-02_at_04.46.50.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790896820973-whatsapp-image-2026-10-02-at-04-46-50",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 960,
+  "height": 1280
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790896873277_WhatsApp_Image_2026-10-02_at_04.50.50.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790896873277-whatsapp-image-2026-10-02-at-04-50-50",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 1280,
+  "height": 960
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790897010038_WhatsApp_Image_2026-10-02_at_04.52.57.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790897010038-whatsapp-image-2026-10-02-at-04-52-57",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 4160,
+  "height": 3120
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790897411345_WhatsApp_Image_2026-10-02_at_04.59.05_1_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790897411345-whatsapp-image-2026-10-02-at-04-59-05-1-",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 4032,
+  "height": 3024
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790897412622_WhatsApp_Image_2026-10-02_at_04.59.05_2_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790897412622-whatsapp-image-2026-10-02-at-04-59-05-2-",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 3120,
+  "height": 4160
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790897413496_WhatsApp_Image_2026-10-02_at_04.59.05_3_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790897413496-whatsapp-image-2026-10-02-at-04-59-05-3-",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 3120,
+  "height": 4160
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790897414586_WhatsApp_Image_2026-10-02_at_04.59.05_4_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790897414586-whatsapp-image-2026-10-02-at-04-59-05-4-",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 3120,
+  "height": 4160
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790897415589_WhatsApp_Image_2026-10-02_at_04.59.05_5_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790897415589-whatsapp-image-2026-10-02-at-04-59-05-5-",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 3120,
+  "height": 4160
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790897416469_WhatsApp_Image_2026-10-02_at_04.59.05.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790897416469-whatsapp-image-2026-10-02-at-04-59-05",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 3024,
+  "height": 4032
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790897912095_WhatsApp_Image_2026-10-02_at_05.07.00_1_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790897912095-whatsapp-image-2026-10-02-at-05-07-00-1-",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 960,
+  "height": 1280
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790897913448_WhatsApp_Image_2026-10-02_at_05.07.00_2_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790897913448-whatsapp-image-2026-10-02-at-05-07-00-2-",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 1280,
+  "height": 960
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790897914645_WhatsApp_Image_2026-10-02_at_05.07.00_3_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790897914645-whatsapp-image-2026-10-02-at-05-07-00-3-",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 960,
+  "height": 1280
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790897915747_WhatsApp_Image_2026-10-02_at_05.07.00_4_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790897915747-whatsapp-image-2026-10-02-at-05-07-00-4-",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 1280,
+  "height": 960
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790897916783_WhatsApp_Image_2026-10-02_at_05.07.00_5_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790897916783-whatsapp-image-2026-10-02-at-05-07-00-5-",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 960,
+  "height": 1280
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790897917838_WhatsApp_Image_2026-10-02_at_05.07.00_6_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790897917838-whatsapp-image-2026-10-02-at-05-07-00-6-",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 960,
+  "height": 1280
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790897919098_WhatsApp_Image_2026-10-02_at_05.07.00_7_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790897919098-whatsapp-image-2026-10-02-at-05-07-00-7-",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 1280,
+  "height": 960
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790897920435_WhatsApp_Image_2026-10-02_at_05.07.00_8_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790897920435-whatsapp-image-2026-10-02-at-05-07-00-8-",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 1280,
+  "height": 960
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790897921207_WhatsApp_Image_2026-10-02_at_05.07.00.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790897921207-whatsapp-image-2026-10-02-at-05-07-00",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 960,
+  "height": 1280
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790899003936_WhatsApp_Image_2026-10-02_at_05.26.09.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790899003936-whatsapp-image-2026-10-02-at-05-26-09",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 1280,
+  "height": 960
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790899005431_WhatsApp_Image_2026-10-02_at_05.26.10.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790899005431-whatsapp-image-2026-10-02-at-05-26-10",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 1280,
+  "height": 960
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790899137637_WhatsApp_Image_2026-10-02_at_05.28.17_1_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790899137637-whatsapp-image-2026-10-02-at-05-28-17-1-",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 960,
+  "height": 1280
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790899138592_WhatsApp_Image_2026-10-02_at_05.28.17.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790899138592-whatsapp-image-2026-10-02-at-05-28-17",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 960,
+  "height": 1280
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790899139425_WhatsApp_Image_2026-10-02_at_05.28.18.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790899139425-whatsapp-image-2026-10-02-at-05-28-18",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 1280,
+  "height": 960
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790899179710_WhatsApp_Image_2026-10-02_at_05.28.18_1_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790899179710-whatsapp-image-2026-10-02-at-05-28-18-1-",
+  "widths": [
+   542,
+   963
+  ],
+  "width": 963,
+  "height": 1280
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790899180586_WhatsApp_Image_2026-10-02_at_05.28.18_2_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790899180586-whatsapp-image-2026-10-02-at-05-28-18-2-",
+  "widths": [
+   542,
+   963
+  ],
+  "width": 963,
+  "height": 1280
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790899520928_WhatsApp_Image_2026-10-02_at_05.28.18_3_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790899520928-whatsapp-image-2026-10-02-at-05-28-18-3-",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 1280,
+  "height": 720
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790899605643_WhatsApp_Image_2026-08-26_at_18.46.31.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790899605643-whatsapp-image-2026-08-26-at-18-46-31",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 3024,
+  "height": 4032
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790975350217_WhatsApp_Image_2026-10-03_at_02.38.11_1_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790975350217-whatsapp-image-2026-10-03-at-02-38-11-1-",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 960,
+  "height": 1280
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790975352045_WhatsApp_Image_2026-10-03_at_02.38.11_2_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790975352045-whatsapp-image-2026-10-03-at-02-38-11-2-",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 1280,
+  "height": 960
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790975353080_WhatsApp_Image_2026-10-03_at_02.38.11_3_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790975353080-whatsapp-image-2026-10-03-at-02-38-11-3-",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 1280,
+  "height": 960
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790975354092_WhatsApp_Image_2026-10-03_at_02.38.11_4_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790975354092-whatsapp-image-2026-10-03-at-02-38-11-4-",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 960,
+  "height": 1280
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790975355116_WhatsApp_Image_2026-10-03_at_02.38.11.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790975355116-whatsapp-image-2026-10-03-at-02-38-11",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 960,
+  "height": 1280
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790975659745_WhatsApp_Image_2026-10-03_at_02.43.04_1_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790975659745-whatsapp-image-2026-10-03-at-02-43-04-1-",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 1280,
+  "height": 720
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790975661162_WhatsApp_Image_2026-10-03_at_02.43.04_2_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790975661162-whatsapp-image-2026-10-03-at-02-43-04-2-",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 960,
+  "height": 1280
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790975662081_WhatsApp_Image_2026-10-03_at_02.43.04_3_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790975662081-whatsapp-image-2026-10-03-at-02-43-04-3-",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 1280,
+  "height": 960
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790975663030_WhatsApp_Image_2026-10-03_at_02.43.04.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790975663030-whatsapp-image-2026-10-03-at-02-43-04",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 1280,
+  "height": 960
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790976313851_WhatsApp_Image_2026-10-03_at_02.54.41.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790976313851-whatsapp-image-2026-10-03-at-02-54-41",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 1280,
+  "height": 960
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790976648586_WhatsApp_Image_2026-10-03_at_02.59.07_1_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790976648586-whatsapp-image-2026-10-03-at-02-59-07-1-",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 960,
+  "height": 1280
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790976650098_WhatsApp_Image_2026-10-03_at_02.59.07.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790976650098-whatsapp-image-2026-10-03-at-02-59-07",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 960,
+  "height": 1280
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790977095661_WhatsApp_Image_2026-10-03_at_03.07.50.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790977095661-whatsapp-image-2026-10-03-at-03-07-50",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 960,
+  "height": 1280
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790977269148_WhatsApp_Image_2026-10-03_at_03.10.26_1_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790977269148-whatsapp-image-2026-10-03-at-03-10-26-1-",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 1280,
+  "height": 960
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790977270482_WhatsApp_Image_2026-10-03_at_03.10.26_2_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790977270482-whatsapp-image-2026-10-03-at-03-10-26-2-",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 1280,
+  "height": 960
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790977271327_WhatsApp_Image_2026-10-03_at_03.10.26_3_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790977271327-whatsapp-image-2026-10-03-at-03-10-26-3-",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 1280,
+  "height": 960
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790977272327_WhatsApp_Image_2026-10-03_at_03.10.26.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790977272327-whatsapp-image-2026-10-03-at-03-10-26",
+  "widths": [
+   405,
+   720
+  ],
+  "width": 720,
+  "height": 1280
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790977424822_WhatsApp_Image_2026-10-03_at_03.10.26_4_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790977424822-whatsapp-image-2026-10-03-at-03-10-26-4-",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 960,
+  "height": 1280
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790977684166_WhatsApp_Image_2026-10-03_at_03.17.36_1_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790977684166-whatsapp-image-2026-10-03-at-03-17-36-1-",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 1280,
+  "height": 960
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790977685241_WhatsApp_Image_2026-10-03_at_03.17.36_2_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790977685241-whatsapp-image-2026-10-03-at-03-17-36-2-",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 1280,
+  "height": 960
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790977686065_WhatsApp_Image_2026-10-03_at_03.17.36_3_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790977686065-whatsapp-image-2026-10-03-at-03-17-36-3-",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 1280,
+  "height": 960
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790977686937_WhatsApp_Image_2026-10-03_at_03.17.36.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790977686937-whatsapp-image-2026-10-03-at-03-17-36",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 1280,
+  "height": 960
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790977893315_WhatsApp_Image_2026-10-03_at_03.20.32.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790977893315-whatsapp-image-2026-10-03-at-03-20-32",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 960,
+  "height": 1280
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790977894258_WhatsApp_Image_2026-10-03_at_03.20.33_1_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790977894258-whatsapp-image-2026-10-03-at-03-20-33-1-",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 960,
+  "height": 1280
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790977895247_WhatsApp_Image_2026-10-03_at_03.20.33_2_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790977895247-whatsapp-image-2026-10-03-at-03-20-33-2-",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 960,
+  "height": 1280
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790977896212_WhatsApp_Image_2026-10-03_at_03.20.33_3_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790977896212-whatsapp-image-2026-10-03-at-03-20-33-3-",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 1280,
+  "height": 929
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790977897159_WhatsApp_Image_2026-10-03_at_03.20.33.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790977897159-whatsapp-image-2026-10-03-at-03-20-33",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 960,
+  "height": 1280
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790978177201_WhatsApp_Image_2026-10-03_at_03.24.58_1_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790978177201-whatsapp-image-2026-10-03-at-03-24-58-1-",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 960,
+  "height": 1280
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790978178362_WhatsApp_Image_2026-10-03_at_03.24.58_2_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790978178362-whatsapp-image-2026-10-03-at-03-24-58-2-",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 1280,
+  "height": 960
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790978179639_WhatsApp_Image_2026-10-03_at_03.24.58_3_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790978179639-whatsapp-image-2026-10-03-at-03-24-58-3-",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 1280,
+  "height": 960
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790978180578_WhatsApp_Image_2026-10-03_at_03.24.58_4_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790978180578-whatsapp-image-2026-10-03-at-03-24-58-4-",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 960,
+  "height": 1280
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790978181469_WhatsApp_Image_2026-10-03_at_03.24.58.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790978181469-whatsapp-image-2026-10-03-at-03-24-58",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 960,
+  "height": 1280
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790978429304_WhatsApp_Image_2026-10-03_at_03.30.09_1_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790978429304-whatsapp-image-2026-10-03-at-03-30-09-1-",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 1280,
+  "height": 960
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790978430463_WhatsApp_Image_2026-10-03_at_03.30.09.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790978430463-whatsapp-image-2026-10-03-at-03-30-09",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 1280,
+  "height": 960
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790978549154_WhatsApp_Image_2026-10-03_at_03.31.42.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790978549154-whatsapp-image-2026-10-03-at-03-31-42",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 1280,
+  "height": 960
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790978703288_WhatsApp_Image_2026-10-03_at_03.34.47.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790978703288-whatsapp-image-2026-10-03-at-03-34-47",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 1280,
+  "height": 960
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790979154161_WhatsApp_Image_2026-10-03_at_03.42.08.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790979154161-whatsapp-image-2026-10-03-at-03-42-08",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 1280,
+  "height": 960
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790979306015_WhatsApp_Image_2026-10-03_at_03.42.09_1_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790979306015-whatsapp-image-2026-10-03-at-03-42-09-1-",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 960,
+  "height": 1280
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790979306994_WhatsApp_Image_2026-10-03_at_03.42.09_2_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790979306994-whatsapp-image-2026-10-03-at-03-42-09-2-",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 1280,
+  "height": 960
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790979317332_WhatsApp_Image_2026-10-03_at_03.42.09.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790979317332-whatsapp-image-2026-10-03-at-03-42-09",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 1280,
+  "height": 960
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790979424286_WhatsApp_Image_2026-10-03_at_03.42.09_3_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790979424286-whatsapp-image-2026-10-03-at-03-42-09-3-",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 960,
+  "height": 1280
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790979807420_WhatsApp_Image_2026-10-03_at_03.52.59.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790979807420-whatsapp-image-2026-10-03-at-03-52-59",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 1280,
+  "height": 960
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790979980549_WhatsApp_Image_2026-10-03_at_03.55.22_1_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790979980549-whatsapp-image-2026-10-03-at-03-55-22-1-",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 960,
+  "height": 1280
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790979981422_WhatsApp_Image_2026-10-03_at_03.55.22.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790979981422-whatsapp-image-2026-10-03-at-03-55-22",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 1280,
+  "height": 960
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790980337423_WhatsApp_Image_2026-10-03_at_04.00.09_1_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790980337423-whatsapp-image-2026-10-03-at-04-00-09-1-",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 960,
+  "height": 1280
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790980338453_WhatsApp_Image_2026-10-03_at_04.00.09.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790980338453-whatsapp-image-2026-10-03-at-04-00-09",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 960,
+  "height": 1280
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790980339342_WhatsApp_Image_2026-10-03_at_04.00.10_1_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790980339342-whatsapp-image-2026-10-03-at-04-00-10-1-",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 1280,
+  "height": 960
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790980340235_WhatsApp_Image_2026-10-03_at_04.00.10_2_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790980340235-whatsapp-image-2026-10-03-at-04-00-10-2-",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 960,
+  "height": 1280
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790980341379_WhatsApp_Image_2026-10-03_at_04.00.10_3_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790980341379-whatsapp-image-2026-10-03-at-04-00-10-3-",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 960,
+  "height": 1280
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790980342255_WhatsApp_Image_2026-10-03_at_04.00.10_4_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790980342255-whatsapp-image-2026-10-03-at-04-00-10-4-",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 960,
+  "height": 1280
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790980343287_WhatsApp_Image_2026-10-03_at_04.00.10_5_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790980343287-whatsapp-image-2026-10-03-at-04-00-10-5-",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 1280,
+  "height": 960
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790980344165_WhatsApp_Image_2026-10-03_at_04.00.10_6_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790980344165-whatsapp-image-2026-10-03-at-04-00-10-6-",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 960,
+  "height": 1280
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790980377924_WhatsApp_Image_2026-10-03_at_04.00.10.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790980377924-whatsapp-image-2026-10-03-at-04-00-10",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 960,
+  "height": 1280
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790980472848_WhatsApp_Image_2026-10-03_at_04.00.10_7_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790980472848-whatsapp-image-2026-10-03-at-04-00-10-7-",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 960,
+  "height": 1280
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790980473961_WhatsApp_Image_2026-10-03_at_04.00.10_8_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790980473961-whatsapp-image-2026-10-03-at-04-00-10-8-",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 960,
+  "height": 1280
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790980618877_WhatsApp_Image_2026-10-03_at_04.06.16_1_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790980618877-whatsapp-image-2026-10-03-at-04-06-16-1-",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 960,
+  "height": 1280
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790980620210_WhatsApp_Image_2026-10-03_at_04.06.16_2_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790980620210-whatsapp-image-2026-10-03-at-04-06-16-2-",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 960,
+  "height": 1280
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790980621554_WhatsApp_Image_2026-10-03_at_04.06.16_3_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790980621554-whatsapp-image-2026-10-03-at-04-06-16-3-",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 960,
+  "height": 1280
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790980622664_WhatsApp_Image_2026-10-03_at_04.06.16_4_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790980622664-whatsapp-image-2026-10-03-at-04-06-16-4-",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 960,
+  "height": 1280
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790980623734_WhatsApp_Image_2026-10-03_at_04.06.16_5_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790980623734-whatsapp-image-2026-10-03-at-04-06-16-5-",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 960,
+  "height": 1280
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790980624663_WhatsApp_Image_2026-10-03_at_04.06.16.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790980624663-whatsapp-image-2026-10-03-at-04-06-16",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 1280,
+  "height": 960
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790980737844_WhatsApp_Image_2026-10-03_at_04.08.21_1_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790980737844-whatsapp-image-2026-10-03-at-04-08-21-1-",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 1280,
+  "height": 960
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790980738926_WhatsApp_Image_2026-10-03_at_04.08.21_2_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790980738926-whatsapp-image-2026-10-03-at-04-08-21-2-",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 960,
+  "height": 1280
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790980740054_WhatsApp_Image_2026-10-03_at_04.08.21_3_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790980740054-whatsapp-image-2026-10-03-at-04-08-21-3-",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 1280,
+  "height": 960
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790980740954_WhatsApp_Image_2026-10-03_at_04.08.21_4_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790980740954-whatsapp-image-2026-10-03-at-04-08-21-4-",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 960,
+  "height": 1280
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790980741982_WhatsApp_Image_2026-10-03_at_04.08.21.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790980741982-whatsapp-image-2026-10-03-at-04-08-21",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 1280,
+  "height": 960
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790980853297_WhatsApp_Image_2026-10-03_at_04.09.56_1_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790980853297-whatsapp-image-2026-10-03-at-04-09-56-1-",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 960,
+  "height": 1280
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790980862217_WhatsApp_Image_2026-10-03_at_04.09.56.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790980862217-whatsapp-image-2026-10-03-at-04-09-56",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 960,
+  "height": 1280
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790980909885_WhatsApp_Image_2026-10-03_at_04.09.56_2_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790980909885-whatsapp-image-2026-10-03-at-04-09-56-2-",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 960,
+  "height": 1280
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790981148937_WhatsApp_Image_2026-10-03_at_04.14.16_1_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790981148937-whatsapp-image-2026-10-03-at-04-14-16-1-",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 960,
+  "height": 1280
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790981151178_WhatsApp_Image_2026-10-03_at_04.14.16.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790981151178-whatsapp-image-2026-10-03-at-04-14-16",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 960,
+  "height": 1280
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790981271660_WhatsApp_Image_2026-10-03_at_04.14.16_2_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790981271660-whatsapp-image-2026-10-03-at-04-14-16-2-",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 960,
+  "height": 1280
+ },
+ "https://artifacts.rishia.in/blurbs/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790981320940_WhatsApp_Image_2026-10-03_at_04.14.16_3_.jpeg": {
+  "base": "/images/blurbs/photos/my-ijcai-ecai-2026-and-germany-experience-in-bremen/1790981320940-whatsapp-image-2026-10-03-at-04-14-16-3-",
+  "widths": [
+   540,
+   960
+  ],
+  "width": 960,
+  "height": 1280
+ }
+}

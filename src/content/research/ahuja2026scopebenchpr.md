@@ -59,6 +59,7 @@ venue: "GlobalSouthAI Workshop · IJCAI–ECAI 2026"
 proceedings: "Presented at GlobalSouthAI (IJCAI-ECAI 2026)"
 status: "accepted"
 sort_date: 2026-07-21
+page_updated: 2026-12-25
 authors:
   - name: "Rishi Ahuja"
     email: "rishia.it.24@nitj.ac.in"

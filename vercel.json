@@ -464,6 +464,51 @@
       "permanent": true
     },
     {
+      "source": "/writing",
+      "destination": "/writings",
+      "permanent": true
+    },
+    {
+      "source": "/articles",
+      "destination": "/writings",
+      "permanent": true
+    },
+    {
+      "source": "/papers",
+      "destination": "/research",
+      "permanent": true
+    },
+    {
+      "source": "/publications",
+      "destination": "/research",
+      "permanent": true
+    },
+    {
+      "source": "/blurbs",
+      "destination": "/blurb",
+      "permanent": true
+    },
+    {
+      "source": "/projects",
+      "destination": "/#side-projects",
+      "permanent": true
+    },
+    {
+      "source": "/rss",
+      "destination": "/feed.xml",
+      "permanent": true
+    },
+    {
+      "source": "/rss.xml",
+      "destination": "/feed.xml",
+      "permanent": true
+    },
+    {
+      "source": "/feed",
+      "destination": "/feed.xml",
+      "permanent": true
+    },
+    {
       "source": "/projects/:path*",
       "destination": "https://archive.rishia.in/projects/:path*",
       "permanent": true

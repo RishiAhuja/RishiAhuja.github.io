@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "optimize:covers": "node scripts/optimize-covers.mjs",
+    "optimize:blurb-photos": "node scripts/optimize-blurb-photos.mjs",
     "dev": "node scripts/optimize-covers.mjs && astro dev --host 127.0.0.1 --port 4322",
     "build": "node scripts/optimize-covers.mjs && astro build && node scripts/verify-og.mjs && node scripts/verify-site.mjs && node scripts/test-motion.mjs && node scripts/verify-migration.mjs && node scripts/test-analytics.mjs && node scripts/test-blurbs.mjs",
     "preview": "astro preview --host 127.0.0.1 --port 4322",

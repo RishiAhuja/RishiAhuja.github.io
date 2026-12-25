@@ -1,7 +1,10 @@
 ---
 title: "Bits of Trust: The Elegance of AES"
 brief: "How AES encrypts a block, from S-boxes through the last round."
+search_title: "How AES Encryption Works, Step by Step"
+search_description: "How AES encrypts a block of data, from XOR and key expansion through SubBytes, ShiftRows, MixColumns and AddRoundKey, and on to CBC mode."
 dateAdded: 2025-04-01T00:00:00.000Z
+updated: 2026-12-25
 hashnodeUrl: "https://rishi2220.hashnode.dev/bits-of-trust-the-elegance-of-aes"
 readTimeInMinutes: 26
 cover: "clay"

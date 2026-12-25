@@ -1,7 +1,10 @@
 ---
 title: "Your Hardest \"Hello World!\": Text Rasterization #1"
 brief: "How TrueType fonts are parsed and pixels get onto the screen."
+search_title: "How TrueType Font Files Work, from Bitmaps to Glyphs"
+search_description: "How computers store letters, from bitmaps and vector outlines to the tables inside a TrueType font file, read byte by byte in C++."
 dateAdded: 2025-06-14T00:00:00.000Z
+updated: 2026-12-25
 hashnodeUrl: "https://rishi2220.hashnode.dev/your-hardest-hello-world-text-rasterization-1"
 readTimeInMinutes: 36
 cover: "blue"

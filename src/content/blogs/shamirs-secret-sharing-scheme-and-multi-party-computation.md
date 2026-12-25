@@ -1,7 +1,10 @@
 ---
 title: "Shamir's Secret Sharing Scheme and Multi Party Computation."
 brief: "Shamir’s secret sharing and multi-party computation for splitting a private key."
+search_title: "How Shamir's Secret Sharing Works, with Code in C"
+search_description: "How Shamir’s secret sharing splits a private key so that only enough shares can rebuild it, with the mathematics, code in C and multi-party computation."
 dateAdded: 2025-07-05T00:00:00.000Z
+updated: 2026-12-25
 hashnodeUrl: "https://rishi2220.hashnode.dev/shamirs-secret-sharing-scheme-and-multi-party-computation"
 readTimeInMinutes: 23
 cover: "lilac"

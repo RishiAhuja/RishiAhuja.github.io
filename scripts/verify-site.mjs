@@ -101,7 +101,11 @@ for (const file of paperFiles) {
   assert.ok(html.includes('<dt>ACM</dt>') && html.includes('<dt>APA</dt>'), `${slug}: missing plain-text citations`);
   assert.ok(!/<dd>[^<]*\bDr\./.test(html), `${slug}: citations must omit honorifics`);
   const acceptedOnly = /^  accepted_only: true$/m.test(await readFile(join('src/content/research', file), 'utf8'));
-  assert.equal(html.includes('name="citation_publication_date"'), !acceptedOnly, `${slug}: publication date must match the known record`);
+  // Google Scholar skips papers without a year. An accepted paper gives the year it is cited under and no more.
+  const scholarDate = html.match(/name="citation_publication_date" content="([^"]+)"/)?.[1];
+  const citedYear = html.match(/<dt>ACM<\/dt><dd>[^<]*?\b(20\d{2})\./)?.[1];
+  assert.ok(scholarDate?.startsWith(citedYear), `${slug}: Scholar year must match the visible citation`);
+  if (acceptedOnly) assert.equal(scholarDate, citedYear, `${slug}: publication date must match the known record`);
   if (acceptedOnly) {
     assert.ok(html.includes('"creativeWorkStatus":"Accepted"'));
     assert.ok(!html.includes('"datePublished"') && !html.includes('article:published_time'));
@@ -138,7 +142,8 @@ assert.equal(rows.length, updates.length - 8, 'Homepage must show the latest eig
 assert.ok(rows.every((row) => /\bhidden\b/.test(row[0])), 'Older updates must begin collapsed');
 const sitemap = await readFile(join(dist, 'sitemap.xml'), 'utf8');
 const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => new URL(match[1]).pathname);
-assert.equal(locations.length, 15 + paperFiles.length + publishedSlugs.length + blogFiles.length, 'Sitemap must match canonical published content');
+const workPaths = [...index.keys()].filter((path) => path.startsWith('/work/'));
+assert.equal(locations.length, 15 + workPaths.length + paperFiles.length + publishedSlugs.length + blogFiles.length, 'Sitemap must match canonical published content');
 assert.ok(locations.every((path) => path === '/' || !path.endsWith('/')), 'Sitemap URLs must not have trailing slashes');
 assert.deepEqual(locations.filter((path) => path.startsWith('/blurb/')).sort(), publishedSlugs.map((slug) => `/blurb/${slug}`).sort());
 assert.deepEqual(locations.filter((path) => /^\/writings\//.test(path)).sort(), blogFiles.map((file) => `/writings/${file.replace(/\.md$/, '')}`).sort(), 'Every article must be in the sitemap');
@@ -146,17 +151,34 @@ const feed = await readFile(join(dist, 'feed.xml'), 'utf8');
 assert.equal((feed.match(/<item>/g) || []).length, paperFiles.length + blogFiles.length + publishedSlugs.length, 'RSS must match papers, published articles and blurbs');
 assert.ok(index.get('/404').includes('noindex, follow'));
 // Work pages are linked from Side projects on the homepage, and nowhere else.
+// Search engines may list them, but the feed is for papers and writing.
 for (const [workPath] of index) {
   if (!workPath.startsWith('/work/')) continue;
   assert.ok(home.includes(`href="${workPath}"`), `${workPath}: must be listed under Side projects`);
-  assert.ok(!locations.includes(workPath), `${workPath}: unlisted work must stay out of the sitemap`);
-  assert.ok(!feed.includes(workPath), `${workPath}: unlisted work must stay out of RSS`);
+  assert.ok(locations.includes(workPath), `${workPath}: side projects must be in the sitemap`);
+  assert.ok(!feed.includes(workPath), `${workPath}: side projects must stay out of RSS`);
   for (const [otherPath, html] of index) {
     if (otherPath === '/' || otherPath.startsWith('/work/')) continue;
     assert.ok(!html.includes(`href="${workPath}"`), `${otherPath}: unexpected promotion of ${workPath}`);
   }
 }
 
+
+// Search results: every page needs its own title and a description of useful length.
+const searchText = new Map();
+for (const [path, html] of index) {
+  const pageTitle = html.match(/<title>([^<]+)<\/title>/)?.[1];
+  const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1].replace(/&#?\w+;/g, "'");
+  assert.ok(pageTitle && description, `${path}: missing title or description`);
+  assert.ok(!searchText.has(pageTitle) && !searchText.has(description), `${path}: title or description repeats ${searchText.get(pageTitle) ?? searchText.get(description)}`);
+  searchText.set(pageTitle, path).set(description, path);
+  if (/^\/pub\/./.test(path)) assert.ok(pageTitle.startsWith(html.match(/<h1>([^<]+)<\/h1>/)[1]), `${path}: search title must use the full paper title`);
+  if (/^\/writings\/./.test(path)) assert.ok(description.length >= 100 && description.length <= 170, `${path}: description is ${description.length} characters`);
+}
+for (const type of ['WebSite', 'ProfilePage', 'Person']) assert.ok(home.includes(`"@type":"${type}"`), `Homepage: missing ${type} schema`);
+// Blurb photos: run `npm run optimize:blurb-photos` after adding one. An unprocessed photo still works, but is heavy.
+const heavy = [...index].filter(([path]) => path.startsWith('/blurb/')).flatMap(([, html]) => [...html.matchAll(/<img\b[^>]*\ssrc="(https:[^"]+)"/g)].map((match) => match[1]));
+if (heavy.length) console.warn(`Warning: ${heavy.length} blurb photos have no lighter copy yet. Run npm run optimize:blurb-photos.`);
 
 // Blogs retain their original published estimates on detail and archive pages.
 const writingArchive = index.get('/writings');
