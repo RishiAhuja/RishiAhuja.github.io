@@ -56,7 +56,7 @@ proceedings: "Findings of WSDM 2027"
 status: "accepted"
 publication_note: "DoubtBench was accepted to Findings of WSDM 2027. We have not been able to secure funding for the required author registration. If the paper does not appear in the WSDM proceedings, we plan to submit it elsewhere."
 sort_date: 2026-11-03
-page_updated: 2026-12-25
+page_updated: 2026-12-26
 authors:
   - name: "Rishi Ahuja"
     email: "rishia.it.24@nitj.ac.in"
@@ -93,6 +93,10 @@ event:
     - label: "Visual Data Computing Group (VisDom)"
       url: "https://visdomlab.github.io/"
 links:
+  - label: "PDF"
+    url: "https://arxiv.org/pdf/2611.37318"
+  - label: "arXiv"
+    url: "https://arxiv.org/abs/2611.37318"
   - label: "Code"
     url: "https://github.com/RishiAhuja/ahuja2027doubtbench"
   - label: "Conference"
@@ -101,6 +105,7 @@ links:
   - label: "Lab"
     url: "https://visdomlab.github.io/"
 same_as:
+  - "https://arxiv.org/abs/2611.37318"
   - "https://github.com/RishiAhuja/ahuja2027doubtbench"
 bibtex: |
   @inproceedings{ahuja2027doubtbench,
@@ -108,6 +113,8 @@ bibtex: |
     author    = {Ahuja, Rishi and Dwivedi, Rajeev Ranjan and Kurmi, Vinod Kumar},
     booktitle = {Findings of WSDM 2027},
     year      = {2027},
-    note      = {Accepted for publication}
+    note      = {Accepted for publication},
+    eprint    = {2611.37318},
+    archivePrefix = {arXiv}
   }
 ---
