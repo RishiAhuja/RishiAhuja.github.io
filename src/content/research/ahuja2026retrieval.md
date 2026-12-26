@@ -62,7 +62,7 @@ proceedings: "ICLR 2026"
 status: "published"
 sort_date: 2026-03-02
 published_date: 2026-03-02
-page_updated: 2026-12-25
+page_updated: 2026-12-26
 authors:
   - name: "Rishi Ahuja"
     email: "rishia.it.24@nitj.ac.in"
@@ -106,6 +106,8 @@ links:
   - label: "OpenReview"
     url: "https://openreview.net/forum?id=Qj96MlCmZw"
     primary: true
+  - label: "PDF"
+    url: "https://arxiv.org/pdf/2605.08217"
   - label: "arXiv"
     url: "https://arxiv.org/abs/2605.08217"
   - label: "Poster"
@@ -127,6 +129,7 @@ bibtex: |
   }
 primary_url: "https://openreview.net/forum?id=Qj96MlCmZw"
 same_as:
+  - "https://arxiv.org/abs/2605.08217"
   - "https://openreview.net/forum?id=Qj96MlCmZw"
   - "https://iclr.cc/virtual/2026/10013856"
   - "https://github.com/RishiAhuja/ahuja2026retrieval"
