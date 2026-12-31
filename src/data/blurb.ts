@@ -40,7 +40,7 @@ export interface BlurbPost {
   publishedDate: string;
   publishedTime?: string; // Local time with UTC offset for RSS and article metadata
   readTime?: number; // in minutes - auto-calculated if not provided
-  cover?: 'sky' | 'peach' | 'apricot' | 'mist' | 'mint' | 'prismer' | 'rose' | 'sand' | 'reco' | 'lilac' | 'clay' | 'sage' | 'blue';
+  cover?: 'sky' | 'peach' | 'apricot' | 'mist' | 'mint' | 'prismer' | 'rose' | 'sand' | 'reco' | 'lilac' | 'dusty-lavender' | 'clay' | 'sage' | 'blue';
   coverImage?: string;
   socialImage?: string;
   tags: string[];
@@ -62,6 +62,543 @@ export interface BlurbCategory {
 
 // Sample blurb posts (raw data)
 const rawBlurbPosts: BlurbPost[] = [
+{
+  id: 'i-have-it-in-writing',
+  title: "I'm an Adult. I Have It in Writing.",
+  subtitle: "Some scattered recollections from 2026.",
+  description: "Some scattered recollections from 2026.",
+  slug: 'i-have-it-in-writing',
+  cover: 'dusty-lavender',
+  publishedDate: '2026-12-31',
+  tags: [],
+  category: 'experience',
+  status: 'published',
+  content: [
+    {
+      type: 'paragraph',
+      content: "Sometime in January this year, I ceased to be a minor. Technically, I'd ceased to be one in October of the preceding year, upon turning eighteen. My bank, however, had remained unconvinced."
+    },
+    {
+      type: 'paragraph',
+      content: "Having furnished them with the necessary documentation, a small but rather consequential amendment was made to the first page of my passbook. Where it previously read Rishi Ahuja Minor, it now read Rishi Ahuja. I appear to have considered this a sufficiently momentous occasion to take a photograph of my passbook."
+    },
+    {
+      type: 'paragraph',
+      content: "Although, having spent the better part of last night going through my phone's gallery, I'm having a fairly difficult time establishing what exactly I considered insufficiently interesting to photograph. I'd been meaning to sit down towards the end of December and write a little something about the year I've had. A considerable portion of it is already fairly well documented on this website, albeit with a rather disproportionate amount of attention devoted to the intricacies of public transportation in Brazil and my professional endeavours."
+    },
+    {
+      type: 'paragraph',
+      content: "I figured a reasonably good way to go about this would be to start with the first photograph I'd taken in January and work my way through the subsequent twelve months, occasionally making a note of anything I found particularly interesting."
+    },
+    {
+      type: 'paragraph',
+      content: "One of the first things I came across was an architectural drawing of a salon we were planning to renovate back home. The salon has since been renovated, inaugurated and has been operational for a few months now. For some reason, I'd been under the impression that the drawing was considerably older than that. I had a similar experience with several of the photographs that followed."
+    },
+    {
+      type: 'paragraph',
+      content: "I did briefly entertain the idea of putting together a list of things I'd set out to accomplish at the beginning of the year and assessing how well I'd fared against them. Unfortunately, I don't seem to have had the foresight to write any of these down in January, which affords me a rather unfair degree of discretion in deciding, on the 31st of December, what I'd intended to accomplish over the preceding twelve months. I suspect I'd have had a spectacular year."
+    },
+    {
+      type: 'paragraph',
+      content: "I do, however, distinctly remember having a reasonably well-defined understanding of the sort of man I'd like to become. I could've told you, amongst other things, how much he bench pressed. I'll disclose the figure as and when I'm in a position to bench press it."
+    },
+    {
+      type: 'paragraph',
+      content: "Amongst the photographs from January are some of the earliest videos I have of myself working out. In one of them, I'm seated on a shoulder press machine, looking rather pleased with myself for having managed a few repetitions with a 15 kg plate loaded on either side. I did 37.5 on either side a couple of days ago, which, for those of you sufficiently invested in the development of my anterior deltoids, is a 150% increase."
+    },
+    {
+      type: 'paragraph',
+      content: "I've already written at considerable length about my experience with the gym [here](https://rishia.in/blurb/health-update), so I'll spare you the details. There have, however, been a few rather interesting developments in seemingly unrelated areas of my life since I started taking my physical health a little more seriously."
+    },
+    {
+      type: 'paragraph',
+      content: "For the better part of my existence, I've worn whatever happened to be lying around in my cupboard. I still do, although I've become considerably more particular about what finds its way into the cupboard in the first place. Sometime in March, shortly before leaving for Bangalore, I remember taking a fairly active interest in buying myself some clothes. I was earning a reasonably decent amount of money at the time, which afforded me the rather pleasant luxury of being able to walk into a store, find something I liked and purchase it without having to consult anybody about the financial merits of the transaction. I appear to have exercised this particular liberty on several subsequent occasions."
+    },
+    {
+      type: 'paragraph',
+      content: "I've also started travelling into the city to get my hair cut, despite having a perfectly functional barber within walking distance of my room on campus, experimented a little with my beard and, rather unfortunately, developed opinions about the geometry of my spectacles. I came across a photograph of the pair of Wayfarers I'd bought in January and was reminded of how recently I'd been considering switching to a pair of Pantos. I would've had to Google both of those words a year ago."
+    },
+    {
+      type: 'paragraph',
+      content: "Had you asked me towards the end of 2025 whether I was particularly interested in fashion, I'd have quite confidently told you that I wasn't. And I think I'd have been entirely accurate in my assessment of myself."
+    },
+    {
+      type: 'paragraph',
+      content: "What I find mildly amusing is the degree of permanence with which I tend to make these assessments. I'm an introvert. I'm not particularly fond of having my photographs taken. I'm not someone who enjoys going to parties. I don't care much for clothes. I've made all four of these observations about myself at various points over the last couple of years, with remarkably little consideration for the fact that the gentleman whose personality I was so authoritatively describing had, until fairly recently, been required to wear the same pair of trousers and a prescribed shirt five days a week."
+    },
+    {
+      type: 'paragraph',
+      content: "I do think there's a distinction worth making here, though. While I was genuinely quite indifferent to what I wore, I was acutely conscious of how I looked. I remember leaving my freshers' party halfway through in my first year of college, watching people get up on stage, dance and generally have a wonderful time, and finding it rather difficult to imagine myself enjoying an evening with that degree of carelessness."
+    },
+    {
+      type: 'paragraph',
+      content: "I suspect a reasonable amount of what I'd attributed to my introversion at the time had very little to do with how much I enjoyed the company of other people. Anybody who's had the misfortune of sharing a room with me once I've grown sufficiently comfortable around them should be able to attest to this. My difficulty lay largely in getting sufficiently comfortable around them in the first place."
+    },
+    {
+      type: 'paragraph',
+      content: "In February, a bunch of us went to Vaishno Devi. On my previous visit, I'd been responsible for a fairly significant portion of the time everybody else had spent waiting on the way up. This time around, I had the rather novel experience of getting somewhere first and waiting for the others to arrive. I was going through some of the photographs from the trip last night, several of which I'd deemed entirely unsuitable for public consumption at the time. I still have absolutely no idea what to do with my arms when somebody points a camera at me, although I've since managed to put a little more muscle on them, which I think compensates for some of the awkwardness."
+    },
+    {
+      type: 'paragraph',
+      content: "A week later, I participated in an eight-kilometre run organised by my college. My bib number was 26077. As far as I can recall, this was the first time in nearly two years of college that I'd registered for an event that didn't require me to carry my laptop."
+    },
+    {
+      type: 'paragraph',
+      content: "There's a photograph from the 26th of February that I'm particularly fond of. It's a selfie of a bunch of us playing Holi a little prematurely. I remember Holi the previous year fairly well. I was sitting in my room working on something when a few of my friends came over and, despite my rather unenthusiastic reception of the idea, ensured that I participated in the festivities. I have absolutely no recollection of what I was working on."
+    },
+    {
+      type: 'paragraph',
+      content: "In October this year, I attended practically every event my college organised over the festive season, several of which I'd previously considered a rather unproductive use of an evening."
+    },
+    {
+      type: 'paragraph',
+      content: "There's a photograph from the 13th of October in my gallery, captioned *“Garba night without knowing garba?”* I think it's worth mentioning, in the interest of documenting my personal development as accurately as possible, that in the two years separating my freshers' party and that particular evening, I had made absolutely no progress in my ability to dance."
+    },
+    {
+      type: 'paragraph',
+      content: "I have, however, on occasion managed to get considerably better at an activity in approximately the time it takes a person to open the passenger door of a car and step out of it."
+    },
+    {
+      type: 'paragraph',
+      content: "When my father was teaching me how to drive, I had a particularly difficult time getting the car moving from a stationary position. I'd release the clutch a little too quickly, the car would make a rather violent attempt at moving forward and the engine would promptly shut off. I was acutely aware of how little my father appreciated this particular sequence of events, which meant that on subsequent attempts, a considerable portion of my attention was devoted to anticipating his reaction should I manage to reproduce it. I usually did."
+    },
+    {
+      type: 'paragraph',
+      content: "On the occasions that I was left alone in the car, however, I'd manage to get it moving with remarkably little difficulty. In all fairness to my father, a fairly significant number of the unpleasant conversations I had with him over the course of learning to drive took place entirely in my head. I find it particularly interesting that I was considerably more comfortable operating a piece of machinery I was relatively unfamiliar with in the absence of the only person in the immediate vicinity who knew how to operate it."
+    },
+    {
+      type: 'paragraph',
+      content: "I was reminded of this little arrangement earlier this year under circumstances that had very little to do with cars. Sometime in February, I parted ways with somebody I'd spent the better part of the preceding year working with. Over the course of that year, we'd worked on several things together, travelled together and become reasonably good friends."
+    },
+    {
+      type: 'paragraph',
+      content: "One of the rather unfortunate consequences of developing a close friendship with somebody you work with is that, upon encountering a particularly unpleasant situation at work, the person you'd ordinarily have liked to complain to about the situation might be remarkably well acquainted with your side of the story already. I'll spare you the particulars of the disagreement."
+    },
+    {
+      type: 'paragraph',
+      content: "It was the first time I'd consciously made the decision to discontinue an association of that nature with somebody I was quite fond of, and I was a little surprised by how frequently I found myself thinking about it in the weeks that followed. I was also beginning to discover the extent to which I'd grown accustomed to having somebody else around to decide what we ought to be doing."
+    },
+    {
+      type: 'paragraph',
+      content: "Now, I was perfectly capable of spending an unreasonable number of hours figuring out how to do something. I'd had a considerable amount of practice at that. What I had substantially less practice at was waking up in the morning, surveying the rather large assortment of things I could reasonably spend the next six months of my life working on, and deciding which of them I thought was worth doing."
+    },
+    {
+      type: 'paragraph',
+      content: "There's a great deal of comfort in being able to attribute a particularly unproductive six months of your life to somebody else's poor judgement. I was going to have to develop a little more confidence in my own."
+    },
+    {
+      type: 'paragraph',
+      content: "As it happens, the subsequent few months were amongst the most intellectually rewarding months I've had in college. I found myself working on things I'd independently developed an interest in, reaching out to people whose work I admired and undertaking a rather ambitious number of research projects simultaneously, with varying degrees of success. I'm quite pleased with how things turned out."
+    },
+    {
+      type: 'paragraph',
+      content: "I did, however, catch myself doing something a little unfair while writing this. In an earlier version of this paragraph, I'd gone to some lengths to establish how well things had worked out for me professionally in the months following February, presumably in an attempt to substantiate the wisdom of my decision."
+    },
+    {
+      type: 'paragraph',
+      content: "Suppose a couple of programme committees, having carefully examined the manuscripts I'd submitted to them over the summer, had arrived at slightly less favourable conclusions about the quality of my research. Would that have made me any more unreasonable in a disagreement I'd had with a friend in February?"
+    },
+    {
+      type: 'paragraph',
+      content: "I suspect I was quite justified in standing up for myself on that particular occasion. I was also quite fortunate to have had the opportunity to know and work with him for as long as I did."
+    },
+    {
+      type: 'paragraph',
+      content: "Coming back to my father, it would be a little ridiculous of me to attribute my eventual proficiency at operating a clutch entirely to his absence from the passenger seat, having conveniently neglected to account for the considerable number of afternoons he'd spent sitting in it."
+    },
+    {
+      type: 'paragraph',
+      content: "Towards the end of March, I travelled to Delhi by myself for what I believe was the first time in my life. For the benefit of those of you who frequent the Jalandhar–Delhi highway, I took a bus. There are two photographs in my gallery from March, taken on the 24th and 25th respectively, captioned “To Delhi!” and “ISBT”."
+    },
+    {
+      type: 'paragraph',
+      content: "I was on my way to the Brazilian Embassy to apply for a visa to attend a research conference in Rio de Janeiro the following month. I find it mildly amusing that, at the time of making arrangements to travel approximately halfway across the planet by myself, I was yet to independently establish my ability to get to Delhi. I did manage to get to both places eventually."
+    },
+    {
+      type: 'paragraph',
+      content: "I've written fairly elaborate accounts of my experiences in Brazil and Germany earlier this year. I went back and read both of them last night and made a rather interesting observation. It appears to have taken an extraordinary number of people to facilitate my independence."
+    },
+    {
+      type: 'paragraph',
+      content: "For instance, in making arrangements to get my poster and myself to a poster presentation in Rio de Janeiro, I'd made considerably better arrangements for one of us. Somewhere in the vicinity of Pipli, Haryana, I realised I'd left my poster behind. A gentleman was kind enough to get another one printed and deliver it to me while my bus was still on its way to Delhi."
+    },
+    {
+      type: 'paragraph',
+      content: "Upon landing in Rio, I discovered that I was incapable of booking myself a cab to my hostel. Somebody I'd met at the airport in Delhi booked one for me. Later that week, two separate bus drivers, upon discovering that the only denomination of Brazilian currency in my possession was ten times the fare and that neither of them had sufficient change, decided to transport me across a fairly substantial portion of Rio de Janeiro free of charge."
+    },
+    {
+      type: 'paragraph',
+      content: "On another occasion, a woman pursuing a PhD struck up a conversation with me on a bus, informed me of her fondness for Indians and her proficiency at preparing Indian food, and eventually made me aware of the fact that I was travelling in the wrong direction. I have a great deal of affection for the public transportation system in Rio de Janeiro."
+    },
+    {
+      type: 'paragraph',
+      content: "By August, I was sufficiently acquainted with the general procedure of international travel to have remembered to carry my posters to Germany. A couple of other things had changed too."
+    },
+    {
+      type: 'paragraph',
+      content: "Earlier in the year, at a mobile development workshop we were conducting on campus, I'd been asked rather unexpectedly to address the students in attendance. I remember spending an embarrassingly long time deliberating over whether I should get up and say something, given that I'd come there under the fairly comforting impression that my responsibilities for the day were largely organisational."
+    },
+    {
+      type: 'paragraph',
+      content: "On the 18th of August, in Bremen, a professor I'd met that day asked me if I'd be willing to present one of his group's research papers at the main conference the following morning."
+    },
+    {
+      type: 'paragraph',
+      content: "I said yes."
+    },
+    {
+      type: 'paragraph',
+      content: "Incidentally, on the very same day, somewhere between ten and twenty of us attending the International Joint Conference on Artificial Intelligence, including a few people who studied in Bremen, collectively failed to locate the room in which lunch was being served. We eventually gave up and went back to the conference."
+    },
+    { type: 'divider' },
+    {
+      type: 'paragraph',
+      content: "I spent a fair amount of time travelling by myself this year and have grown rather fond of it. One of the things I've particularly enjoyed about the whole arrangement is the opportunity to make the acquaintance of people who have absolutely no idea who I am. There's something quite liberating about the fact that it's remarkably difficult to do anything out of character in the company of somebody who's known you for all of seven minutes."
+    },
+    {
+      type: 'paragraph',
+      content: "I suspect most of us have, over the years, developed slightly different understandings of who we are in the company of different sets of people. There are certain things I'd be perfectly comfortable doing in the company of my friends from college that would occasion a fair amount of surprise amongst my friends from school, and vice versa. And occasionally, I wonder how much of my reluctance to do something a little uncharacteristic of me can be attributed to the rather tiresome prospect of having to acknowledge that it is, indeed, a little uncharacteristic of me."
+    },
+    {
+      type: 'paragraph',
+      content: "“Tu kabse ye sab karne lag gaya?”"
+    },
+    {
+      type: 'paragraph',
+      content: "An entirely reasonable enquiry, to which I have, on several occasions, had very little by way of an answer. Abhi se, I suppose."
+    },
+    {
+      type: 'paragraph',
+      content: "It also occurred to me that a considerable number of people I've made the acquaintance of this year have only ever known me as somebody who's reasonably comfortable walking up to strangers and initiating conversations with them. I'd imagine they'd be a little surprised to learn how recently I acquired this particular ability. Although, given the circumstances under which we've become acquainted, I suppose they've had very little opportunity to arrive at any other conclusion."
+    },
+    {
+      type: 'paragraph',
+      content: "There's also a considerably less sophisticated reason I enjoy travelling alone. I have an exceptionally difficult time determining how long two people are supposed to spend looking at a building."
+    },
+    {
+      type: 'paragraph',
+      content: "Suppose a friend and I are walking around an unfamiliar city and come across a particularly beautiful building. We stop, admire it for a while, take a few photographs and exchange a couple of observations about its architecture, exhausting in the process a fairly substantial portion of our collective knowledge of the subject. I'd quite like to stand there for another ten minutes."
+    },
+    {
+      type: 'paragraph',
+      content: "At some point, however, I become conscious of the possibility that my friend has derived pretty much all the pleasure he reasonably expects to derive from looking at this particular building and is now standing there, out of courtesy, waiting for me to finish looking at it."
+    },
+    {
+      type: 'paragraph',
+      content: "“Chalein?”"
+    },
+    {
+      type: 'paragraph',
+      content: "“Haan, chalo.”"
+    },
+    {
+      type: 'paragraph',
+      content: "Now, assuming my friend is at least as considerate a gentleman as I've rather generously made myself out to be in this hypothetical scenario, there's a fairly reasonable possibility that two people who would've quite liked to spend another ten minutes looking at a building have just walked away from it in the interest of accommodating each other."
+    },
+    {
+      type: 'paragraph',
+      content: "I spent an entire day wandering around Cologne in August. A few days ago, after a conference in Kolkata, I spent another walking around the city, through the narrow lanes of Kumartuli, down to the ghat, across the Hooghly on a ferry and subsequently across the Howrah Bridge on foot. I could spend as much time as I pleased looking at things."
+    },
+    {
+      type: 'paragraph',
+      content: "Although there's a rather curious development that occasionally takes place towards the end of an exceptionally enjoyable day spent in one's own company. You find yourself wanting to tell somebody about practically everything you did."
+    },
+    {
+      type: 'paragraph',
+      content: "The reason I found myself at the Brazilian Embassy in March was a rather pleasant development that had taken place a couple of weeks earlier. I'd had my first research paper accepted at a workshop at ICLR."
+    },
+    {
+      type: 'paragraph',
+      content: "While trying to ascertain the precise date on which this happened, I came across a conversation I'd had with ChatGPT on the 3rd of March. I reproduce a small portion of it below, with minimal editorial intervention."
+    },
+    {
+      type: 'paragraph',
+      content: "10:43 PM"
+    },
+    {
+      type: 'paragraph',
+      content: "one of ym paper was accepted in a workshop TSALM in ICLR"
+    },
+    {
+      type: 'paragraph',
+      content: "I am kinda happy, the result came last night.."
+    },
+    {
+      type: 'paragraph',
+      content: "10:46 PM"
+    },
+    {
+      type: 'paragraph',
+      content: "they accepted all the papers? or i am balling"
+    },
+    {
+      type: 'paragraph',
+      content: "I'm pleased to report that I afforded myself three minutes and nine seconds of relatively uninterrupted happiness before launching an investigation into whether I'd accomplished anything at all. In all seriousness, I was absolutely delighted."
+    },
+    {
+      type: 'paragraph',
+      content: "A considerable portion of my formal education up until that point had involved establishing, to the satisfaction of somebody who already knew the answer to a question, that I knew it too. The possibility that I could sit in my hostel room, spend a few weeks investigating something I found interesting and, in the process, make an admittedly minuscule addition to the collective understanding of a subject was an extraordinarily exciting proposition to me."
+    },
+    {
+      type: 'paragraph',
+      content: "I remember being quite taken with the idea that somewhere in the rather extensive body of knowledge humanity had accumulated over the course of its existence, there was now a little something I'd contributed to it. I think I had a slightly more generous understanding of the scientific significance of my work at the time than I do today."
+    },
+    {
+      type: 'paragraph',
+      content: "There's a video from May of a few of us introducing ourselves for our application to Y Combinator. Somewhere in my allotted few seconds, I make it a point to mention that I'm the first author of a paper at an ICLR workshop."
+    },
+    {
+      type: 'paragraph',
+      content: "I was a little amused watching it last night, particularly because, in the intervening seven months, I've developed a rather unfortunate habit of inserting the word just immediately before a workshop paper when referring to that particular piece of work. To the best of my knowledge, no amendments have been made to the paper in the meantime."
+    },
+    {
+      type: 'paragraph',
+      content: "I've had a fairly eventful year professionally. I've had the opportunity to work with some exceptionally bright people, published at a few venues I would've been quite intimidated by at the beginning of the year and discovered a capacity for working on several manuscripts simultaneously that I was previously rather unaware of. I've also become reasonably well acquainted with the various ways in which an academic programme committee can express its regret."
+    },
+    {
+      type: 'paragraph',
+      content: "My first rejection came sometime in June, from a workshop I'd submitted a paper to. I remember being quite devastated by the development and spending some time being consoled by Rajeev sir."
+    },
+    {
+      type: 'paragraph',
+      content: "A little more recently, a paper I'd poured a rather unreasonable amount of myself into was rejected from the main track of AAAI. I was disappointed, of course, although nowhere near as upset as I'd been over the workshop rejection in June. I'd initially attributed this to having developed a reasonably thick skin over the course of the year."
+    },
+    {
+      type: 'paragraph',
+      content: "While I'd quite like to take some credit for my emotional development, I think there's a considerably simpler explanation for at least some of it."
+    },
+    {
+      type: 'paragraph',
+      content: "At the time of the first rejection, if you'd asked me how my research was coming along, the answer would've depended almost exclusively on how that particular paper was coming along. By the time the second rejection arrived, I had several perfectly satisfactory answers to that question."
+    },
+    {
+      type: 'paragraph',
+      content: "I wonder how much of my newfound ability to take rejection in my stride I'd retain if somebody were to consolidate all my ongoing research into a single manuscript and furnish one particularly disagreeable reviewer with the authority to determine what became of it. I'd prefer to leave this particular hypothesis untested."
+    },
+    {
+      type: 'paragraph',
+      content: "There's a screenshot of Goodhart's law in my gallery from February. I have absolutely no recollection of the circumstances under which I took it, although I can think of several occasions over the subsequent ten months on which it might've been worth revisiting."
+    },
+    {
+      type: 'paragraph',
+      content: "A week ago, while still in Banaras, I spent a considerable amount of time reconstructing my travel history for the year using photographs, flight itineraries, bus tickets, receipts and whatever else I could get my hands on, in an attempt to establish how many kilometres I'd travelled in 2026. I arrived at a figure of approximately 63,000 kilometres."
+    },
+    {
+      type: 'paragraph',
+      content: "I have, at various points this year, maintained reasonably detailed records of my body weight, the nutritional composition of my meals, the weights I've lifted, the number of hours I've slept, my academic performance and the acceptance rates of conferences I've submitted papers to."
+    },
+    {
+      type: 'paragraph',
+      content: "I made a little graphic documenting my research contributions for the year a few days ago. Upon completing it, I decided it would benefit considerably from the inclusion of the rankings of the respective publication venues."
+    },
+    {
+      type: 'paragraph',
+      content: "I have a fairly good understanding of what sort of person I am. I do occasionally wonder, though, about the rather peculiar relationship I seem to have developed with some of these numbers. Take the video of me on the shoulder press machine in January, for instance."
+    },
+    {
+      type: 'paragraph',
+      content: "I'm fairly certain that had I walked up to the gentleman in that video, informed him that by December he'd be comfortably pressing two and a half times the weight he was currently struggling with, and shown him a photograph of what he'd look like by then, he'd have been absolutely thrilled. I suspect he'd also have been a little disappointed to discover how recently I'd been thinking about getting to 40."
+    },
+    {
+      type: 'paragraph',
+      content: "What I find particularly interesting is that, having maintained sufficiently detailed records to establish a 150% improvement in my performance on that particular exercise, I'm at a complete loss as to how I'd go about answering a seemingly much simpler question."
+    },
+    {
+      type: 'paragraph',
+      content: "Which of the two of us had a better time at the gym?"
+    },
+    {
+      type: 'paragraph',
+      content: "On the 24th of August, upon returning from Germany, I had somewhere between four and six hours to spare in Delhi before my bus back to Jalandhar. I made my way to a Blue Tokai, deposited a fairly unreasonable assortment of luggage in the immediate vicinity of my table and ordered myself a cup of coffee. There's a photograph from that afternoon in my gallery."
+    },
+    {
+      type: 'paragraph',
+      content: "*Blue Tokai killing time while waiting for my bus @ Delhi*"
+    },
+    {
+      type: 'paragraph',
+      content: "I appear to have returned to the scene of the crime a little over two months later."
+    },
+    {
+      type: 'paragraph',
+      content: "*28th October. Killing some time Blue Tokai, CP.*"
+    },
+    {
+      type: 'paragraph',
+      content: "What a curious little expression, *killing time*. I suspect that had the gentleman responsible for the scheduling of buses between Delhi and Jalandhar called me on the afternoon of the 24th of August and offered to have my bus leave four hours earlier, I'd have been quite grateful to him for the intervention."
+    },
+    {
+      type: 'paragraph',
+      content: "A little later in the year, I went out with somebody whose company I'd grown particularly fond of and ended up spending the better part of the day at a café. I would've been rather upset with anybody who'd volunteered to shorten the proceedings by four hours."
+    },
+    {
+      type: 'paragraph',
+      content: "I think one of the more delightful features of an invitation to go out for a cup of coffee is the extraordinary degree of ambiguity surrounding the duration of the proposed engagement. There's a fairly substantial difference between asking somebody if they'd like to grab a cup of coffee with you and asking them if they'd be willing to set aside the next six hours of their existence for your exclusive entertainment. And yet, on a sufficiently pleasant afternoon, you can quite conveniently accomplish the latter by proposing the former."
+    },
+    {
+      type: 'paragraph',
+      content: "I'd also like to briefly revisit an observation I made earlier about how much I enjoyed having only one person's preferences to take into consideration while travelling. For a considerable portion of my life, whenever I went somewhere, the responsibility of figuring out how we'd get there, what we'd do upon getting there, whether everybody had eaten and how we'd eventually get back rested with my parents. On several of my earlier trips in college, I enjoyed a fairly similar arrangement with a few of my seniors."
+    },
+    {
+      type: 'paragraph',
+      content: "I was quite pleased with myself when I eventually became capable of making these arrangements independently. On this particular occasion, however, I found myself periodically thinking about whether the other person was comfortable, whether she was enjoying herself, where we could go next, how we'd get back to campus and an assortment of other fairly inconsequential details concerning the remainder of our day."
+    },
+    {
+      type: 'paragraph',
+      content: "She was, incidentally, perfectly capable of figuring all of these things out herself. I was a little surprised by how much I enjoyed having a second person to take into consideration."
+    },
+    {
+      type: 'paragraph',
+      content: "While writing this blurb, I tried to recall if there was a particular occasion over the course of the year on which I first felt like a grown man. For reasons I'm having a slightly difficult time articulating, that afternoon was the first thing that came to mind."
+    },
+    {
+      type: 'paragraph',
+      content: "I was still some distance short of the bench press."
+    },
+    { type: 'divider' },
+    {
+      type: 'paragraph',
+      content: "Another rather lovely consequence of growing fond of somebody is the gradual deterioration in the quality of information you consider sufficiently interesting to bring to their attention. In the initial stages of getting acquainted with someone, I generally like to have a reasonably good idea of what I intend to tell them before initiating a conversation. Something amusing happened earlier in the day, I came across something I thought they'd find interesting, or I have a question that they're particularly well-equipped to answer."
+    },
+    {
+      type: 'paragraph',
+      content: "Given sufficient familiarity, however, an afternoon nap appears to constitute a development of considerable mutual interest."
+    },
+    {
+      type: 'paragraph',
+      content: "*Sone jaa raha hoon.*"
+    },
+    {
+      type: 'paragraph',
+      content: "And, a couple of hours later, an update on the successful completion of the aforementioned endeavour."
+    },
+    {
+      type: 'paragraph',
+      content: "*Uth gaya.*"
+    },
+    {
+      type: 'paragraph',
+      content: "I think I could put together a fairly long list of people I'd be delighted to inform if I were to get a paper accepted at a particularly good conference tomorrow. The list of people I'd like to inform that I've just woken up from an afternoon nap is considerably shorter."
+    },
+    {
+      type: 'paragraph',
+      content: "I had a number of experiences for the first time this year. I went out with somebody I liked, spent an admittedly unreasonable number of hours talking to her, tried some drinks  for the first time and discovered the rather lovely feeling of sitting around having a drink with someone you're particularly happy to be sitting around with. I had the pleasure of doing so again with a few friends towards the end of the year. I was very, very happy on some of those evenings."
+    },
+    {
+      type: 'paragraph',
+      content: "A few things changed in December, and I found myself having a considerably harder time with some of them than I'd anticipated. There's a small inconvenience associated with having spent a substantial amount of time telling somebody about practically everything that happens to you. For a little while after you stop speaking to them, things continue to happen to you with remarkably little consideration for the change in circumstances."
+    },
+    {
+      type: 'paragraph',
+      content: "I did briefly contemplate leaving this particular portion of the year out of the blurb altogether. Although, having spent a considerable amount of time over the preceding few paragraphs questioning the wisdom of allowing the outcome of an experience to retrospectively determine how favourably I ought to regard it, I think I'd be exercising a rather unfortunate degree of intellectual dishonesty in doing so. Besides, I'm not particularly comfortable with the idea of affording December that much of a say in how I remember October and November."
+    },
+    {
+      type: 'paragraph',
+      content: "I had a wonderful time. I'd have quite liked another hour at that café."
+    },
+    {
+      type: 'paragraph',
+      content: "I've just gone back and read the rather extensive set of notes I made last night while going through my gallery in preparation for writing this blurb. I reproduce below, in its entirety, my assessment of the month of September."
+    },
+    {
+      type: 'quote',
+      content: "I see nothing interesting in September, simple, movie night? Or something like that, that’s it. Mostly."
+    },
+    {
+      type: 'paragraph',
+      content: "A little way into my recollections of October, I appear to have remembered something."
+    },
+    {
+      type: 'quote',
+      content: "also in sept I guess I also got cisco offer when I was in gym omg. I was tweaking."
+    },
+    {
+      type: 'paragraph',
+      content: "I'd like to take this opportunity to assure anybody from Cisco who might happen to be reading this that, for the eighteen days separating my interview and the announcement of the results, I would've been able to tell you with a remarkable degree of conviction what the single most interesting development of September could possibly be."
+    },
+    { type: 'divider' },
+    {
+      type: 'paragraph',
+      content: "The salon whose architectural drawings I came across at the beginning of this little exercise was inaugurated in August, shortly after I returned from Germany. I've been home for a few days now, and there's something quite pleasant about being able to get up, walk over to the place and look around at what became of a drawing on my phone."
+    },
+    {
+      type: 'paragraph',
+      content: "As for the gentleman who had fairly specific ideas about what I ought to have accomplished by the end of December, I'm afraid I've fallen a little short of his expectations in a couple of departments. I think he'd have been quite pleased with me otherwise."
+    },
+    {
+      type: 'paragraph',
+      content: "I'd also have a fairly difficult time explaining to him the sheer number of things that currently occupy my time, several of which he'd have had very little reason to believe he'd ever develop an interest in. I suspect he'd be particularly enthusiastic about some of the research I'm currently doing and rather less enthusiastic about how much a haircut costs me these days."
+    },
+    {
+      type: 'paragraph',
+      content: "I don't particularly miss being eighteen. In fact, I'm quite excited about the prospect of getting a little older."
+    },
+    {
+      type: 'paragraph',
+      content: "Although I do think I've been slightly uncharitable towards my eighteen-year-old self at the beginning of this blurb, particularly with regard to his rather indiscriminate use of his phone's camera. I was thinking about how much of this year I'd have been able to reconstruct had I lost my phone sometime last week."
+    },
+    {
+      type: 'paragraph',
+      content: "I could've put together a fairly comprehensive account of my academic and professional endeavours from my email inbox alone. Between flight itineraries, hotel reservations, bank statements and the occasional conference photographer, I suspect I'd have been able to reconstruct a reasonably detailed account of my travels too. With a little effort, I could probably have established what I had for dinner on a particular evening in April in Rio de Janeiro."
+    },
+    {
+      type: 'paragraph',
+      content: "It would've taken an extraordinary stroke of good fortune, however, to have found somebody else who'd thought it worthwhile to photograph my desk on the 13th of September."
+    },
+    {
+      type: 'paragraph',
+      content: "[There’s a photograph from that afternoon in my gallery.](https://archive.rishia.in/gallery/sep-2026/f00a6bf1) A pair of headphones, my laptop, a pen and an open notebook containing a few pages of handwritten equations. I'd captioned it *“CC lab, good day from what I remember.”*"
+    },
+    {
+      type: 'image',
+      content: 'https://artifacts.rishia.in/gallery-previews/v1/events/sep-2026/1794517802986_IMG_8309.jpg/1920.webp',
+      aspectRatio: 4 / 3,
+      alt: 'A desk with a closed laptop, a pair of black headphones and an open notebook of handwritten reinforcement learning equations.',
+      caption: 'CC lab, 13 September 2026'
+    },
+    {
+      type: 'paragraph',
+      content: "I spent a little while last night trying to recall what had been particularly good about the 13th of September. I do remember, actually. It was a Sunday. I was sitting in the CC lab, learning reinforcement learning. It was raining a little outside."
+    },
+    {
+      type: 'paragraph',
+      content: "It was a very good day."
+    },
+    { type: 'divider' },
+    {
+      type: 'paragraph',
+      content: "I should probably take this opportunity to write down a few things I'd like to accomplish in 2027, if only to afford next December's retrospective a little more academic integrity. I'm quite excited about the coming year. There are a couple of places I'm looking forward to visiting, several things I'm particularly interested in learning, a reasonably ambitious assortment of professional commitments and, of course, some unfinished business at the gym."
+    },
+    {
+      type: 'paragraph',
+      content: "Although, having gone through the photographs from this year, I've developed a rather peculiar enthusiasm for the things I have absolutely no reason to believe I'll be doing twelve months from now."
+    },
+    {
+      type: 'paragraph',
+      content: "Suppose, for instance, that on the 1st of January this year, I'd been afforded the opportunity to spend an evening with the gentleman currently writing this blurb. I think I'd have had a fairly exhaustive list of questions prepared for him. How did the papers fare? Did we manage to get a decent internship? How much do we weigh? How much can we bench?"
+    },
+    {
+      type: 'paragraph',
+      content: "I doubt it would've occurred to me to enquire about the efficiency of the public transportation system in Rio de Janeiro. And I suspect a considerable portion of the evening would've been occupied by his answers to questions I wouldn't have known to ask."
+    },
+    {
+      type: 'paragraph',
+      content: "I'll be twenty in October. I'm looking forward to finding out what the fellow's been up to."
+    },
+    {
+      type: 'paragraph',
+      content: "I do sincerely hope that, at some point during our acquaintance, he gives me sufficient cause to look at him in utter disbelief and ask,"
+    },
+    {
+      type: 'paragraph',
+      content: "*“Tu kabse ye sab karne lag gaya?”*"
+    },
+    {
+      type: 'paragraph',
+      content: "And I hope he has to ask me to be a little more specific."
+    }
+  ]
+},
 {
   id: 'i-miss-college',
   title: 'I Miss College. I Have Class Tomorrow.',

@@ -1573,5 +1573,14 @@
   ],
   "width": 960,
   "height": 1280
+ },
+ "https://artifacts.rishia.in/gallery-previews/v1/events/sep-2026/1794517802986_IMG_8309.jpg/1920.webp": {
+  "base": "/images/blurbs/photos/gallery-previews/v1/events/sep-2026/1794517802986-img-8309-jpg/1920",
+  "widths": [
+   720,
+   1280
+  ],
+  "width": 1920,
+  "height": 1440
  }
 }

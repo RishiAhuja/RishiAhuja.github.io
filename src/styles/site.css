@@ -77,6 +77,7 @@
   --cover-prismer: #e2a3a3;
   --cover-reco: #fedfe1;
   --cover-lilac: #e4c5dc;
+  --cover-dusty-lavender: #c49fb7;
   --cover-clay: #e8c4c0;
   --cover-sage: #c5d5c0;
   --cover-citron: #eef0c5;
@@ -420,6 +421,8 @@ html { scroll-padding-top: 5.5rem; }
 .project-hero-cover.reco { background: var(--cover-reco); }
 .project-cover.lilac,
 .project-hero-cover.lilac { background: var(--cover-lilac); }
+.project-cover.dusty-lavender,
+.project-hero-cover.dusty-lavender { background: var(--cover-dusty-lavender); }
 .project-cover.clay,
 .project-hero-cover.clay { background: var(--cover-clay); }
 .project-cover.sage,
@@ -731,6 +734,7 @@ html { scroll-padding-top: 5.5rem; }
 .writing-hero.sand { background: var(--cover-sand); }
 .writing-hero.reco { background: var(--cover-reco); }
 .writing-hero.lilac { background: var(--cover-lilac); }
+.writing-hero.dusty-lavender { background: var(--cover-dusty-lavender); }
 .writing-hero.clay { background: var(--cover-clay); }
 .writing-hero.sage { background: var(--cover-sage); }
 .writing-hero.blue { background: var(--cover-blue); }
@@ -746,6 +750,7 @@ body.cover-sand { --page-accent: #7a5c32; --cover-fill: var(--cover-sand); }
 body.cover-reco { --page-accent: #8a4450; --cover-fill: var(--cover-reco); }
 body.cover-lavender { --page-accent: #66547f; --cover-fill: var(--cover-lavender); }
 body.cover-lilac { --page-accent: #7a4470; --cover-fill: var(--cover-lilac); }
+body.cover-dusty-lavender { --page-accent: #5c2d4e; --cover-fill: var(--cover-dusty-lavender); }
 body.cover-clay { --page-accent: #8a4a42; --cover-fill: var(--cover-clay); }
 body.cover-sage { --page-accent: #4a6a44; --cover-fill: var(--cover-sage); }
 body.cover-citron { --page-accent: #5a6224; --cover-fill: var(--cover-citron); }
