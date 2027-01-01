@@ -427,75 +427,75 @@ const rawBlurbPosts: BlurbPost[] = [
       type: 'paragraph',
       content: "What a curious little expression, *killing time*. I suspect that had the gentleman responsible for the scheduling of buses between Delhi and Jalandhar called me on the afternoon of the 24th of August and offered to have my bus leave four hours earlier, I'd have been quite grateful to him for the intervention."
     },
-    {
-      type: 'paragraph',
-      content: "A little later in the year, I went out with somebody whose company I'd grown particularly fond of and ended up spending the better part of the day at a café. I would've been rather upset with anybody who'd volunteered to shorten the proceedings by four hours."
-    },
-    {
-      type: 'paragraph',
-      content: "I think one of the more delightful features of an invitation to go out for a cup of coffee is the extraordinary degree of ambiguity surrounding the duration of the proposed engagement. There's a fairly substantial difference between asking somebody if they'd like to grab a cup of coffee with you and asking them if they'd be willing to set aside the next six hours of their existence for your exclusive entertainment. And yet, on a sufficiently pleasant afternoon, you can quite conveniently accomplish the latter by proposing the former."
-    },
-    {
-      type: 'paragraph',
-      content: "I'd also like to briefly revisit an observation I made earlier about how much I enjoyed having only one person's preferences to take into consideration while travelling. For a considerable portion of my life, whenever I went somewhere, the responsibility of figuring out how we'd get there, what we'd do upon getting there, whether everybody had eaten and how we'd eventually get back rested with my parents. On several of my earlier trips in college, I enjoyed a fairly similar arrangement with a few of my seniors."
-    },
-    {
-      type: 'paragraph',
-      content: "I was quite pleased with myself when I eventually became capable of making these arrangements independently. On this particular occasion, however, I found myself periodically thinking about whether the other person was comfortable, whether she was enjoying herself, where we could go next, how we'd get back to campus and an assortment of other fairly inconsequential details concerning the remainder of our day."
-    },
-    {
-      type: 'paragraph',
-      content: "She was, incidentally, perfectly capable of figuring all of these things out herself. I was a little surprised by how much I enjoyed having a second person to take into consideration."
-    },
-    {
-      type: 'paragraph',
-      content: "While writing this blurb, I tried to recall if there was a particular occasion over the course of the year on which I first felt like a grown man. For reasons I'm having a slightly difficult time articulating, that afternoon was the first thing that came to mind."
-    },
-    {
-      type: 'paragraph',
-      content: "I was still some distance short of the bench press."
-    },
+    // {
+    //   type: 'paragraph',
+    //   content: "A little later in the year, I went out with somebody whose company I'd grown particularly fond of and ended up spending the better part of the day at a café. I would've been rather upset with anybody who'd volunteered to shorten the proceedings by four hours."
+    // },
+    // {
+    //   type: 'paragraph',
+    //   content: "I think one of the more delightful features of an invitation to go out for a cup of coffee is the extraordinary degree of ambiguity surrounding the duration of the proposed engagement. There's a fairly substantial difference between asking somebody if they'd like to grab a cup of coffee with you and asking them if they'd be willing to set aside the next six hours of their existence for your exclusive entertainment. And yet, on a sufficiently pleasant afternoon, you can quite conveniently accomplish the latter by proposing the former."
+    // },
+    // {
+    //   type: 'paragraph',
+    //   content: "I'd also like to briefly revisit an observation I made earlier about how much I enjoyed having only one person's preferences to take into consideration while travelling. For a considerable portion of my life, whenever I went somewhere, the responsibility of figuring out how we'd get there, what we'd do upon getting there, whether everybody had eaten and how we'd eventually get back rested with my parents. On several of my earlier trips in college, I enjoyed a fairly similar arrangement with a few of my seniors."
+    // },
+    // {
+    //   type: 'paragraph',
+    //   content: "I was quite pleased with myself when I eventually became capable of making these arrangements independently. On this particular occasion, however, I found myself periodically thinking about whether the other person was comfortable, whether she was enjoying herself, where we could go next, how we'd get back to campus and an assortment of other fairly inconsequential details concerning the remainder of our day."
+    // },
+    // {
+    //   type: 'paragraph',
+    //   content: "She was, incidentally, perfectly capable of figuring all of these things out herself. I was a little surprised by how much I enjoyed having a second person to take into consideration."
+    // },
+    // {
+    //   type: 'paragraph',
+    //   content: "While writing this blurb, I tried to recall if there was a particular occasion over the course of the year on which I first felt like a grown man. For reasons I'm having a slightly difficult time articulating, that afternoon was the first thing that came to mind."
+    // },
+    // {
+    //   type: 'paragraph',
+    //   content: "I was still some distance short of the bench press."
+    // },
     { type: 'divider' },
-    {
-      type: 'paragraph',
-      content: "Another rather lovely consequence of growing fond of somebody is the gradual deterioration in the quality of information you consider sufficiently interesting to bring to their attention. In the initial stages of getting acquainted with someone, I generally like to have a reasonably good idea of what I intend to tell them before initiating a conversation. Something amusing happened earlier in the day, I came across something I thought they'd find interesting, or I have a question that they're particularly well-equipped to answer."
-    },
-    {
-      type: 'paragraph',
-      content: "Given sufficient familiarity, however, an afternoon nap appears to constitute a development of considerable mutual interest."
-    },
-    {
-      type: 'paragraph',
-      content: "*Sone jaa raha hoon.*"
-    },
-    {
-      type: 'paragraph',
-      content: "And, a couple of hours later, an update on the successful completion of the aforementioned endeavour."
-    },
-    {
-      type: 'paragraph',
-      content: "*Uth gaya.*"
-    },
-    {
-      type: 'paragraph',
-      content: "I think I could put together a fairly long list of people I'd be delighted to inform if I were to get a paper accepted at a particularly good conference tomorrow. The list of people I'd like to inform that I've just woken up from an afternoon nap is considerably shorter."
-    },
-    {
-      type: 'paragraph',
-      content: "I had a number of experiences for the first time this year. I went out with somebody I liked, spent an admittedly unreasonable number of hours talking to her, tried some drinks  for the first time and discovered the rather lovely feeling of sitting around having a drink with someone you're particularly happy to be sitting around with. I had the pleasure of doing so again with a few friends towards the end of the year. I was very, very happy on some of those evenings."
-    },
-    {
-      type: 'paragraph',
-      content: "A few things changed in December, and I found myself having a considerably harder time with some of them than I'd anticipated. There's a small inconvenience associated with having spent a substantial amount of time telling somebody about practically everything that happens to you. For a little while after you stop speaking to them, things continue to happen to you with remarkably little consideration for the change in circumstances."
-    },
-    {
-      type: 'paragraph',
-      content: "I did briefly contemplate leaving this particular portion of the year out of the blurb altogether. Although, having spent a considerable amount of time over the preceding few paragraphs questioning the wisdom of allowing the outcome of an experience to retrospectively determine how favourably I ought to regard it, I think I'd be exercising a rather unfortunate degree of intellectual dishonesty in doing so. Besides, I'm not particularly comfortable with the idea of affording December that much of a say in how I remember October and November."
-    },
-    {
-      type: 'paragraph',
-      content: "I had a wonderful time. I'd have quite liked another hour at that café."
-    },
+    // {
+    //   type: 'paragraph',
+    //   content: "Another rather lovely consequence of growing fond of somebody is the gradual deterioration in the quality of information you consider sufficiently interesting to bring to their attention. In the initial stages of getting acquainted with someone, I generally like to have a reasonably good idea of what I intend to tell them before initiating a conversation. Something amusing happened earlier in the day, I came across something I thought they'd find interesting, or I have a question that they're particularly well-equipped to answer."
+    // },
+    // {
+    //   type: 'paragraph',
+    //   content: "Given sufficient familiarity, however, an afternoon nap appears to constitute a development of considerable mutual interest."
+    // },
+    // {
+    //   type: 'paragraph',
+    //   content: "*Sone jaa raha hoon.*"
+    // },
+    // {
+    //   type: 'paragraph',
+    //   content: "And, a couple of hours later, an update on the successful completion of the aforementioned endeavour."
+    // },
+    // {
+    //   type: 'paragraph',
+    //   content: "*Uth gaya.*"
+    // },
+    // {
+    //   type: 'paragraph',
+    //   content: "I think I could put together a fairly long list of people I'd be delighted to inform if I were to get a paper accepted at a particularly good conference tomorrow. The list of people I'd like to inform that I've just woken up from an afternoon nap is considerably shorter."
+    // },
+    // {
+    //   type: 'paragraph',
+    //   content: "I had a number of experiences for the first time this year. I went out with somebody I liked, spent an admittedly unreasonable number of hours talking to her, tried some drinks  for the first time and discovered the rather lovely feeling of sitting around having a drink with someone you're particularly happy to be sitting around with. I had the pleasure of doing so again with a few friends towards the end of the year. I was very, very happy on some of those evenings."
+    // },
+    // {
+    //   type: 'paragraph',
+    //   content: "A few things changed in December, and I found myself having a considerably harder time with some of them than I'd anticipated. There's a small inconvenience associated with having spent a substantial amount of time telling somebody about practically everything that happens to you. For a little while after you stop speaking to them, things continue to happen to you with remarkably little consideration for the change in circumstances."
+    // },
+    // {
+    //   type: 'paragraph',
+    //   content: "I did briefly contemplate leaving this particular portion of the year out of the blurb altogether. Although, having spent a considerable amount of time over the preceding few paragraphs questioning the wisdom of allowing the outcome of an experience to retrospectively determine how favourably I ought to regard it, I think I'd be exercising a rather unfortunate degree of intellectual dishonesty in doing so. Besides, I'm not particularly comfortable with the idea of affording December that much of a say in how I remember October and November."
+    // },
+    // {
+    //   type: 'paragraph',
+    //   content: "I had a wonderful time. I'd have quite liked another hour at that café."
+    // },
     {
       type: 'paragraph',
       content: "I've just gone back and read the rather extensive set of notes I made last night while going through my gallery in preparation for writing this blurb. I reproduce below, in its entirety, my assessment of the month of September."

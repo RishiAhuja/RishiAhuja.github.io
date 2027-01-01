@@ -56,7 +56,7 @@ export const paperArtwork = (slug: string) => RESEARCH_ARTWORK[slug];
 export const writingArtwork = (slug: string) => WRITING_ARTWORK[slug];
 
 const BLURB_ARTWORK: Record<string, CoverSet> = {
-  'i-have-it-in-writing': coverSet('blurb-i-have-it-in-writing'),
+  'i-have-it-in-writing': coverSet('blurb-i-have-it-in-writing-v2'),
   'i-miss-college': coverSet('blurb-i-miss-college'),
   'health-update': coverSet('blurb-health-update'),
   'fern': coverSet('blurb-fern'),
