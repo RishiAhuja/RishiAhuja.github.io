@@ -4,14 +4,15 @@ import SiteFooter from '../components/SiteFooter.astro';
 import SupportingIntro from '../components/SupportingIntro.astro';
 import { waypoints } from '../data/alongTheWay';
 ---
-<BaseLayout title="Along the way · Rishi Ahuja" description="The universities, labs, companies, conferences and communities Rishi Ahuja has studied at, worked with or presented at so far.">
+<BaseLayout title="Along the way · Rishi Ahuja" description="The universities, labs, companies, conferences and communities that have been part of Rishi Ahuja’s path so far.">
   <main id="main-content" tabindex="-1">
     <section class="section wrap supporting-page">
-      <SupportingIntro title="Along the way" description="Some of the universities, labs, companies and conferences I have studied at, worked with or presented at so far." />
+      <SupportingIntro title="Along the way" description="Some of the universities, labs, companies and conferences that have been part of my path so far." />
       <ul class="wall">
-        {waypoints.map(({ id, name, label, logo, size, dark, note, when, link }) => (
+        {waypoints.map(({ id, name, label, logo, group, size, dark, note, when, link }) => (
           <li>
             <button type="button" class:list={['tile', { dark, bleed: id === 'stack' }]} popovertarget={`way-${id}`} style={`anchor-name: --way-${id}`}>
+              {group && <img src={group.src} width={group.width} height={group.height} style={`height: ${group.size}px`} alt="" decoding="async" />}
               {logo && <img src={logo.src} width={logo.width} height={logo.height} style={`height: ${size}px`} alt={label ? '' : name} decoding="async" />}
               {label && <span>{label}</span>}
             </button>
