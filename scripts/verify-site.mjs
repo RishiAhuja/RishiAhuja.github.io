@@ -143,7 +143,7 @@ assert.ok(rows.every((row) => /\bhidden\b/.test(row[0])), 'Older updates must be
 const sitemap = await readFile(join(dist, 'sitemap.xml'), 'utf8');
 const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => new URL(match[1]).pathname);
 const workPaths = [...index.keys()].filter((path) => path.startsWith('/work/'));
-assert.equal(locations.length, 15 + workPaths.length + paperFiles.length + publishedSlugs.length + blogFiles.length, 'Sitemap must match canonical published content');
+assert.equal(locations.length, 16 + workPaths.length + paperFiles.length + publishedSlugs.length + blogFiles.length, 'Sitemap must match canonical published content');
 assert.ok(locations.every((path) => path === '/' || !path.endsWith('/')), 'Sitemap URLs must not have trailing slashes');
 assert.deepEqual(locations.filter((path) => path.startsWith('/blurb/')).sort(), publishedSlugs.map((slug) => `/blurb/${slug}`).sort());
 assert.deepEqual(locations.filter((path) => /^\/writings\//.test(path)).sort(), blogFiles.map((file) => `/writings/${file.replace(/\.md$/, '')}`).sort(), 'Every article must be in the sitemap');
