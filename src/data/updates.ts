@@ -30,7 +30,7 @@ const additions: Update[] = [
   ['Dec 2026', '<a href="/pub/ahuja2027continuationanchoring">Continuation Anchoring</a> and <a href="/pub/dwivedi2027latentslots">Decodable, Redundant, Unused</a> accepted to the WSDM 2027 Short Papers track.'],
   ['Dec 2026', 'Awarded the AAAI-27 Student Scholarship.'],
   ['Nov 2026', '<a href="/pub/ahuja2027scambranch">ScamBranch</a> accepted at AAAI-27 Student Abstract.'],
-  ['Nov 2026', 'Serving as a reviewer for short papers in the WSDM 2027 main conference.'],
+  ['Nov 2026', 'Serving as a Program Committee member for the WSDM 2027 Short Papers track.'],
   ['Nov 2026', '<a href="/pub/ahuja2027doubtbench">DoubtBench</a> accepted to Findings of WSDM 2027.'],
   ['Oct 2026', 'Selected for the Undergraduate Forum at IndoML 2026.'],
   ['Oct 2026', 'Selected for a CODS 2026 student grant; declined due to academic commitments.'],

@@ -10,7 +10,7 @@ export async function canonicalPages() {
   const papers = await getCollection('research');
   return [
     { path: '/' }, { path: '/research' }, { path: '/writings' }, { path: '/blurb' },
-    { path: '/talks' }, { path: '/places' }, { path: '/community' }, { path: '/flutter-bootcamp' }, { path: '/flutter-bootcamp/curriculum' }, { path: '/colophon' }, { path: '/archive' }, { path: '/links' }, { path: '/resume' }, { path: '/machine' }, { path: '/stats' },
+    { path: '/talks' }, { path: '/places' }, { path: '/community' }, { path: '/flutter-bootcamp' }, { path: '/flutter-bootcamp/curriculum' }, { path: '/along-the-way' }, { path: '/colophon' }, { path: '/archive' }, { path: '/links' }, { path: '/resume' }, { path: '/machine' }, { path: '/stats' },
     ...workEntries.map((work) => ({ path: work.path })),
     ...papers.map((paper) => ({path: pubPath(paper.slug), lastmod: paper.data.page_updated ?? paper.data.published_date ?? paper.data.sort_date})),
     ...publishedBlurbs().map((note) => ({path: blurbPath(note.slug), lastmod: new Date(`${note.publishedDate}T00:00:00Z`)})),
